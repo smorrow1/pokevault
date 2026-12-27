@@ -156,10 +156,17 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Sounds nur über `playSound()`** und das eine gemeinsame `<audio>` (`sfx`): iOS erlaubt `play()` ohne Tippen
   (Auto-Auslöser) nur für ein Element, das schon in einem Tipp gestartet wurde. Kein Web Audio (war auf dem iPhone
   nicht hörbar). Die MP3s sind eigene Melodien, keine Originale aus den Spielen übernehmen.
+- **Fang-Ablauf (v32)**: `captureFrame()` startet `recognizeShot()` (wirft nie) und parallel `throwBall()` →
+  `wobbleUntil()`. Das Wackeln IST die Wartezeit, nach dem Ergebnis kommt keine extra Animation. Alles läuft über
+  `anim()` (Web Animations, nur transform/opacity, respektiert „Bewegung reduzieren"); `resetCatch()` räumt auf.
+  Die Zeiten in `throwBall()` stecken auch im Sound `throw`: nur zusammen ändern. „Gefangen" sagt die App erst in
+  `addCard()`, vorher nur „erkannt", weil die Karte erst dann gespeichert ist.
+- **Textfenster `say()`**: schließt per Tipp oder nach `hold` ms. Ein neues `say()` ersetzt das alte.
+- **`addCard()` hält Popups und Level-Karte zurück** (`celebrationActive`, `xpFilling`), bis der XP-Balken voll ist.
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v31)
+## Features (Stand v32)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -182,6 +189,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Trainer-Karte + Designs** (`openLevelInfo()`, Tipp auf die Level-Karte): kippbare Karte mit Name, Rang,
   Lieblingskarte, Erfolgen und Quiz-Rekord. Darunter die Designs, freigeschaltet über `LOOKS[].level`
   (höchstes je erreichtes Level zählt).
+- **Fang-Szene** beim Scannen (Wurf, Ball wackelt, Klick, Fanfare, oder die Karte springt wieder raus), **Textfenster**,
+  **XP-Balken** nach dem Hinzufügen, **Blenden-Übergang** ins Quiz (`battleWipe()`).
 - **Sounds** beim Auslösen, Treffer, Hinzufügen, im Quiz und bei Feiern, abschaltbar in den Einstellungen.
 - **Karten-Quiz** (Banner in „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
   werdenden Bild erkennen. `.quiz-img` zeigt nur das Artwork-Fenster, der Name darüber bleibt abgeschnitten.
