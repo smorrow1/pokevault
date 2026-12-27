@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v43 — Gast-Trainer: Freunde schicken ihr Team als QR-Code -->
+<!-- PokéVault v44 — Freundschaft mit Karten und eigenes Pixel-Bild -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -678,6 +678,29 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .star-tasks .ti{font-size:17px;vertical-align:-2px}
 /* Endless tower */
 .quiz-banner.tower-banner{width:100%;margin:14px 0 0;background:linear-gradient(135deg,#4B2BB8,#1A6FB5);box-shadow:0 5px 0 #2A1670}
+.hearts{display:inline-flex;align-items:center;gap:1px;color:#E0245E;font-size:14px;font-weight:900;vertical-align:-2px}
+.duel-pick .hearts{position:absolute;left:4px;bottom:4px;padding:2px 6px;border-radius:99px;background:#fff;font-size:13px}
+.duel-menu .hearts{display:flex;justify-content:center;font-size:20px}
+.friend{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--c-surface-2);color:var(--c-text)}
+.friend .hearts{margin-left:6px;font-size:20px;vertical-align:-3px}
+.friend-say{margin:8px 0 10px;font-size:15px;font-weight:700;line-height:1.35}
+.friend.friend .friend-bar{background:linear-gradient(90deg,#E0245E,#FF8FB3)}
+.friend details{margin-top:10px;font-size:14px;line-height:1.7}
+.friend summary{min-height:32px;font-weight:800;cursor:pointer}
+.coll-card.bff.bff.bff{border-color:transparent;background:linear-gradient(var(--c-surface),var(--c-surface)) padding-box,linear-gradient(135deg,#FF6F9F,#FFD43B 35%,#E0245E 65%,#FFD43B) border-box}
+.card3d.bff{padding:6px;border-radius:17px;background:linear-gradient(135deg,#FF6F9F,#FFD43B 35%,#E0245E 65%,#FFD43B)}
+.arena-dot.pix{background:none}
+.arena-dot.pix i{background-size:100% 100%;background-position:0 0}
+.duel-trainer.pix{align-items:center}
+.duel-trainer.pix img{height:74%;margin:0;border:5px solid #fff;border-radius:16px;box-shadow:0 8px 20px rgba(5,10,40,0.4)}
+.pix-new{display:flex;align-items:center;justify-content:center;height:56px;background:var(--c-track);color:var(--c-text);font-size:26px}
+.pix-canvas{display:block;width:100%;aspect-ratio:1;border-radius:14px;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+.pix-colors{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+.pix-colors button{height:40px;border:2px solid var(--c-bd2);border-radius:10px;cursor:pointer}
+.pix-colors button[aria-pressed=true]{outline:3px solid var(--c-brand-d);outline-offset:1px}
+.pix-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pix-tools button{color:var(--c-text);font-weight:800}
+.guest-qr.big{width:100%}
 .quiz-banner.guest-banner{background:linear-gradient(135deg,#0E7A4B,#1A9E9E);box-shadow:0 5px 0 #075236}
 .guest-input{margin-top:12px;font-family:inherit;font-size:16px}
 .guest-cam{position:relative;overflow:hidden;border-radius:18px;background:#0B0D18;aspect-ratio:1}
@@ -705,7 +728,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .duel-menu-art{height:133px;margin:-6px auto -4px;image-rendering:pixelated}
 .duel-cup{font-size:64px;line-height:1;color:#F0A800}
 .duel-menu{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,6,15,0.6)}
-.duel-menu>div{width:min(100%,320px);display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--c-surface);text-align:center}
+.duel-menu>div{width:min(100%,320px);display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--c-surface);text-align:center;max-height:100%;overflow-y:auto}
 .duel-menu h2{font-size:24px;font-weight:900}
 @media (max-height:700px){.duel-half{padding-top:8px;gap:4px}.duel-card{height:19vh}.duel-act{min-height:46px}.duel-say{min-height:28px;font-size:15px}.duel-hp{margin:4px 0}.duel-info{padding:6px 10px}.duel-bench{margin-top:3px}}
 /* Achievements */
@@ -1131,7 +1154,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v43';
+const APP_VERSION = 'v44';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1186,6 +1209,9 @@ const STRINGS = {
     'tower.title': 'Endlos-Turm', 'tower.best': 'Rekord: Etage {n}', 'tower.go': 'Weiter auf Etage {n}', 'tower.pick': 'Endlos-Turm: Wähle 3 Karten', 'tower.pickSub': 'Der Schaden bleibt von Etage zu Etage. Wie hoch kommst du?', 'tower.floor': 'Etage {n}', 'tower.boss': 'Boss-Etage {n}', 'tower.team': 'Dein Team', 'tower.next': 'Als Nächstes: {name}',
     'tower.boost': 'Such dir eine Hilfe aus', 'tower.heal': 'Trank', 'tower.healSub': 'Alle Karten, die noch stehen, bekommen viele KP zurück.', 'tower.energy': 'Kraft-Paket', 'tower.energySub': 'Du startest mit 3 Kraft extra.', 'tower.fresh': 'Frische Karte', 'tower.freshSub': 'Ersetzt deine schwächste Karte. Jede Karte darf nur einmal pro Aufstieg mit.', 'tower.freshPick': 'Wähle eine frische Karte', 'tower.freshDone': 'Dazuholen', 'tower.noFresh': 'Keine weiteren Karten mehr frei.',
     'tower.enter': 'Etage {n} betreten', 'tower.new': 'Neu von unten anfangen', 'tower.hi': 'Willkommen auf Etage {n}! Hier kommst du nicht vorbei!', 'tower.ha': 'Ha! Bis hierhin und nicht weiter!', 'tower.oh': 'Na gut, die Treppe nach oben ist frei!', 'tower.won': 'Etage {n} geschafft!', 'tower.rest': 'Boss besiegt! Alle deine Karten sind wieder fit.', 'tower.record': 'Neuer Rekord! +{n} XP', 'tower.lost': 'Auf Etage {n} war Schluss!', 'tower.pauseQ': 'Pause machen?', 'tower.pauseSub': 'Dein Aufstieg bleibt gespeichert. Etage {n} beginnt dann von vorn.', 'tower.pause': 'Pause machen', 'tower.again': 'Neuer Aufstieg',
+    'fr.title': 'Freundschaft', 'fr.hearts': '{n} von 5 Herzen', 'fr.count': 'Kämpfe: {n}, Siege: {w}', 'fr.next': 'Kämpft weiter zusammen, dann kommt das nächste Herz. Siege zählen doppelt.', 'fr.diary': 'Kampf-Tagebuch', 'fr.won': 'Gewonnen gegen {name}', 'fr.lost': 'Tapfer gekämpft gegen {name}', 'fr.up': '{card} mag dich noch mehr!', 'fr.best': '{card} ist jetzt dein bester Freund!',
+    'fr.say0': 'Nimm mich mal mit ins Duell!', 'fr.say1': 'Das hat Spaß gemacht! Kämpfen wir bald wieder?', 'fr.say2': 'Wir werden ein richtig gutes Team!', 'fr.say3': 'Mit dir habe ich vor niemandem Angst!', 'fr.say4': 'Ich weiß schon vorher, was du vorhast!', 'fr.say5': 'Beste Freunde für immer!', 'pt.wins': 'Wir haben schon {n} Kämpfe zusammen gewonnen!',
+    'pix.title': 'Dein Pixel-Bild', 'pix.sub': 'Mach ein Bild von dir oder male selbst. Mit dem Finger kannst du jeden Punkt ändern.', 'pix.cam': 'Kamera', 'pix.shoot': 'Auslösen', 'pix.photo': 'Foto wählen', 'pix.empty': 'Leer', 'pix.undo': 'Zurück', 'pix.done': 'Fertig', 'pix.color': 'Farbe {n}', 'pix.canvas': 'Malfläche', 'pix.make': 'Eigenes Bild machen', 'pix.mine': 'Mein Pixel-Bild', 'pix.noCam': 'Die Kamera geht gerade nicht. Du kannst ein Foto wählen oder malen.', 'pix.badPhoto': 'Dieses Foto lässt sich nicht öffnen.', 'pix.note': 'Ein Foto bleibt auf diesem iPhone. Verschickt wird nur das kleine Pixel-Bild.',
     'guest.title': 'Gast-Trainer', 'guest.sub': 'Freunde und Familie schicken dir ihr Team', 'guest.how': 'Dein Gast stellt in seiner App drei Karten auf und zeigt dir den Code. Dann kämpfst du gegen sein Team, so oft du willst.', 'guest.scan': 'Code scannen', 'guest.paste': 'Oder Nachricht hier einfügen', 'guest.share': 'Mein Team verschicken', 'guest.list': 'Deine Gäste', 'guest.none': 'Noch kein Gast da. Lade jemanden ein!', 'guest.score': 'Du {w} : {l} {name}',
     'guest.pickTeam': 'Wähle 3 Karten für dein Gast-Team', 'guest.pickSub': 'Dieses Team tritt auf dem anderen iPhone gegen deinen Freund an. Die erste Karte fängt an.', 'guest.make': 'Code machen', 'guest.ready': 'Dein Team ist bereit!', 'guest.show': 'Zeig diesen Code dem anderen iPhone. Dort: Karten-Duell, Gast-Trainer, Code scannen.', 'guest.fig': 'Deine Figur', 'guest.name': 'Dein Name', 'guest.say': 'Dein Spruch vor dem Kampf', 'guest.sayPh': 'z.B. Zeig, was du kannst!', 'guest.send': 'Als Nachricht schicken', 'guest.msg': '{name} fordert dich zum Karten-Duell heraus! Kopiere diese Nachricht und füge sie in PokéVault ein: Karten-Duell, Gast-Trainer.',
     'guest.aim': 'Halte die Kamera auf den Code', 'guest.loading': 'Dein Gast kommt …', 'guest.arrived': '{name} ist da!', 'guest.bad': 'Dieser Code passt nicht. Lass ihn dir nochmal zeigen.', 'guest.offline': 'Das hat nicht geklappt. Bist du online?', 'guest.noCam': 'Die Kamera geht gerade nicht. Du kannst den Code als Nachricht einfügen.', 'guest.team': 'Team von {name}', 'guest.remove': 'Gast entfernen', 'guest.hi': '{name} fordert dich heraus!', 'guest.ha': 'Gewonnen! Willst du eine Revanche?', 'guest.oh': 'Stark! Da muss ich mir ein neues Team überlegen.', 'guest.anon': 'Gast', 'guest.copied': 'Nachricht kopiert',
@@ -1320,6 +1346,9 @@ const STRINGS = {
     'tower.title': 'Endless Tower', 'tower.best': 'Record: floor {n}', 'tower.go': 'Continue on floor {n}', 'tower.pick': 'Endless Tower: pick 3 cards', 'tower.pickSub': 'Damage stays from floor to floor. How high can you get?', 'tower.floor': 'Floor {n}', 'tower.boss': 'Boss floor {n}', 'tower.team': 'Your team', 'tower.next': 'Up next: {name}',
     'tower.boost': 'Choose one help', 'tower.heal': 'Potion', 'tower.healSub': 'All cards still standing get many HP back.', 'tower.energy': 'Energy pack', 'tower.energySub': 'You start with 3 extra energy.', 'tower.fresh': 'Fresh card', 'tower.freshSub': 'Replaces your weakest card. Each card can join only once per climb.', 'tower.freshPick': 'Pick a fresh card', 'tower.freshDone': 'Add to team', 'tower.noFresh': 'No more cards left.',
     'tower.enter': 'Enter floor {n}', 'tower.new': 'Start again from the bottom', 'tower.hi': 'Welcome to floor {n}! You shall not pass!', 'tower.ha': 'Ha! This far and no further!', 'tower.oh': 'All right, the stairs are yours!', 'tower.won': 'Floor {n} cleared!', 'tower.rest': 'Boss beaten! All your cards are fit again.', 'tower.record': 'New record! +{n} XP', 'tower.lost': 'Floor {n} was the end!', 'tower.pauseQ': 'Take a break?', 'tower.pauseSub': 'Your climb is saved. Floor {n} will start over.', 'tower.pause': 'Take a break', 'tower.again': 'New climb',
+    'fr.title': 'Friendship', 'fr.hearts': '{n} of 5 hearts', 'fr.count': 'battles: {n}, wins: {w}', 'fr.next': 'Keep battling together for the next heart. Wins count twice.', 'fr.diary': 'Battle diary', 'fr.won': 'Won against {name}', 'fr.lost': 'Fought bravely against {name}', 'fr.up': '{card} likes you even more!', 'fr.best': '{card} is your best friend now!',
+    'fr.say0': 'Take me along to a duel!', 'fr.say1': 'That was fun! Can we battle again soon?', 'fr.say2': 'We are becoming a great team!', 'fr.say3': 'With you I am not afraid of anyone!', 'fr.say4': 'I already know what you are up to!', 'fr.say5': 'Best friends forever!', 'pt.wins': 'We have already won {n} battles together!',
+    'pix.title': 'Your pixel picture', 'pix.sub': 'Take a picture of yourself or paint one. Change any dot with your finger.', 'pix.cam': 'Camera', 'pix.shoot': 'Take it', 'pix.photo': 'Choose photo', 'pix.empty': 'Empty', 'pix.undo': 'Undo', 'pix.done': 'Done', 'pix.color': 'Colour {n}', 'pix.canvas': 'Canvas', 'pix.make': 'Make your own picture', 'pix.mine': 'My pixel picture', 'pix.noCam': 'The camera is not available. You can choose a photo or paint.', 'pix.badPhoto': 'This photo cannot be opened.', 'pix.note': 'A photo stays on this iPhone. Only the small pixel picture is sent.',
     'guest.title': 'Guest trainers', 'guest.sub': 'Friends and family send you their team', 'guest.how': 'Your guest picks three cards in their app and shows you the code. Then you battle their team as often as you like.', 'guest.scan': 'Scan code', 'guest.paste': 'Or paste the message here', 'guest.share': 'Send my team', 'guest.list': 'Your guests', 'guest.none': 'No guest yet. Invite someone!', 'guest.score': 'You {w} : {l} {name}',
     'guest.pickTeam': 'Pick 3 cards for your guest team', 'guest.pickSub': 'This team battles your friend on the other iPhone. The first card starts.', 'guest.make': 'Make code', 'guest.ready': 'Your team is ready!', 'guest.show': 'Show this code to the other iPhone. There: Card duel, Guest trainers, Scan code.', 'guest.fig': 'Your figure', 'guest.name': 'Your name', 'guest.say': 'Your line before the battle', 'guest.sayPh': 'e.g. Show me what you can do!', 'guest.send': 'Send as message', 'guest.msg': '{name} challenges you to a card duel! Copy this message and paste it in PokéVault: Card duel, Guest trainers.',
     'guest.aim': 'Point the camera at the code', 'guest.loading': 'Your guest is on the way …', 'guest.arrived': '{name} is here!', 'guest.bad': 'This code does not fit. Ask to see it again.', 'guest.offline': 'That did not work. Are you online?', 'guest.noCam': 'The camera is not available. You can paste the code as a message.', 'guest.team': 'Team of {name}', 'guest.remove': 'Remove guest', 'guest.hi': '{name} challenges you!', 'guest.ha': 'I win! Want a rematch?', 'guest.oh': 'Strong! I need to think of a new team.', 'guest.anon': 'Guest', 'guest.copied': 'Message copied',
@@ -1529,7 +1558,7 @@ function save() {
 // ═══════════════════════════════════════════════════════
 // Play state that travels with a backup. The API key is left out on purpose
 // (backup files get shared around).
-const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist', 'pokevault_arena', 'pokevault_secret', 'pokevault_cups', 'pokevault_stars', 'pokevault_tower', 'pokevault_towerRun', 'pokevault_guests'];
+const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist', 'pokevault_arena', 'pokevault_secret', 'pokevault_cups', 'pokevault_stars', 'pokevault_tower', 'pokevault_towerRun', 'pokevault_guests', 'pokevault_pixel'];
 
 function exportCollection() {
   if (!collection.length) { showToast(t('toast.collEmpty')); return; }
@@ -1784,7 +1813,7 @@ function esc(s) {
 // Element colour + holo foil for a card tile (older scans have no types → brand blue)
 const HOLO_RE = /holo|double|ultra|secret|hyper|illustration|special|radiant|amazing|shiny/i;
 function cardLook(c) {
-  return { type: `data-type="${esc(c.types?.[0] || '')}"`, holo: HOLO_RE.test(c.rarity || '') ? 'holo' : '' };
+  return { type: `data-type="${esc(c.types?.[0] || '')}"`, holo: (HOLO_RE.test(c.rarity || '') ? 'holo' : '') + (friendHearts(c) === 5 ? ' bff' : '') };
 }
 function fmtPrice(v) {
   if (v == null) return null;
@@ -2446,7 +2475,7 @@ function cardGridHtml(c, isNewest) {
     ${img}${ph}
     <div class="coll-name">${esc(c.name)}</div>
     <div class="coll-set">${esc(c.set || '—')}</div>
-    ${rel}${priceHtml}
+    ${friendHearts(c) ? heartsHtml(c) : ''}${rel}${priceHtml}
     <button class="coll-del" onclick="event.stopPropagation();removeCard('${esc(c.uid)}')" aria-label="${esc(c.name)} entfernen">
       <i class="ti ti-x" aria-hidden="true"></i>
     </button>
@@ -2468,6 +2497,7 @@ function cardListHtml(c, isNewest) {
     <div class="list-info">
       <div class="coll-name">${newBadge}${esc(c.name)}</div>
       <div class="coll-set">${esc(c.set || '—')}${c.cardNumber ? ' · #' + esc(c.cardNumber) : ''}</div>
+      ${friendHearts(c) ? heartsHtml(c) : ''}
     </div>
     <div class="list-price">${priceHtml}</div>
     <button class="coll-del" onclick="event.stopPropagation();removeCard('${esc(c.uid)}')" aria-label="${esc(c.name)} entfernen">
@@ -2637,6 +2667,7 @@ function openModal(uid) {
         ${c.rarity ? `<span class="rarity-pill">${esc(c.rarity)}</span>` : ''}
       </div>
     </div>
+    ${friendHtml(c)}
     <div class="modal-section-title">${esc(t('modal.prices'))}</div>
     ${priceHtml}
     <div class="modal-actions">
@@ -3736,7 +3767,8 @@ async function selectPickerCard(i) {
       collection[idx] = {
         ...c,
         uid: existingUid,           // keep stable ID
-        addedAt: collection[idx].addedAt
+        addedAt: collection[idx].addedAt,
+        friend: collection[idx].friend
       };
       save(); updateStats(); renderCollection();
     }
@@ -4556,6 +4588,7 @@ function partnerLines(fav) {
   const newest = newestCard(), today = caughtToday().length, info = currentChallengeInfo();
   const vars = newest && { name: quizName(newest), n: today };
   const lines = [t('pt.' + dayTime() + 'Say'), t('pt.count', { n: collection.length }), t('pt.tickle')];
+  if (fav.friend?.w > 1) lines.splice(1, 0, t('pt.wins', { n: fav.friend.w }));
   if (info && !getChallengesDone()[info.weekAbs]) lines.splice(1, 0, t('pt.ch', { c: chT(info.challenge) }));
   if (today) lines.unshift(newest === fav ? t('pt.self') : t(today > 1 ? 'pt.todayN' : 'pt.today', vars));
   else if (newest && newest !== fav && Date.now() - newest.addedAt < 7 * 86400000) lines.splice(1, 0, t('pt.week', vars));
@@ -5081,6 +5114,36 @@ function openDuelCup() {
   const foes = shuffle(ARENA.map((a, i) => i).slice(0, arenaMet())).slice(0, 3).sort((a, b) => a - b);
   openDuelPick(foes[0], { foes, round: 0 });
 }
+// ── Friendship: cards remember the duels they were part of. Only for the heart, never stronger in a fight ──
+// card.friend = { n: duels, w: wins, log: last five, newest first: [{ t: time, who: opponent, won }] }
+const FRIEND_STEPS = [2, 6, 14, 30, 60];   // points for each heart: one per duel, one more per win
+function friendPoints(c) { return c.friend ? c.friend.n + c.friend.w : 0; }
+function friendHearts(c) { return FRIEND_STEPS.filter(x => friendPoints(c) >= x).length; }
+function heartsHtml(c, short) {
+  const n = friendHearts(c), heart = on => `<i class="ti ti-heart${on ? '-filled' : ''}" aria-hidden="true"></i>`;
+  return `<span class="hearts" role="img" aria-label="${esc(t('fr.hearts', { n }))}">${short ? heart(1) + n : FRIEND_STEPS.map((x, k) => heart(k < n)).join('')}</span>`;
+}
+// Whole team after a finished duel. Returns the cards that got a new heart
+function friendsFought(team, won, who) {
+  const up = team.map(x => x.c).filter(c => {
+    if (!collection.includes(c)) return false;
+    const before = friendHearts(c), f = c.friend || { n: 0, w: 0, log: [] };
+    c.friend = { n: f.n + 1, w: f.w + won, log: [{ t: Date.now(), who, won }, ...f.log].slice(0, 5) };
+    return friendHearts(c) > before;
+  });
+  save();
+  return up;
+}
+function friendHtml(c) {
+  if (c.duel ? !c.duel.hp : !c.hp && c.types) return '';   // trainer and energy cards can't fight
+  const n = friendHearts(c), from = FRIEND_STEPS[n - 1] || 0, next = FRIEND_STEPS[n];
+  return `<div class="friend"><div class="pick-title" style="margin:0">${esc(t('fr.title'))} ${heartsHtml(c)}</div>
+    <p class="friend-say">„${esc(t('fr.say' + n))}“</p>
+    ${next ? `<div class="ach-bar-track big" style="margin:0"><div class="ach-bar-fill friend-bar" style="width:${Math.round((friendPoints(c) - from) / (next - from) * 100)}%"></div></div><div class="level-sub">${esc(t('fr.next'))}</div>` : ''}
+    ${c.friend ? `<details><summary>${esc(t('fr.diary'))} · ${esc(t('fr.count', { w: c.friend.w, n: c.friend.n }))}</summary>${c.friend.log.map(l =>
+      `<div>${esc(fmtDate(l.t))} · ${esc(t(l.won ? 'fr.won' : 'fr.lost', { name: l.who }))}</div>`).join('')}</details>` : ''}</div>`;
+}
+
 // ── Stars: three extra ways to beat each arena trainer, noticed by themselves at the end of a duel ──
 const STARS = ['small', 'type', 'safe'];
 const STAR_SMALL = 100;   // HP
@@ -5183,19 +5246,19 @@ function towerHelped(run) {
 }
 
 // ── Guest trainers: a friend's team arrives as a QR code or inside a message, no server involved ──
-// Code: PV1|figure|name|card id,card id,card id|greeting|
+// Code: PV1|figure|name|card id,card id,card id|greeting| and, since v44, own picture|
 // Only card ids travel; HP and attacks come from TCGdex, so nobody can invent cards.
 // Saved: [{ name, fig, say, cards: [{ cardId, name, nameDe, image, duel }], won, lost }], newest first
 const GUEST_SKILL = 0.6, GUESTS_MAX = 12;
-function guestCode({ fig, name, say, ids }) {
+function guestCode({ fig, name, say, ids, img }) {
   const clean = (x, n) => x.replace(/[|\s]+/g, ' ').trim().slice(0, n);
-  return ['PV1', fig, clean(name, 24), ids.join(','), clean(say, 60), ''].join('|');
+  return ['PV1', fig, clean(name, 24), ids.join(','), clean(say, 60), ...(img ? [img] : []), ''].join('|');
 }
 // Finds a code anywhere in the text; null = none or broken
 function readGuestCode(text) {
-  const m = /PV1\|(\d{1,2})\|([^|]{0,24})\|([^|\s]{1,120})\|([^|]{0,60})\|/.exec(text || '');
+  const m = /PV1\|(\d{1,2})\|([^|]{0,24})\|([^|\s]{1,120})\|([^|]{0,60})\|(?:([\w-]{310})\|)?/.exec(text || '');
   const ids = m ? m[3].split(',') : [];
-  return ids.length === 3 && ids.every(Boolean) && ARENA[m[1]] ? { fig: Number(m[1]), name: m[2].trim(), say: m[4].trim(), ids } : null;
+  return ids.length === 3 && ids.every(Boolean) && ARENA[m[1]] ? { fig: Number(m[1]), name: m[2].trim(), say: m[4].trim(), ids, ...(m[5] && { img: m[5] }) } : null;
 }
 function getGuests() { return safeJson(localStorage.getItem('pokevault_guests') || '') || []; }
 function saveGuests(list) { localStorage.setItem('pokevault_guests', JSON.stringify(list.slice(0, GUESTS_MAX))); }
@@ -5233,7 +5296,7 @@ function openGuests() {
     <div id="guestIn"><button class="btn-confirm quiz-go" onclick="scanGuest()"><i class="ti ti-qrcode" aria-hidden="true"></i> ${esc(t('guest.scan'))}</button></div>
     <input class="settings-input guest-input" id="guestText" placeholder="${esc(t('guest.paste'))}" aria-label="${esc(t('guest.paste'))}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="pasteGuest(this)">
     <div class="pick-title">${esc(t('guest.list'))}</div>
-    ${guests.length ? `<div class="look-list">${guests.map((g, i) => `<button class="look-opt" onclick="openGuest(${i})">${arenaFace(g.fig)}<span style="min-width:0;overflow-wrap:anywhere">${esc(g.name)}<small>${g.won} : ${g.lost}</small></span></button>`).join('')}</div>`
+    ${guests.length ? `<div class="look-list">${guests.map((g, i) => `<button class="look-opt" onclick="openGuest(${i})">${guestFace(g)}<span style="min-width:0;overflow-wrap:anywhere">${esc(g.name)}<small>${g.won} : ${g.lost}</small></span></button>`).join('')}</div>`
       : `<p class="level-sub">${esc(t('guest.none'))}</p>`}
     <button class="btn-close-modal" style="margin-top:16px;color:var(--c-text);font-weight:800" onclick="openDuelPick(null, null, 'share')"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.share'))}</button>`);
   $('modalBg').classList.add('open');
@@ -5259,10 +5322,10 @@ async function scanGuest() {
     await video.play();
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
     while (here()) {
-      const k = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight, 1));
-      cv.width = video.videoWidth * k; cv.height = video.videoHeight * k;
-      if (cv.width && cv.height) {
-        ctx.drawImage(video, 0, 0, cv.width, cv.height);
+      const { videoWidth: w, videoHeight: h } = video, size = Math.min(w, h);   // the visible square
+      cv.width = cv.height = Math.min(size, 720);
+      if (size) {
+        ctx.drawImage(video, (w - size) / 2, (h - size) / 2, size, size, 0, 0, cv.width, cv.height);
         const code = readGuestCode(jsQR(ctx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'dontInvert' })?.data);
         if (code) { playSound('right'); addGuest(code); return; }
       }
@@ -5279,25 +5342,168 @@ async function loadGuestCard(id) {
   if (!await loadDuelStats(c) || !c.image || !c.duel.hp) return null;
   return { cardId: id, name: c.name, nameDe: c.nameDe, image: c.image, duel: c.duel };
 }
-async function addGuest({ fig, name, say, ids }) {
+async function addGuest({ fig, name, say, ids, img }) {
   const box = $('guestIn');
   box.innerHTML = `<p class="guest-wait"><i class="spin ti ti-loader-2" aria-hidden="true"></i>${esc(t('guest.loading'))}</p>`;
   const cards = await Promise.all(ids.map(loadGuestCard));
   if (!box.isConnected || !$('modalBg').classList.contains('open')) return;
   if (!cards.every(Boolean)) { openGuests(); showToast(t(navigator.onLine ? 'guest.bad' : 'guest.offline')); return; }
-  const guest = { name: name || t('guest.anon'), fig, say, cards, won: 0, lost: 0 }, list = getGuests(), old = list.find(sameGuest(guest));
+  const guest = { name: name || t('guest.anon'), fig, say, img, cards, won: 0, lost: 0 }, list = getGuests(), old = list.find(sameGuest(guest));
   if (old) { guest.won = old.won; guest.lost = old.lost; }   // new team, same rivalry
   saveGuests([guest, ...list.filter(g => g !== old)]);
   playSound('found');
   openGuest(0);
   showToast(t('guest.arrived', { name: guest.name }));
 }
+// ── Own pixel picture: 24 × 24 dots in 8 colours, small enough for the QR code ──
+// As text: 8 colours (RGB565, 16 bytes) and 3 bits per dot (216 bytes), base64url = 310 characters
+const PIX = 24;
+const PIX_PALETTE = [[191, 224, 247], [20, 24, 43], [255, 255, 255], [242, 194, 155], [138, 90, 52], [229, 56, 59], [255, 201, 60], [63, 174, 90]];
+function encodePix({ pal, px }) {
+  const bytes = pal.flatMap(([r, g, b]) => { const v = (r >> 3) << 11 | (g >> 2) << 5 | b >> 3; return [v >> 8, v & 255]; });
+  for (let i = 0; i < px.length; i += 8) {
+    const v = px.slice(i, i + 8).reduce((a, x) => a << 3 | x, 0);
+    bytes.push(v >> 16 & 255, v >> 8 & 255, v & 255);
+  }
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+}
+function decodePix(text) {
+  const b = [...atob(text.replace(/-/g, '+').replace(/_/g, '/'))].map(c => c.charCodeAt(0)), px = [];
+  const pal = Array.from({ length: 8 }, (_, i) => { const v = b[2 * i] << 8 | b[2 * i + 1]; return [(v >> 11) * 255 / 31, (v >> 5 & 63) * 255 / 63, (v & 31) * 255 / 31].map(Math.round); });
+  for (let i = 16; i < b.length; i += 3) { const v = b[i] << 16 | b[i + 1] << 8 | b[i + 2]; for (let k = 21; k >= 0; k -= 3) px.push(v >> k & 7); }
+  return { pal, px };
+}
+// The 8 colours that fit best (k-means); colors = [[r, g, b], …], one per dot
+function pickColors(colors) {
+  const light = c => c[0] * 0.3 + c[1] * 0.6 + c[2] * 0.1, sorted = [...colors].sort((a, b) => light(a) - light(b));
+  let pal = Array.from({ length: 8 }, (_, i) => sorted[Math.floor((i + 0.5) * sorted.length / 8)]), px;
+  for (let n = 0; n < 8; n++) {
+    px = colors.map(c => { let best = 0, min = Infinity; pal.forEach((p, i) => { const d = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2; if (d < min) { min = d; best = i; } }); return best; });
+    pal = pal.map((p, i) => { const own = colors.filter((c, k) => px[k] === i); return own.length ? [0, 1, 2].map(j => Math.round(own.reduce((a, c) => a + c[j], 0) / own.length)) : p; });
+  }
+  return { pal, px };
+}
+function drawPix(cv, { pal, px }) {
+  cv.width = cv.height = PIX;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(PIX, PIX);
+  px.forEach((c, i) => img.data.set([...pal[c], 255], i * 4));
+  ctx.putImageData(img, 0, 0);
+}
+const pixUrls = {};
+function pixUrl(text) {
+  if (!pixUrls[text]) { const cv = document.createElement('canvas'); drawPix(cv, decodePix(text)); pixUrls[text] = cv.toDataURL(); }
+  return pixUrls[text];
+}
+const pixFace = img => `<span class="look-dot arena-dot pix"><i style="background-image:url(${pixUrl(img)})"></i></span>`;
+const guestFace = g => g.img ? pixFace(g.img) : arenaFace(g.fig);
+const guestArt = g => g.img ? pixUrl(g.img) : trainerArt(g.fig);
+// Middle square of a photo or video as dots. Averages by hand, because one big drawImage step flickers.
+function pixFrom(source, w, h, mirror) {
+  const k = 8, cv = document.createElement('canvas'), size = Math.min(w, h), ctx = cv.getContext('2d', { willReadFrequently: true });
+  cv.width = cv.height = PIX * k;
+  if (mirror) { ctx.translate(cv.width, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(source, (w - size) / 2, (h - size) / 2, size, size, 0, 0, cv.width, cv.width);
+  const { data } = ctx.getImageData(0, 0, cv.width, cv.width), sum = Array.from({ length: PIX * PIX }, () => [0, 0, 0]);
+  for (let y = 0; y < cv.width; y++) for (let x = 0; x < cv.width; x++) {
+    const to = sum[Math.floor(y / k) * PIX + Math.floor(x / k)], at = (y * cv.width + x) * 4;
+    for (let j = 0; j < 3; j++) to[j] += data[at + j];
+  }
+  // a little more contrast: 24 dots need it
+  return pickColors(sum.map(c => c.map(v => Math.max(0, Math.min(255, (v / k / k - 128) * 1.2 + 134)))));
+}
+let pix = null;   // picture in the editor: { pal, px, color, undo, live: camera is running }
+function openPixEditor() {
+  const saved = localStorage.getItem('pokevault_pixel');
+  pix = { ...(saved ? decodePix(saved) : { pal: PIX_PALETTE, px: Array(PIX * PIX).fill(0) }), color: 1, undo: [], live: false };
+  const b = (fn, icon, key, id = '') => `<button class="btn-close-modal" ${id && `id="${id}"`} onclick="${fn}"><i class="ti ti-${icon}" aria-hidden="true"></i> <span>${esc(t('pix.' + key))}</span></button>`;
+  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('pix.title'))}</div>
+    <p class="level-sub" style="margin-bottom:12px">${esc(t('pix.sub'))}</p>
+    <canvas class="pix-canvas" id="pixCanvas" role="img" aria-label="${esc(t('pix.canvas'))}"></canvas>
+    <div class="pix-colors" id="pixColors"></div>
+    <div class="pix-tools">${b('pixCamera()', 'camera', 'cam', 'pixCam')}${b("$('pixFile').click()", 'photo', 'photo')}${b('pixEmpty()', 'eraser', 'empty')}${b('pixUndo()', 'arrow-back-up', 'undo')}</div>
+    <input type="file" id="pixFile" accept="image/*" hidden onchange="pixPhoto(this)">
+    <button class="btn-confirm quiz-go" onclick="pixDone()">${esc(t('pix.done'))}</button>
+    <p class="level-sub" style="margin-top:10px">${esc(t('pix.note'))}</p>`);
+  $('modalBg').scrollTop = 0;
+  const cv = $('pixCanvas');
+  let last = null;
+  const paint = e => {
+    const r = cv.getBoundingClientRect(), to = [(e.clientX - r.left) / r.width * PIX, (e.clientY - r.top) / r.height * PIX], from = last || to;
+    const steps = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) * 2) || 1;   // no gaps when the finger is fast
+    for (let n = 1; n <= steps; n++) {
+      const [x, y] = [0, 1].map(j => Math.floor(from[j] + (to[j] - from[j]) * n / steps));
+      if (x >= 0 && y >= 0 && x < PIX && y < PIX) pix.px[y * PIX + x] = pix.color;
+    }
+    last = to;
+    drawPix(cv, pix);
+  };
+  cv.onpointerdown = e => { if (pix.live) return; cv.setPointerCapture(e.pointerId); pixKeep(); last = null; paint(e); };
+  cv.onpointermove = e => { if (!pix.live && last) paint(e); };
+  cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  showPix();
+}
+function showPix() {
+  drawPix($('pixCanvas'), pix);
+  $('pixColors').innerHTML = pix.pal.map((c, i) => `<button style="background:rgb(${c})" aria-label="${esc(t('pix.color', { n: i + 1 }))}" aria-pressed="${i === pix.color}" onclick="pix.color = ${i}; pressOnly(this)"></button>`).join('');
+}
+function pixKeep() { pix.undo.push({ pal: pix.pal, px: [...pix.px] }); if (pix.undo.length > 30) pix.undo.shift(); }
+function pixUndo() { if (!pix.live && pix.undo.length) { Object.assign(pix, pix.undo.pop()); showPix(); } }
+function pixEmpty() { pixStop(); pixKeep(); Object.assign(pix, { pal: PIX_PALETTE, px: Array(PIX * PIX).fill(0) }); showPix(); }
+function pixStop() { pix.live = false; $('pixCam').lastElementChild.textContent = t('pix.cam'); }
+async function pixPhoto(input) {
+  const file = input.files[0], img = new Image(), p = pix;
+  input.value = '';
+  if (!file) return;
+  pixStop();
+  img.src = URL.createObjectURL(file);
+  try {
+    await img.decode();
+    if (pix !== p || !$('pixCanvas')) return;
+    pixKeep();
+    Object.assign(pix, pixFrom(img, img.naturalWidth, img.naturalHeight));
+    showPix();
+  } catch (e) { showToast(t('pix.badPhoto')); }
+  finally { URL.revokeObjectURL(img.src); }
+}
+// Live preview in dots; a second tap keeps the picture. Stops as soon as the editor is gone.
+async function pixCamera() {
+  if (pix.live) { pixStop(); showPix(); playSound('found'); return; }
+  const p = pix, cv = $('pixCanvas'), video = document.createElement('video'), here = () => pix === p && p.live && cv.isConnected && $('modalBg').classList.contains('open');
+  let stream;
+  pixKeep();
+  p.live = true;
+  $('pixCam').lastElementChild.textContent = t('pix.shoot');
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 } } });
+    if (!here()) return;
+    video.muted = video.playsInline = true;
+    video.srcObject = stream;
+    await video.play();
+    while (here()) {
+      if (video.videoWidth) { Object.assign(p, pixFrom(video, video.videoWidth, video.videoHeight, true)); drawPix(cv, p); }
+      await sleep(100);
+    }
+  } catch (e) {
+    if (here()) { pixStop(); showToast(t('pix.noCam')); }
+  } finally { stream?.getTracks().forEach(tr => tr.stop()); }
+}
+function pixDone() {
+  pixStop();
+  guestMe.img = encodePix(pix);
+  localStorage.setItem('pokevault_pixel', guestMe.img);
+  renderGuestCode();
+}
+
 // Own team as a code for the other phone
 let guestMe = null;
 function openGuestCode(team) {
   const name = getCollectorName();
   duelPick = null;
-  guestMe = { ids: team.map(c => c.cardId || c.id), fig: Math.max(0, ARENA.findIndex(a => !a.secret && a.name.toLowerCase() === name.toLowerCase())), name, say: '' };
+  guestMe = { ids: team.map(c => c.cardId || c.id), fig: Math.max(0, ARENA.findIndex(a => !a.secret && a.name.toLowerCase() === name.toLowerCase())), name, say: '', img: localStorage.getItem('pokevault_pixel') || '' };
+  renderGuestCode();
+}
+function renderGuestCode() {
+  const mine = localStorage.getItem('pokevault_pixel');
   const field = (key, max, ph) => `<label class="pick-title" style="display:block" for="guest-${key}">${esc(t('guest.' + key))}</label>
     <input class="settings-input guest-input" id="guest-${key}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}" value="${esc(guestMe[key])}" oninput="guestMe.${key} = this.value; drawGuestCode()">`;
   setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('guest.ready'))}</div>
@@ -5306,7 +5512,8 @@ function openGuestCode(team) {
     <button class="btn-confirm quiz-go" onclick="sendGuestCode()"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.send'))}</button>
     ${field('name', 24, t('guest.anon'))}${field('say', 60, t('guest.sayPh'))}
     <div class="pick-title">${esc(t('guest.fig'))}</div>
-    <div class="fav-strip">${ARENA.map((a, i) => a.secret && arenaWins() <= i ? '' : `<button class="fav-opt guest-fig" aria-label="${esc(a.name)}" aria-pressed="${i === guestMe.fig}" onclick="guestMe.fig = ${i}; pressOnly(this); drawGuestCode()">${arenaFace(i)}</button>`).join('')}</div>`);
+    <div class="fav-strip"><button class="fav-opt guest-fig pix-new" aria-label="${esc(t('pix.make'))}" onclick="openPixEditor()"><i class="ti ti-${mine ? 'pencil' : 'camera-plus'}" aria-hidden="true"></i></button>
+      ${mine ? `<button class="fav-opt guest-fig" aria-label="${esc(t('pix.mine'))}" aria-pressed="${!!guestMe.img}" onclick="guestMe.img = localStorage.getItem('pokevault_pixel'); pressOnly(this); drawGuestCode()">${pixFace(mine)}</button>` : ''}${ARENA.map((a, i) => a.secret && arenaWins() <= i ? '' : `<button class="fav-opt guest-fig" aria-label="${esc(a.name)}" aria-pressed="${!guestMe.img && i === guestMe.fig}" onclick="guestMe.fig = ${i}; guestMe.img = ''; pressOnly(this); drawGuestCode()">${arenaFace(i)}</button>`).join('')}</div>`);
   const fig = document.querySelector('.guest-fig[aria-pressed=true]');
   fig.parentElement.scrollLeft = fig.offsetLeft - 100;
   $('modalBg').scrollTop = 0;
@@ -5317,7 +5524,8 @@ async function drawGuestCode() {
   const box = $('guestQr');
   if (!box) return;
   qrcode.stringToBytes = x => [...new TextEncoder().encode(x)];   // umlauts
-  const qr = qrcode(0, 'M');
+  const qr = qrcode(0, guestMe.img ? 'L' : 'M');   // the picture needs the room
+  box.classList.toggle('big', !!guestMe.img);
   qr.addData(guestCode(guestMe));
   qr.make();
   box.innerHTML = qr.createSvgTag({ scalable: true, margin: 8 });
@@ -5343,10 +5551,10 @@ function renderDuelPick() {
   const { teams, foe, cup, tower, guest } = duelPick, used = tower === 'fresh' ? towerRun().used : [];
   setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(tower ? t({ fresh: 'tower.freshPick', share: 'guest.pickTeam' }[tower] || 'tower.pick') : cup ? t('duel.cupPick') : foe != null ? t('duel.challenge', { name: guest?.name || ARENA[foe].name }) : t('duel.pick', { name: duelName(teams.length - 1) }))}</div>
     <p class="level-sub" style="margin-bottom:14px">${esc(t({ fresh: 'tower.freshSub', share: 'guest.pickSub', team: 'tower.pickSub' }[tower] || 'duel.pickSub'))}</p>
-    ${guest ? `<div class="pick-title" style="margin-top:0">${esc(t('guest.team', { name: guest.name }))}</div><div class="tower-row" style="margin-bottom:16px">${arenaFace(foe)}${guest.cards.map(c => `<div><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}"></div>`).join('')}</div>` : ''}
+    ${guest ? `<div class="pick-title" style="margin-top:0">${esc(t('guest.team', { name: guest.name }))}</div><div class="tower-row" style="margin-bottom:16px">${guestFace(guest)}${guest.cards.map(c => `<div><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}"></div>`).join('')}</div>` : ''}
     ${foe != null && !cup && !tower && !guest ? `<div class="star-tasks"><strong>${esc(t('star.sub'))}</strong>${STARS.map((id, k) => `<div>${starIcon(starsOf(foe)[k])} ${esc(t('star.' + id, { n: STAR_SMALL }))}</div>`).join('')}</div>` : ''}
     <div class="duel-grid">${duelPool().filter(c => (teams.length === 1 || !teams[0].includes(c)) && !used.includes(c.uid)).map(c =>
-      `<button class="duel-pick" data-uid="${esc(c.uid)}" onclick="pickDuelCard('${esc(c.uid)}')" aria-label="${esc(quizName(c))}"><img src="${esc(thumbUrl(c.image))}" alt="" loading="lazy"><b></b></button>`).join('')}</div>
+      `<button class="duel-pick" data-uid="${esc(c.uid)}" onclick="pickDuelCard('${esc(c.uid)}')" aria-label="${esc(quizName(c))}"><img src="${esc(thumbUrl(c.image))}" alt="" loading="lazy"><b></b>${friendHearts(c) ? heartsHtml(c, 1) : ''}</button>`).join('')}</div>
     <div class="duel-foot"><button class="btn-close-modal" id="duelRandom" onclick="randomDuelTeam(this)"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> ${esc(t('duel.random'))}</button>
       <button class="btn-confirm quiz-go" id="duelDone" onclick="finishDuelTeam()">${esc(t(tower === 'fresh' ? 'tower.freshDone' : tower === 'share' ? 'guest.make' : teams.length === 1 && foe == null && !tower ? 'duel.next' : 'duel.start'))}</button></div>
     ${guest ? `<button class="btn-close-modal" style="margin-top:16px" onclick="removeGuest()">${esc(t('guest.remove'))}</button>` : ''}`);
@@ -5434,7 +5642,7 @@ function startDuel(teams, first, foe, cup, run, guest) {
 }
 // The trainer steps in front of the cards until the next drawDuel(). line: see ARENA `say`
 function showDuelTrainer(line) {
-  $('duelHalf1').insertAdjacentHTML('beforeend', `<div class="duel-trainer"><img src="${trainerArt(duel.foe)}" alt=""></div>`);
+  $('duelHalf1').insertAdjacentHTML('beforeend', `<div class="duel-trainer ${duel.guest?.img ? 'pix' : ''}"><img src="${duel.guest ? guestArt(duel.guest) : trainerArt(duel.foe)}" alt=""></div>`);
   const { guest } = duel;
   $('duelHalf0').querySelector('.duel-say').textContent = guest ? (!line && guest.say) || t(['guest.hi', 'guest.ha', 'guest.oh'][line], { name: guest.name }) : duel.run && !towerBoss(duel.run.floor)
     ? t(['tower.hi', 'tower.ha', 'tower.oh'][line], { n: duel.run.floor }) : ARENA[duel.foe].say[LANG][line];
@@ -5448,9 +5656,10 @@ function closeDuel() {
   duel = null;
   $('duel')?.remove();
   document.body.style.overflow = '';
+  renderCollection();   // new hearts
   syncLevel(true);   // medals give XP
 }
-function openDuelMenu(winner, medal, stars = [], record) {
+function openDuelMenu(winner, medal, stars = [], record, hearts = []) {
   if ($('duelMenu')) return;
   const { foe, cup, run, guest } = duel, solo = foe != null, won = solo && !winner, last = cup?.round === 2;
   const btn = (fn, label, main) => `<button class="${main ? 'btn-confirm quiz-go' : 'btn-close-modal'}" onclick="${fn}">${esc(t(label))}</button>`;
@@ -5458,11 +5667,12 @@ function openDuelMenu(winner, medal, stars = [], record) {
   let html;
   if (winner == null) html = `<h2>${esc(t(run ? 'tower.pauseQ' : cup ? 'duel.cupStopQ' : 'duel.stopQ'))}</h2>${run ? `<p>${esc(t('tower.pauseSub', { n: run.floor }))}</p>` : ''}` + btn("$('duelMenu').remove()", 'duel.resume', 1) + quit;
   else {
-    html = (solo ? `<img class="duel-menu-art" src="${trainerArt(foe)}" alt="">` : '')
+    html = (solo ? `<img class="duel-menu-art" src="${guest ? guestArt(guest) : trainerArt(foe)}" alt="">` : '')
       + `<h2>${esc(run ? t(won ? 'tower.won' : 'tower.lost', { n: run.floor }) : won ? t(cup && last ? 'duel.cupWon' : 'duel.won') : t('duel.win', { name: duelName(winner) }))}</h2>`
       + (cup && last && won ? `<p class="duel-cup">${duelTrophy}</p>` : '')
       + (medal ? `<p><i class="ti ti-medal" aria-hidden="true"></i> <strong>${esc(t('duel.medal', { n: XP.arena }))}</strong></p>` : '')
       + stars.map(id => `<p>${starIcon(true)} <strong>${esc(t('star.new', { n: XP.star }))}</strong><br>${esc(t('star.' + id, { n: STAR_SMALL }))}</p>`).join('')
+      + hearts.map(c => `<p>${heartsHtml(c)}<strong>${esc(t(friendHearts(c) === 5 ? 'fr.best' : 'fr.up', { card: quizName(c) }))}</strong></p>`).join('')
       + (run ? `<p><strong>${esc(record ? t('tower.record', { n: XP.tower }) : t('tower.best', { n: towerBest() }))}</strong></p>` : '')
       + (run && won && towerBoss(run.floor) ? `<p>${esc(t('tower.rest'))}</p>` : '');
     if (guest) html += `<p><strong>${esc(guestScore(guest))}</strong></p>` + btn(`startDuel(duel.teams, ${1 - winner}, duel.foe, null, null, duel.guest)`, 'duel.rematch', 1) + btn('closeDuel(); openGuests()', 'duel.more');
@@ -5678,6 +5888,7 @@ async function koDuelCard(j) {
     drawDuel([0, 1].map(n => t(n === i ? 'duel.won' : 'duel.lost')));
     const lost = d.foe != null && i === 1, medal = d.foe != null && !d.run && !d.guest && i === 0 && d.foe === arenaWins();
     const news = d.foe == null || i || d.run || d.guest ? [] : winStars(d.foe, d.players[0].team), record = d.run && towerDone(d, !lost);
+    const hearts = [0, 1].flatMap(k => d.foe != null && k ? [] : friendsFought(d.players[k].team, k === i, duelName(1 - k)));
     if (medal) localStorage.setItem('pokevault_arena', d.foe + 1);
     if (d.cup?.round === 2 && i === 0) localStorage.setItem('pokevault_cups', duelCups() + 1);
     if (d.guest) guestDone(d.guest, !lost);
@@ -5685,7 +5896,7 @@ async function koDuelCard(j) {
     playSound(lost ? 'escape' : 'level');
     if (!lost) fireConfetti();
     await sleep(d.foe != null ? 3000 : 1800);
-    if (duel === d) { $('duelMenu')?.remove(); openDuelMenu(i, medal, news, record); }
+    if (duel === d) { $('duelMenu')?.remove(); openDuelMenu(i, medal, news, record, hearts); }
   } else if (left.length === 1 || (d.foe != null && j === 1)) {
     d.choose = j;
     const smart = d.foe != null && j === 1 && Math.random() < d.skill && left.find(x => duelStrong(x, me));
