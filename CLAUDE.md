@@ -179,7 +179,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v43)
+## Features (Stand v45)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -242,6 +242,13 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   `readGuestCode()`) enthält nur Karten-IDs, Name, Figur und Spruch; Kampfdaten kommen immer von TCGdex. Alles daraus ist fremde Eingabe:
   immer `esc()`. `duel.foe` ist beim Gast nur die Figur, `duel.guest` der Gast: keine Orden, Sterne oder XP.
   Kein Link im QR-Code: Er würde Safari öffnen, und dort liegt nicht die Sammlung der Homescreen-App.
+- **Live-Kampf** (`openLive()`, im Karten-Duell): zwei Freunde, zwei iPhones, direkt verbunden per WebRTC. Nebeneinander scannen sie sich
+  gegenseitig (`PL2` hin, `PL3` zurück, `packLine()`), das braucht keinen Dienst. Klappt das nicht, reißt die Verbindung ab oder ist der
+  Freund woanders (`PL1` als Nachricht), hilft der öffentliche Dienst PeerJS beim Verbinden (`goOnline()`), vorher wird er nicht geladen.
+  Beide Geräte rechnen dasselbe Duell: jeder ist bei sich Spieler 0, übertragen werden nur Züge (`sendMove()`), alle Münzen kommen aus
+  `duel.rand` mit gemeinsamem Startwert. **In Duell-Regeln nie `Math.random()` direkt nehmen**, sonst laufen die Geräte auseinander
+  (`duelSum()` merkt es und bricht ab). Beide brauchen dieselbe `APP_VERSION`. Nachrichten sind nummeriert und werden nach einer Pause
+  nachgeschickt. Alles vom Freund ist fremde Eingabe: prüfen und `esc()`. Keine Orden, Sterne oder XP.
 - **Sterne**: drei Aufgaben je Arena-Trainer (`STARS`, `starChecks()`), werden am Duellende von selbst erkannt, auch im Turnier.
 - **3D-Karte** im Detail-Modal: `initTilt()` kippt `.card3d` zum Finger. `touch-action:pan-y` nicht entfernen,
   sonst lässt sich das Modal auf der Karte nicht mehr scrollen.
@@ -296,7 +303,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - Vor jedem Commit: JS-Syntax prüfen (`node --check` auf den extrahierten Script-Block).
 - Klammer-Balance der ganzen Datei nach Edits gegenchecken.
 - Keine externen JS-Libs einbauen ohne guten Grund (Ausnahmen: Tabler-Icons-Webfont via CDN;
-  jsQR und qrcode-generator für den Gast-Trainer, erst bei Bedarf geladen, feste Version + `integrity`-Hash, weil der API-Key im selben Speicher liegt).
+  jsQR, qrcode-generator und PeerJS für Gast-Trainer und Live-Kampf, erst bei Bedarf geladen, feste Version + `integrity`-Hash, weil der API-Key im selben Speicher liegt).
 
 ## Mögliche nächste Schritte (vom Nutzer/Strategie genannt, NICHT umgesetzt)
 
