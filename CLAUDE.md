@@ -68,6 +68,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_collectorName` — optionaler Sammler-Name (zeigt „{Name}' Sammlung" in der Topbar)
 - `pokevault_level` — höchstes erreichtes Trainer-Level (nur damit ein Aufstieg genau einmal gefeiert wird)
 - `pokevault_quiz` — `{xp, best, day, today}`: Quiz-XP gesamt, Rekord in Sternen, heute schon verdiente XP
+- `pokevault_arena` — Anzahl besiegter Arena-Trainer (immer der Reihe nach)
+- `pokevault_cups` — Anzahl gewonnener Turniere
 - `pokevault_look` — gewähltes Design (`blau`|`rot`|`neon`|`pixel`|`gold`)
 - `pokevault_favCard` — `uid` der Lieblingskarte auf der Trainer-Karte (Default = teuerste Karte)
 - `pokevault_sound` — Sounds an/aus (`'0'` = aus)
@@ -114,7 +116,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   types,        // Array, z.B. ["Fire"] (TCGdex EN; für Typ-Challenges)
   addedAt,      // Timestamp
   nameDe        // optional: deutscher Name, vom Karten-Quiz nachgeladen (`name` ist englisch),
-  duel          // optional: { hp, types, weak, atks } fürs Karten-Duell; hp 0 = kann nicht kämpfen
+  duel          // optional: { v, hp, types, weak, atks } fürs Karten-Duell; hp 0 = kann nicht kämpfen
 }
 ```
 
@@ -172,7 +174,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v36)
+## Features (Stand v37)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -210,11 +212,21 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Karten-Quiz** (Banner in „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
   werdenden Bild erkennen. `.quiz-img` zeigt nur das Artwork-Fenster, der Name darüber bleibt abgeschnitten.
   XP pro Tag gedeckelt (`QUIZ_XP_PER_DAY`), gespielt werden darf beliebig oft.
-- **Karten-Duell** (Banner in „Spielen", ab 6 Pokémon-Karten): zwei Spieler, das iPhone liegt zwischen ihnen, darum steht
+- **Karten-Duell** (Banner in „Spielen", `openDuelHome()`; zu zweit ab 6 Pokémon-Karten): zwei Spieler, das iPhone liegt zwischen ihnen, darum steht
   die obere Hälfte auf dem Kopf (`.duel-half.far`). Je 3 Karten, 1 Kraft pro Zug, Angriffe kosten so viel Kraft wie auf der Karte.
   Schaden nur über `duelDamage()`: Anteil der gegnerischen KP statt aufgedruckter Zahl, damit kleine Karten Chancen haben.
-  Nach Änderungen daran `node tests/duel.js`. Kampfdaten liegen als `duel` auf der Karte (offline spielbar), Kartentexte
-  (Münzwurf, Gift, Heilung) zählen nicht. Nach jedem `await` prüfen, ob `duel` noch dasselbe Spiel ist.
+  Nach Änderungen daran `node tests/duel.js`. Kampfdaten liegen als `duel` auf der Karte (offline spielbar), alte Stände
+  (`duel.v` < `DUEL_DATA`) werden nachgeladen. Nach jedem `await` prüfen, ob `duel` noch dasselbe Spiel ist.
+- **Arena** (im Karten-Duell, allein, ab 3 Pokémon-Karten): acht Trainer aus `ARENA`, `duel.foe` ist der Index (fehlt bei zwei
+  Spielern). Spieler 1 im Code ist dann der Computer: `duelBotMove()` denkt mit Wahrscheinlichkeit `skill`, sonst Zufall.
+  Trainerkarten stehen mit Kampfdaten im Code (Set 151), eigene Namen, keine Figuren aus den Spielen. Neue Trainer oder andere
+  `skill`-Werte mit `node tests/duel.js` prüfen (Siegquote je Trainer). Jeder erste Sieg gibt 50 XP.
+  Die Pixel-Bilder (`TRAINER_ART`, Base64-PNG) sind selbst gezeichnet, keine Grafiken aus den Spielen übernehmen.
+- **Spezialattacken**: `duelFx()` liest den englischen Kartentext und erkennt Gift, Brand, Schlaf, Lähmung, Verwirrung, Heilung,
+  Schutz und Münzwurf, alles andere zählt nicht. Regeln nur in `duelUpkeep()` und `duelHit()` (ohne DOM, laufen im Test mit).
+  Niemand setzt zwei Züge hintereinander aus (`rested`), Auswechseln heilt den Zustand.
+- **Turnier** (`openDuelCup()`): drei Trainer nacheinander mit denselben drei Karten, dazwischen geheilt. Gibt nur einen Pokal
+  (`pokevault_cups`), keine XP für den Turniersieg.
 - **3D-Karte** im Detail-Modal: `initTilt()` kippt `.card3d` zum Finger. `touch-action:pan-y` nicht entfernen,
   sonst lässt sich das Modal auf der Karte nicht mehr scrollen.
 - **Wochen-Challenges**: jede Woche eine neue Aufgabe (12er-Zyklus, Scan-to-complete),
