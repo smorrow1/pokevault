@@ -103,7 +103,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   cardNumber,   // localId, z.B. "58"
   hp,           // Zahl oder null (für KP-Challenges; nur bei neueren Scans gesetzt)
   types,        // Array, z.B. ["Fire"] (TCGdex EN; für Typ-Challenges)
-  addedAt       // Timestamp
+  addedAt,      // Timestamp
+  nameDe        // optional: deutscher Name, vom Karten-Quiz nachgeladen (`name` ist englisch)
 }
 ```
 
@@ -137,7 +138,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v28)
+## Features (Stand v29)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
