@@ -174,7 +174,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v38)
+## Features (Stand v39)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -217,10 +217,10 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   Schaden nur über `duelDamage()`: Anteil der gegnerischen KP statt aufgedruckter Zahl, damit kleine Karten Chancen haben.
   Nach Änderungen daran `node tests/duel.js`. Kampfdaten liegen als `duel` auf der Karte (offline spielbar), alte Stände
   (`duel.v` < `DUEL_DATA`) werden nachgeladen. Nach jedem `await` prüfen, ob `duel` noch dasselbe Spiel ist.
-- **Arena** (im Karten-Duell, allein, ab 3 Pokémon-Karten): acht Trainer aus `ARENA`, `duel.foe` ist der Index (fehlt bei zwei
+- **Arena** (im Karten-Duell, allein, ab 3 Pokémon-Karten): zehn Trainer aus `ARENA`, `duel.foe` ist der Index (fehlt bei zwei
   Spielern). Spieler 1 im Code ist dann der Computer: `duelBotMove()` denkt mit Wahrscheinlichkeit `skill`, sonst Zufall.
-  Trainerkarten stehen mit Kampfdaten im Code (Set 151), eigene Namen, keine Figuren aus den Spielen. Neue Trainer oder andere
-  `skill`-Werte mit `node tests/duel.js` prüfen (Siegquote je Trainer). Jeder erste Sieg gibt 50 XP.
+  Trainerkarten stehen mit Kampfdaten im Code (Set 151), eigene Namen, keine Figuren aus den Spielen (Rayene und Sönke auf Wunsch des Besitzers). Neue Trainer oder andere
+  `skill`-Werte mit `node tests/duel.js` prüfen (Siegquote je Trainer). Jeder erste Sieg gibt 50 XP. Neue Trainer nur hinten anhängen, sonst stimmt `pokevault_arena` nicht mehr.
   Die Pixel-Bilder (`TRAINER_ART`, Base64-PNG) sind selbst gezeichnet, keine Grafiken aus den Spielen übernehmen.
 - **Spezialattacken**: `duelFx()` liest den englischen Kartentext und erkennt Gift, Brand, Schlaf, Lähmung, Verwirrung, Heilung,
   Schutz und Münzwurf, alles andere zählt nicht. Regeln nur in `duelUpkeep()` und `duelHit()` (ohne DOM, laufen im Test mit).
