@@ -1,12 +1,12 @@
 // Plays random duels with the rules from index.html. Run: node tests/duel.js
 const assert = require('assert');
 const src = require('fs').readFileSync(__dirname + '/../index.html', 'utf8');
-const names = ['duelDamage', 'duelUpkeep', 'duelHit', 'duelFx', 'duelStats', 'duelBotMove'];
-const rules = new Function(src.match(/^const (DUEL_MAX_ENERGY|DUEL_DATA|DUEL_SKIP|duelStrong) = .*$/mg).join('\n')
+const names = ['duelDamage', 'duelUpkeep', 'duelHit', 'duelFx', 'duelStats', 'duelBotMove', 'shuffle', 'arenaCard', 'starChecks', 'towerPower', 'towerFoe'];
+const rules = new Function(src.match(/^const (DUEL_MAX_ENERGY|DUEL_DATA|DUEL_SKIP|duelStrong|STAR_SMALL|towerBoss|towerHeal) = .*$/mg).join('\n')
   + src.match(/^const ARENA = \[[\s\S]*?^\];/m)[0]
   + names.map(f => src.match(new RegExp(`^function ${f}\\([\\s\\S]*?^}`, 'm'))[0]).join('\n')
-  + `; return { ${names}, ARENA }`)();
-const { duelDamage, duelUpkeep, duelHit, duelFx, duelStats, duelBotMove, ARENA } = rules;
+  + `; return { ${names}, ARENA, STAR_SMALL, towerBoss, towerHeal }`)();
+const { duelDamage, duelUpkeep, duelHit, duelFx, duelStats, duelBotMove, shuffle, arenaCard, starChecks, towerPower, towerFoe, ARENA, STAR_SMALL, towerBoss, towerHeal } = rules;
 
 // Random real cards from eight sets (1999 to 2025): [HP, type, weakness, [damage, cost, special effect], ...]
 const card = ([hp, type, weak, ...attacks]) => duelStats({ hp, types: [type], weaknesses: [{ type: weak }], attacks: attacks.map(([damage, cost, effect]) => ({ name: 'x', damage, effect, cost: Array(cost).fill('Colorless') })) });
@@ -78,13 +78,16 @@ const pool = [...small, ...big];
 const trio = l => [...l].sort(() => Math.random() - 0.5).slice(0, 3);
 
 // Both sides are played by the computer, with the given skill
-function play(teams, skills, start = 0) {
-  const p = teams.map((team, i) => ({ team: team.map(s => ({ c: { duel: s }, hp: s.hp })), at: 0, energy: i && start }));
+// hp and energy: what the first player brings along in the tower
+function play(teams, skills, start = 0, hp = teams[0].map(s => s.hp), energy = 0) {
+  const p = teams.map((team, i) => ({ team: team.map(s => ({ c: { duel: s }, hp: s.hp })), at: 0, energy: i ? start : energy }));
+  p[0].team.forEach((x, k) => { x.hp = hp[k]; });
+  p[0].at = hp.findIndex(x => x > 0);
   for (let n = 1, w = Math.random() < 0.5 ? 0 : 1; n < 500; n++, w = 1 - w) {
     const me = p[w], it = p[1 - w], next = x => (x.at = x.team.findIndex(c => c.hp > 0)) < 0;
     const up = duelUpkeep(me);
     if (up.skip) continue;
-    if (!me.team[me.at].hp && next(me)) return { winner: 1 - w, turns: n };
+    if (!me.team[me.at].hp && next(me)) return { winner: 1 - w, turns: n, team: p[0].team };
     let m;
     while ((m = duelBotMove(me, it, skills[w])).swap != null) {
       assert(me.team[m.swap].hp > 0 && me.energy > 0);
@@ -98,7 +101,7 @@ function play(teams, skills, start = 0) {
     if (x.st === 'confuse') { x.st = null; if (Math.random() < 0.5) continue; }
     duelHit(x, t, a);
     assert(x.hp > 0 && x.hp <= x.c.duel.hp && t.hp >= 0);
-    if (!t.hp && next(it)) return { winner: w, turns: n };
+    if (!t.hp && next(it)) return { winner: w, turns: n, team: p[0].team };
   }
   assert.fail('duel never ends');
 }
@@ -132,3 +135,47 @@ console.log('arena, wins in %:', ARENA.map((a, i) => a.name + ' ' + rates[i]).jo
 const open = rates.filter((r, i) => !ARENA[i].secret);
 assert(open[0] > 70 && open.at(-1) > 15 && open.at(-1) < 50, 'easy start, hard but beatable end');
 assert(ARENA.findIndex(a => a.secret) === ARENA.length - 1 && rates.at(-1) > 3 && rates.at(-1) < open.at(-1), 'the secret one is last and the hardest');
+
+// Stars: chance of a thinking player per attempt, with a team picked for the star
+const stars = ARENA.map((foe, f) => ['small', 'type', 'safe'].map((id, k) => {
+  let won = 0;
+  for (let i = 0; i < 1000; i++) {
+    const type = shuffle(['Grass', 'Psychic', 'Darkness', 'Water', 'Fighting'])[0];
+    const mine = trio(id === 'small' ? pool.filter(c => c.hp <= STAR_SMALL) : id === 'type' ? pool.filter(c => c.types[0] === type) : pool);
+    const r = play([mine, team(foe)], [1, foe.skill], foe.energy);
+    won += r.winner === 0 && starChecks(r.team)[k];
+  }
+  return won / 10;
+}));
+console.log('stars, chance in %:', ARENA.map((a, i) => `${a.name} ${stars[i].map(Math.round).join('/')}`).join(', '));
+assert(stars.every(([small, type]) => small && type), 'random teams of that kind can win; the third star needs a well chosen team');
+
+// Tower: how high does a player get with `size` cards in the collection? A clever one tries out in the
+// head which help and which fresh card suits the next opponent best, the other one takes what comes.
+function climb(size, clever) {
+  let cards = shuffle(pool).slice(0, size), foe = towerFoe(1, ARENA.length), power = towerPower(1);
+  const theirs = () => foe.cards.map(([f, k]) => arenaCard(ARENA[f].cards[k]).duel);
+  const fight = me => play([me.team, theirs()], [clever ? 1 : 0.6, power.skill], power.energy, me.hp, me.energy);
+  const chance = me => { let n = 0; for (let i = 0; i < 12; i++) { const r = fight(me); n += r.winner ? 0 : 1 + r.team.reduce((a, x) => a + x.hp / x.c.duel.hp, 0) / 3; } return n; };
+  let me = { team: cards.splice(0, 3), energy: 0 };
+  me.hp = me.team.map(c => c.hp);
+  for (let floor = 1; floor < 500; floor++) {
+    assert.equal(foe.cards.length, power.size);
+    const r = fight(me);
+    if (r.winner) return floor - 1;
+    const { team } = me, hp = team.map((c, k) => towerBoss(floor) ? c.hp : r.team[k].hp);
+    foe = towerFoe(floor + 1, ARENA.length); power = towerPower(floor + 1);
+    const share = hp.map((x, k) => x / team[k].hp), low = share.indexOf(Math.min(...share));
+    const fresh = cards.map(c => ({ team: team.with(low, c), hp: hp.with(low, c.hp), energy: 0, c }));
+    const heal = { team, hp: hp.map((x, k) => towerHeal(x, team[k].hp)), energy: 0 };
+    if (clever) me = [heal, { team, hp, energy: 3 }, ...fresh].map(m => [chance(m), m]).sort((a, b) => b[0] - a[0])[0][1];
+    else me = !hp[low] && fresh.length ? fresh[0] : heal;
+    if (me.c) cards = cards.filter(c => c !== me.c);
+  }
+  assert.fail('the tower has to end at some point');
+}
+const climbs = (size, clever) => Array.from({ length: 200 }, () => climb(size, clever)).sort((a, b) => a - b);
+const show = l => `half ${l[100]}, one in ten ${l[180]}, best ${l[199]}`;
+const [few, many, kid] = [climbs(6, true), climbs(40, true), climbs(40, false)];
+console.log(`tower, floors reached: clever, 6 cards: ${show(few)}; clever, 40 cards: ${show(many)}; less clever, 40 cards: ${show(kid)}`);
+assert(kid[100] >= 4 && many[100] > kid[100] && many[100] > few[100] && many[180] < 60, 'a first climb is fun, skill and more cards take you higher');
