@@ -163,6 +163,10 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   `addCard()`, vorher nur „erkannt", weil die Karte erst dann gespeichert ist.
 - **Textfenster `say()`**: schließt per Tipp oder nach `hold` ms. Ein neues `say()` ersetzt das alte.
 - **`addCard()` hält Popups und Level-Karte zurück** (`celebrationActive`, `xpFilling`), bis der XP-Balken voll ist.
+- **Entwicklungs-Szene**: `EVO_LINES` ist eine feste Liste englischer Namen (ohne Baby-Pokémon), dadurch braucht sie kein
+  Netz und kein neues Feld am Kartenmodell. `evoSpecies()` nimmt den längsten Treffer als ganzes Wort („Dark Charizard",
+  „Raichu ex"). Läuft über die `celebrationQueue` vor den Popups. `EVO_MS` = Länge des Sounds `evolve`: nur zusammen
+  ändern. Wechsel im Flackern nie schneller als 170 ms (Krampfanfall-Risiko).
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
@@ -191,6 +195,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   (höchstes je erreichtes Level zählt).
 - **Fang-Szene** beim Scannen (Wurf, Ball wackelt, Klick, Fanfare, oder die Karte springt wieder raus), **Textfenster**,
   **XP-Balken** nach dem Hinzufügen, **Blenden-Übergang** ins Quiz (`battleWipe()`).
+- **Entwicklung** (`playEvolution()`): kommt die letzte fehlende Art einer Reihe dazu (Glumanda, Glutexo, Glurak), verwandeln
+  sich die eigenen Karten ineinander. Nochmal ansehen über „Entwicklung ansehen" im Detail-Modal, auch für ältere Reihen.
 - **Sounds** beim Auslösen, Treffer, Hinzufügen, im Quiz und bei Feiern, abschaltbar in den Einstellungen.
 - **Karten-Quiz** (Banner in „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
   werdenden Bild erkennen. `.quiz-img` zeigt nur das Artwork-Fenster, der Name darüber bleibt abgeschnitten.
