@@ -71,6 +71,9 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_arena` — Anzahl besiegter Arena-Trainer (immer der Reihe nach)
 - `pokevault_secret` — Szene mit dem geheimen Gegner schon gesehen
 - `pokevault_cups` — Anzahl gewonnener Turniere
+- `pokevault_stars` — `{ARENA-Index: [bool, bool, bool]}`: Sterne je Trainer, Reihenfolge wie `STARS`
+- `pokevault_tower` — höchste geschaffte Etage im Endlos-Turm
+- `pokevault_towerRun` — laufender Aufstieg (Etage, Team mit KP, verbrauchte Karten, nächster Gegner), fehlt ohne Aufstieg
 - `pokevault_look` — gewähltes Design (`blau`|`rot`|`neon`|`pixel`|`gold`)
 - `pokevault_favCard` — `uid` der Lieblingskarte auf der Trainer-Karte (Default = teuerste Karte)
 - `pokevault_sound` — Sounds an/aus (`'0'` = aus)
@@ -175,7 +178,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v41)
+## Features (Stand v42)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -230,6 +233,11 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   Niemand setzt zwei Züge hintereinander aus (`rested`), Auswechseln heilt den Zustand.
 - **Turnier** (`openDuelCup()`): drei Trainer nacheinander mit denselben drei Karten, dazwischen geheilt. Gibt nur einen Pokal
   (`pokevault_cups`), keine XP für den Turniersieg.
+- **Endlos-Turm** (`openTower()`, im Karten-Duell): Schaden bleibt von Etage zu Etage, nach jedem Sieg eine von drei Hilfen (Trank,
+  Kraft, frische Karte). Jede Karte darf pro Aufstieg nur einmal mit, darum hilft eine große Sammlung. Jede fünfte Etage ist ein Boss
+  mit eigenen Karten, danach sind alle wieder fit. `duel.run` = laufender Aufstieg, gespeichert zwischen den Etagen (Pause geht immer).
+  Schwierigkeit nur über `towerPower()`, danach `node tests/duel.js` (spielt ganze Aufstiege). XP nur für neue Rekorde.
+- **Sterne**: drei Aufgaben je Arena-Trainer (`STARS`, `starChecks()`), werden am Duellende von selbst erkannt, auch im Turnier.
 - **3D-Karte** im Detail-Modal: `initTilt()` kippt `.card3d` zum Finger. `touch-action:pan-y` nicht entfernen,
   sonst lässt sich das Modal auf der Karte nicht mehr scrollen.
 - **Wochen-Challenges**: jede Woche eine neue Aufgabe (12er-Zyklus, Scan-to-complete),
