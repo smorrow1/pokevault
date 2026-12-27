@@ -1,12 +1,12 @@
 // Plays random duels with the rules from index.html. Run: node tests/duel.js
 const assert = require('assert');
 const src = require('fs').readFileSync(__dirname + '/../index.html', 'utf8');
-const names = ['duelDamage', 'duelUpkeep', 'duelHit', 'duelFx', 'duelStats', 'duelBotMove', 'shuffle', 'arenaCard', 'starChecks', 'towerPower', 'towerFoe', 'guestCode', 'readGuestCode'];
+const names = ['duelDamage', 'duelUpkeep', 'duelHit', 'duelFx', 'duelStats', 'duelBotMove', 'shuffle', 'arenaCard', 'starChecks', 'towerPower', 'towerFoe', 'guestCode', 'readGuestCode', 'seededRandom', 'packLine', 'unpackLine', 'readLiveCode'];
 const rules = new Function(src.match(/^const (DUEL_MAX_ENERGY|DUEL_DATA|DUEL_SKIP|duelStrong|STAR_SMALL|towerBoss|towerHeal) = .*$/mg).join('\n')
   + src.match(/^const ARENA = \[[\s\S]*?^\];/m)[0]
   + names.map(f => src.match(new RegExp(`^function ${f}\\([\\s\\S]*?^}`, 'm'))[0]).join('\n')
   + `; return { ${names}, ARENA, STAR_SMALL, towerBoss, towerHeal }`)();
-const { duelDamage, duelUpkeep, duelHit, duelFx, duelStats, duelBotMove, shuffle, arenaCard, starChecks, towerPower, towerFoe, guestCode, readGuestCode, ARENA, STAR_SMALL, towerBoss, towerHeal } = rules;
+const { duelDamage, duelUpkeep, duelHit, duelFx, duelStats, duelBotMove, shuffle, arenaCard, starChecks, towerPower, towerFoe, guestCode, readGuestCode, seededRandom, packLine, unpackLine, readLiveCode, ARENA, STAR_SMALL, towerBoss, towerHeal } = rules;
 
 // Random real cards from eight sets (1999 to 2025): [HP, type, weakness, [damage, cost, special effect], ...]
 const card = ([hp, type, weak, ...attacks]) => duelStats({ hp, types: [type], weaknesses: [{ type: weak }], attacks: attacks.map(([damage, cost, effect]) => ({ name: 'x', damage, effect, cost: Array(cost).fill('Colorless') })) });
@@ -185,3 +185,16 @@ const ids = ['base1-58', 'sv03.5-007', 'swsh12.5gg-GG70'];
 const code = guestCode({ fig: 9, name: ' Sö|nke <b>\n', say: 'Los, zeig’s mir!', ids });
 assert.deepEqual(readGuestCode('Hallo! Füge das ein:\n\n' + code + '\nGesendet von unterwegs'), { fig: 9, name: 'Sö nke <b>', say: 'Los, zeig’s mir!', ids });
 for (const bad of ['', undefined, 'PV1|99|x|a,b,c||', 'PV1|1|x|a,b||', 'PV1|1|x|a,,c||', code.slice(0, -3)]) assert.equal(readGuestCode(bad), null);
+
+// Live duel: the same seed gives both phones the same coins, and a code survives the trip
+const [coinsA, coinsB, coinsC] = [7, 7, 8].map(seed => Array.from({ length: 2000 }, seededRandom(seed)));
+assert.deepEqual(coinsA, coinsB);
+assert.notDeepEqual(coinsA, coinsC);
+assert(Math.abs(coinsA.filter(x => x < 0.5).length - 1000) < 120, 'fair coins');
+const id = 'pv' + 'a1'.repeat(10), print = Array(32).fill('AB').join(':');
+const line = packLine(`a=ice-ufrag:ab+/\r\na=ice-pwd:${'x'.repeat(24)}\r\na=fingerprint:sha-256 ${print}\r\na=candidate:1 1 udp 2113937151 3f2a-11.local 50123 typ host\r\na=candidate:2 1 tcp 1 10.0.0.2 9 typ host\r\n`);
+const read = readLiveCode(`Hallo PL2|${id}|${line}| Tschüss`);
+assert(read.kind === 2 && read.id === id && packLine(read.line('actpass')) === line);
+assert(!line.includes('10.0.0.2'), 'only udp');
+assert.equal(readLiveCode(`PL1|${id}|`).kind, 1);
+for (const bad of ['', 'PL2|' + id + '|', `PL3|${id}|a,b,c|`, `PL2|${id}|${line.replace('ab+/', 'a\r\na=x')}|`, `PL2|${id}|${line},x_y|`, 'PL1|kurz|']) assert.equal(readLiveCode(bad), null);
