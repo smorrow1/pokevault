@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v37 — Arena mit Trainern, Turnier und Spezialattacken -->
+<!-- PokéVault v38 — Karten-Duell zeigt ×2 bei Schwäche -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -642,7 +642,8 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .duel-act:disabled{opacity:0.5;transform:none}
 .duel-act small{display:block;margin-top:2px;font-size:14px;color:#9A6A00}
 .duel-act strong{font-size:23px;font-weight:900}
-.duel-act.super strong{color:#C2183A}
+.duel-act.super strong{color:#C2183A;line-height:1;text-align:center}
+.duel-act em{display:block;width:max-content;margin:2px auto 0;padding:1px 7px;border-radius:99px;background:#C2183A;color:#fff;font-size:13px;font-style:normal;line-height:1.15}
 .duel-act.charge{grid-column:1/-1;min-height:44px;justify-content:center;background:var(--c-yellow);color:var(--c-ink)}
 .duel-x{position:absolute;z-index:4;right:8px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:3px solid #fff;background:#0B0D18;color:#fff;font-size:19px;cursor:pointer}
 /* Special effects */
@@ -1094,7 +1095,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v37';
+const APP_VERSION = 'v38';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -5100,7 +5101,7 @@ function drawDuelHalf(i, say) {
     </div>
     ${bot ? '' : `<div class="duel-acts">${s.atks.map((a, k) => {
       const hit = duelDamage(s, foe.c.duel, a);
-      return `<button class="duel-act ${hit.weak ? 'super' : ''}" onclick="duelAttack(${i},${k})" ${mine && a.cost <= p.energy ? '' : 'disabled'} ${s.atks.length === 1 ? 'style="grid-column:1/-1"' : ''}><span>${esc(duelAtkName(a))}<small><span role="img" aria-label="${a.cost}">${duelBolts(a.cost)}</span>${duelFxIcons(a)}</small></span><strong>${hit.dmg || ''}</strong></button>`;
+      return `<button class="duel-act ${hit.weak ? 'super' : ''}" onclick="duelAttack(${i},${k})" ${mine && a.cost <= p.energy ? '' : 'disabled'} ${s.atks.length === 1 ? 'style="grid-column:1/-1"' : ''}><span>${esc(duelAtkName(a))}<small><span role="img" aria-label="${a.cost}">${duelBolts(a.cost)}</span>${duelFxIcons(a)}</small></span><strong>${hit.dmg || ''}${hit.weak ? `<em role="img" aria-label="${esc(t('duel.weak'))}">×2</em>` : ''}</strong></button>`;
     }).join('')}
       <button class="duel-act charge" onclick="duelCharge(${i})" ${mine ? '' : 'disabled'}>${esc(t('duel.charge'))} +1 ${duelBolts(1)}</button></div>`}`;
 }
