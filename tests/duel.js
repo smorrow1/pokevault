@@ -1,12 +1,12 @@
 // Plays random duels with the rules from index.html. Run: node tests/duel.js
 const assert = require('assert');
 const src = require('fs').readFileSync(__dirname + '/../index.html', 'utf8');
-const names = ['duelDamage', 'duelUpkeep', 'duelHit', 'duelFx', 'duelStats', 'duelBotMove', 'shuffle', 'arenaCard', 'starChecks', 'towerPower', 'towerFoe'];
+const names = ['duelDamage', 'duelUpkeep', 'duelHit', 'duelFx', 'duelStats', 'duelBotMove', 'shuffle', 'arenaCard', 'starChecks', 'towerPower', 'towerFoe', 'guestCode', 'readGuestCode'];
 const rules = new Function(src.match(/^const (DUEL_MAX_ENERGY|DUEL_DATA|DUEL_SKIP|duelStrong|STAR_SMALL|towerBoss|towerHeal) = .*$/mg).join('\n')
   + src.match(/^const ARENA = \[[\s\S]*?^\];/m)[0]
   + names.map(f => src.match(new RegExp(`^function ${f}\\([\\s\\S]*?^}`, 'm'))[0]).join('\n')
   + `; return { ${names}, ARENA, STAR_SMALL, towerBoss, towerHeal }`)();
-const { duelDamage, duelUpkeep, duelHit, duelFx, duelStats, duelBotMove, shuffle, arenaCard, starChecks, towerPower, towerFoe, ARENA, STAR_SMALL, towerBoss, towerHeal } = rules;
+const { duelDamage, duelUpkeep, duelHit, duelFx, duelStats, duelBotMove, shuffle, arenaCard, starChecks, towerPower, towerFoe, guestCode, readGuestCode, ARENA, STAR_SMALL, towerBoss, towerHeal } = rules;
 
 // Random real cards from eight sets (1999 to 2025): [HP, type, weakness, [damage, cost, special effect], ...]
 const card = ([hp, type, weak, ...attacks]) => duelStats({ hp, types: [type], weaknesses: [{ type: weak }], attacks: attacks.map(([damage, cost, effect]) => ({ name: 'x', damage, effect, cost: Array(cost).fill('Colorless') })) });
@@ -179,3 +179,9 @@ const show = l => `half ${l[100]}, one in ten ${l[180]}, best ${l[199]}`;
 const [few, many, kid] = [climbs(6, true), climbs(40, true), climbs(40, false)];
 console.log(`tower, floors reached: clever, 6 cards: ${show(few)}; clever, 40 cards: ${show(many)}; less clever, 40 cards: ${show(kid)}`);
 assert(kid[100] >= 4 && many[100] > kid[100] && many[100] > few[100] && many[180] < 60, 'a first climb is fun, skill and more cards take you higher');
+
+// Guest trainer codes survive a chat message and strange names; anything broken is refused
+const ids = ['base1-58', 'sv03.5-007', 'swsh12.5gg-GG70'];
+const code = guestCode({ fig: 9, name: ' Sö|nke <b>\n', say: 'Los, zeig’s mir!', ids });
+assert.deepEqual(readGuestCode('Hallo! Füge das ein:\n\n' + code + '\nGesendet von unterwegs'), { fig: 9, name: 'Sö nke <b>', say: 'Los, zeig’s mir!', ids });
+for (const bad of ['', undefined, 'PV1|99|x|a,b,c||', 'PV1|1|x|a,b||', 'PV1|1|x|a,,c||', code.slice(0, -3)]) assert.equal(readGuestCode(bad), null);

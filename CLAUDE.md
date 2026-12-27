@@ -74,6 +74,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_stars` — `{ARENA-Index: [bool, bool, bool]}`: Sterne je Trainer, Reihenfolge wie `STARS`
 - `pokevault_tower` — höchste geschaffte Etage im Endlos-Turm
 - `pokevault_towerRun` — laufender Aufstieg (Etage, Team mit KP, verbrauchte Karten, nächster Gegner), fehlt ohne Aufstieg
+- `pokevault_guests` — Gast-Trainer (höchstens 12): Name, Figur, Spruch, drei Karten mit Kampfdaten, Siege/Niederlagen
 - `pokevault_look` — gewähltes Design (`blau`|`rot`|`neon`|`pixel`|`gold`)
 - `pokevault_favCard` — `uid` der Lieblingskarte auf der Trainer-Karte (Default = teuerste Karte)
 - `pokevault_sound` — Sounds an/aus (`'0'` = aus)
@@ -178,7 +179,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v42)
+## Features (Stand v43)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -237,6 +238,10 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   Kraft, frische Karte). Jede Karte darf pro Aufstieg nur einmal mit, darum hilft eine große Sammlung. Jede fünfte Etage ist ein Boss
   mit eigenen Karten, danach sind alle wieder fit. `duel.run` = laufender Aufstieg, gespeichert zwischen den Etagen (Pause geht immer).
   Schwierigkeit nur über `towerPower()`, danach `node tests/duel.js` (spielt ganze Aufstiege). XP nur für neue Rekorde.
+- **Gast-Trainer** (`openGuests()`): ein Freund schickt sein Team als QR-Code oder Nachricht, kein Server. Der Code (`guestCode()` /
+  `readGuestCode()`) enthält nur Karten-IDs, Name, Figur und Spruch; Kampfdaten kommen immer von TCGdex. Alles daraus ist fremde Eingabe:
+  immer `esc()`. `duel.foe` ist beim Gast nur die Figur, `duel.guest` der Gast: keine Orden, Sterne oder XP.
+  Kein Link im QR-Code: Er würde Safari öffnen, und dort liegt nicht die Sammlung der Homescreen-App.
 - **Sterne**: drei Aufgaben je Arena-Trainer (`STARS`, `starChecks()`), werden am Duellende von selbst erkannt, auch im Turnier.
 - **3D-Karte** im Detail-Modal: `initTilt()` kippt `.card3d` zum Finger. `touch-action:pan-y` nicht entfernen,
   sonst lässt sich das Modal auf der Karte nicht mehr scrollen.
@@ -290,7 +295,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   `t()`/`data-i18n`, nicht hartkodieren. Code-Kommentare: Englisch (kurz, wo nötig).
 - Vor jedem Commit: JS-Syntax prüfen (`node --check` auf den extrahierten Script-Block).
 - Klammer-Balance der ganzen Datei nach Edits gegenchecken.
-- Keine externen JS-Libs einbauen ohne guten Grund (Ausnahme: Tabler-Icons-Webfont via CDN).
+- Keine externen JS-Libs einbauen ohne guten Grund (Ausnahmen: Tabler-Icons-Webfont via CDN;
+  jsQR und qrcode-generator für den Gast-Trainer, erst bei Bedarf geladen, feste Version + `integrity`-Hash, weil der API-Key im selben Speicher liegt).
 
 ## Mögliche nächste Schritte (vom Nutzer/Strategie genannt, NICHT umgesetzt)
 
