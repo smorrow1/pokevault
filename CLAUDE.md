@@ -181,7 +181,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v46)
+## Features (Stand v48)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -219,6 +219,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Karten-Quiz** (Banner in „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
   werdenden Bild erkennen. `.quiz-img` zeigt nur das Artwork-Fenster, der Name darüber bleibt abgeschnitten.
   XP pro Tag gedeckelt (`QUIZ_XP_PER_DAY`), gespielt werden darf beliebig oft.
+- **Duell-Menü** (`openDuelHome()`): oben die Arena als einziger farbiger Knopf, darunter ruhige Kacheln (`tile()`) mit Name und höchstens
+  drei Worten. Muss ohne Scrollen passen. Neue Spielarten als Kachel, Erklärungen auf deren eigene Seite. Trainerliste: `openArena()`.
 - **Karten-Duell** (Banner in „Spielen", `openDuelHome()`; zu zweit ab 6 Pokémon-Karten): zwei Spieler, das iPhone liegt zwischen ihnen, darum steht
   die obere Hälfte auf dem Kopf (`.duel-half.far`). Je 3 Karten, 1 Kraft pro Zug, Angriffe kosten so viel Kraft wie auf der Karte.
   Schaden nur über `duelDamage()`: Anteil der gegnerischen KP statt aufgedruckter Zahl, damit kleine Karten Chancen haben.
