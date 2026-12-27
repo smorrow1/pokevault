@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v47 — Karten-Duell: aufgeräumtes Menü -->
+<!-- PokéVault v48 — Freundschaft mit Karten und eigene Trainer-Figur -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -678,6 +678,31 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .star-tasks .ti{font-size:17px;vertical-align:-2px}
 /* Endless tower */
 .quiz-banner.tower-banner{width:100%;margin:14px 0 0;background:linear-gradient(135deg,#4B2BB8,#1A6FB5);box-shadow:0 5px 0 #2A1670}
+.hearts{display:inline-flex;align-items:center;gap:1px;color:#E0245E;font-size:14px;font-weight:900;vertical-align:-2px}
+.duel-pick .hearts{position:absolute;left:4px;bottom:4px;padding:2px 6px;border-radius:99px;background:#fff;font-size:13px}
+.duel-menu .hearts{display:flex;justify-content:center;font-size:20px}
+.friend{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--c-surface-2);color:var(--c-text)}
+.friend .hearts{margin-left:6px;font-size:20px;vertical-align:-3px}
+.friend-say{margin:8px 0 10px;font-size:15px;font-weight:700;line-height:1.35}
+.friend.friend .friend-bar{background:linear-gradient(90deg,#E0245E,#FF8FB3)}
+.friend details{margin-top:10px;font-size:14px;line-height:1.7}
+.friend summary{min-height:32px;font-weight:800;cursor:pointer}
+.coll-card.bff.bff.bff{border-color:transparent;background:linear-gradient(var(--c-surface),var(--c-surface)) padding-box,linear-gradient(135deg,#FF6F9F,#FFD43B 35%,#E0245E 65%,#FFD43B) border-box}
+.card3d.bff{padding:6px;border-radius:17px;background:linear-gradient(135deg,#FF6F9F,#FFD43B 35%,#E0245E 65%,#FFD43B)}
+.fig-new{display:flex;align-items:center;justify-content:center;height:56px;background:var(--c-track);color:var(--c-text);font-size:26px}
+.fig-stage{display:flex;align-items:center;justify-content:center;gap:12px;height:228px;margin-bottom:10px;border-radius:16px;background:radial-gradient(ellipse 60px 11px at 50% 208px,rgba(0,0,0,0.22) 98%,transparent),#97CEEB}
+.fig-stage:has(video){background:#97CEEB}
+#figArt{height:206px;image-rendering:pixelated}
+.fig-cam{position:relative;width:46%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#111}
+.fig-cam[hidden]{display:none}
+.fig-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.fig-cam i{position:absolute;inset:18% 28% 22%;border:3px dashed #fff;border-radius:50%;box-shadow:0 0 0 99px rgba(5,10,40,0.35)}
+#modalContent .fig-shoot{color:var(--c-text);font-weight:800}
+.fig-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 4px}
+.fig-tabs button{min-height:44px;border:2px solid var(--c-bd2);border-radius:12px;background:var(--c-surface);color:var(--c-text);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.fig-tabs button[aria-pressed=true]{border-color:var(--c-brand-d);background:var(--c-brand-tint)}
+.fig-color{flex-basis:46px;height:46px;border-radius:50%}
+.guest-fig.wear .arena-dot i{background-position:-35px -62px}
 .arena-banner .arena-dot{flex-shrink:0}
 /* Start page of the card duel: the arena is the one colourful button, everything else is a quiet tile */
 .duel-tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
@@ -715,7 +740,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .duel-menu-art{height:133px;margin:-6px auto -4px;image-rendering:pixelated}
 .duel-cup{font-size:64px;line-height:1;color:#F0A800}
 .duel-menu{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,6,15,0.6)}
-.duel-menu>div{width:min(100%,320px);display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--c-surface);text-align:center}
+.duel-menu>div{width:min(100%,320px);display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--c-surface);text-align:center;max-height:100%;overflow-y:auto}
 .duel-menu h2{font-size:24px;font-weight:900}
 @media (max-height:700px){.duel-half{padding-top:8px;gap:4px}.duel-card{height:19vh}.duel-act{min-height:46px}.duel-say{min-height:28px;font-size:15px}.duel-hp{margin:4px 0}.duel-info{padding:6px 10px}.duel-bench{margin-top:3px}}
 /* Achievements */
@@ -1141,7 +1166,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v47';
+const APP_VERSION = 'v48';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1196,6 +1221,10 @@ const STRINGS = {
     'tower.title': 'Endlos-Turm', 'tower.best': 'Rekord: Etage {n}', 'tower.go': 'Weiter auf Etage {n}', 'tower.sub': 'Wie hoch kommst du?', 'tower.pick': 'Endlos-Turm: Wähle 3 Karten', 'tower.pickSub': 'Der Schaden bleibt von Etage zu Etage. Wie hoch kommst du?', 'tower.floor': 'Etage {n}', 'tower.boss': 'Boss-Etage {n}', 'tower.team': 'Dein Team', 'tower.next': 'Als Nächstes: {name}',
     'tower.boost': 'Such dir eine Hilfe aus', 'tower.heal': 'Trank', 'tower.healSub': 'Alle Karten, die noch stehen, bekommen viele KP zurück.', 'tower.energy': 'Kraft-Paket', 'tower.energySub': 'Du startest mit 3 Kraft extra.', 'tower.fresh': 'Frische Karte', 'tower.freshSub': 'Ersetzt deine schwächste Karte. Jede Karte darf nur einmal pro Aufstieg mit.', 'tower.freshPick': 'Wähle eine frische Karte', 'tower.freshDone': 'Dazuholen', 'tower.noFresh': 'Keine weiteren Karten mehr frei.',
     'tower.enter': 'Etage {n} betreten', 'tower.new': 'Neu von unten anfangen', 'tower.hi': 'Willkommen auf Etage {n}! Hier kommst du nicht vorbei!', 'tower.ha': 'Ha! Bis hierhin und nicht weiter!', 'tower.oh': 'Na gut, die Treppe nach oben ist frei!', 'tower.won': 'Etage {n} geschafft!', 'tower.rest': 'Boss besiegt! Alle deine Karten sind wieder fit.', 'tower.record': 'Neuer Rekord! +{n} XP', 'tower.lost': 'Auf Etage {n} war Schluss!', 'tower.pauseQ': 'Pause machen?', 'tower.pauseSub': 'Dein Aufstieg bleibt gespeichert. Etage {n} beginnt dann von vorn.', 'tower.pause': 'Pause machen', 'tower.again': 'Neuer Aufstieg',
+    'fr.title': 'Freundschaft', 'fr.hearts': '{n} von 5 Herzen', 'fr.count': 'Kämpfe: {n}, Siege: {w}', 'fr.next': 'Kämpft weiter zusammen, dann kommt das nächste Herz. Siege zählen doppelt.', 'fr.diary': 'Kampf-Tagebuch', 'fr.won': 'Gewonnen gegen {name}', 'fr.lost': 'Tapfer gekämpft gegen {name}', 'fr.up': '{card} mag dich noch mehr!', 'fr.best': '{card} ist jetzt dein bester Freund!',
+    'fr.say0': 'Nimm mich mal mit ins Duell!', 'fr.say1': 'Das hat Spaß gemacht! Kämpfen wir bald wieder?', 'fr.say2': 'Wir werden ein richtig gutes Team!', 'fr.say3': 'Mit dir habe ich vor niemandem Angst!', 'fr.say4': 'Ich weiß schon vorher, was du vorhast!', 'fr.say5': 'Beste Freunde für immer!', 'pt.wins': 'Wir haben schon {n} Kämpfe zusammen gewonnen!',
+    'fig.title': 'Deine Trainer-Figur', 'fig.sub': 'Mach ein Foto, dann übernimmt die Figur deine Farben. Den Rest suchst du selbst aus.', 'fig.cam': 'Farben vom Foto', 'fig.shoot': 'Kopf ins Oval, dann hier tippen', 'fig.done': 'Fertig', 'fig.note': 'Das Foto wird nicht gespeichert und bleibt auf deinem Gerät. Verschickt wird nur die Figur.', 'fig.make': 'Eigene Figur bauen', 'fig.mine': 'Deine Figur', 'fig.noCam': 'Kamera nicht erlaubt. Such dir die Farben einfach aus.',
+    'fig.tab0': 'Haare', 'fig.tab1': 'Gesicht', 'fig.tab2': 'Kleidung', 'fig.hair': 'Frisur', 'fig.tint': 'Haarfarbe', 'fig.hat': 'Auf dem Kopf', 'fig.skin': 'Hautfarbe', 'fig.eyes': 'Augenfarbe', 'fig.glasses': 'Brille', 'fig.face': 'Bart und Sommersprossen', 'fig.mood': 'Mund', 'fig.wear': 'Kleidung', 'fig.color': 'Farbe', 'fig.color2': 'Zweite Farbe',
     'live.title': 'Live-Kampf', 'live.sub': 'Zwei iPhones', 'live.pickSub': 'Dein Freund wählt gerade auch. Deine erste Karte fängt an.', 'live.how': 'Sitzt ihr zusammen? Beide öffnen diese Seite. Dann scannst du deinen Freund, und er scannt zurück.', 'live.back': 'Jetzt ist dein Freund dran: Er scannt diesen Code von dir.', 'live.far': 'Dein Freund ist woanders? Dann geht es per Nachricht. Der Dienst PeerJS stellt den Kontakt her.', 'live.safe': 'Die beiden Geräte verbinden sich direkt. Spiele nur mit Leuten, die du kennst.', 'live.msg': '{name} will live gegen dich kämpfen! Kopiere diese Nachricht und füge sie in PokéVault ein: Karten-Duell, Live-Kampf.',
     'live.connecting': 'Verbindung wird aufgebaut …', 'live.ready': 'Bereit! Warte auf deinen Freund …', 'live.search': 'Ich suche deinen Freund …', 'live.slow': 'Das dauert lange. Hat dein Freund die App offen? Geht am besten beide ins selbe WLAN.', 'live.noNet': 'Keine Verbindung. Bist du online?', 'live.lost': '{name} ist kurz weg. Ich verbinde neu …', 'live.wait': 'Warte auf {name} …', 'live.wants': '{name} ist bereit!', 'live.load': 'Gleich geht es los …',
     'live.bye': '{name} hat aufgehört.', 'live.version': 'Eine der beiden Apps ist nicht aktuell. Schließt beide und öffnet sie neu.', 'live.broken': 'Die beiden Spiele passen nicht mehr zusammen. Startet neu.',
@@ -1333,6 +1362,10 @@ const STRINGS = {
     'tower.title': 'Endless Tower', 'tower.best': 'Record: floor {n}', 'tower.go': 'Continue on floor {n}', 'tower.sub': 'How high can you get?', 'tower.pick': 'Endless Tower: pick 3 cards', 'tower.pickSub': 'Damage stays from floor to floor. How high can you get?', 'tower.floor': 'Floor {n}', 'tower.boss': 'Boss floor {n}', 'tower.team': 'Your team', 'tower.next': 'Up next: {name}',
     'tower.boost': 'Choose one help', 'tower.heal': 'Potion', 'tower.healSub': 'All cards still standing get many HP back.', 'tower.energy': 'Energy pack', 'tower.energySub': 'You start with 3 extra energy.', 'tower.fresh': 'Fresh card', 'tower.freshSub': 'Replaces your weakest card. Each card can join only once per climb.', 'tower.freshPick': 'Pick a fresh card', 'tower.freshDone': 'Add to team', 'tower.noFresh': 'No more cards left.',
     'tower.enter': 'Enter floor {n}', 'tower.new': 'Start again from the bottom', 'tower.hi': 'Welcome to floor {n}! You shall not pass!', 'tower.ha': 'Ha! This far and no further!', 'tower.oh': 'All right, the stairs are yours!', 'tower.won': 'Floor {n} cleared!', 'tower.rest': 'Boss beaten! All your cards are fit again.', 'tower.record': 'New record! +{n} XP', 'tower.lost': 'Floor {n} was the end!', 'tower.pauseQ': 'Take a break?', 'tower.pauseSub': 'Your climb is saved. Floor {n} will start over.', 'tower.pause': 'Take a break', 'tower.again': 'New climb',
+    'fr.title': 'Friendship', 'fr.hearts': '{n} of 5 hearts', 'fr.count': 'battles: {n}, wins: {w}', 'fr.next': 'Keep battling together for the next heart. Wins count twice.', 'fr.diary': 'Battle diary', 'fr.won': 'Won against {name}', 'fr.lost': 'Fought bravely against {name}', 'fr.up': '{card} likes you even more!', 'fr.best': '{card} is your best friend now!',
+    'fr.say0': 'Take me along to a duel!', 'fr.say1': 'That was fun! Can we battle again soon?', 'fr.say2': 'We are becoming a great team!', 'fr.say3': 'With you I am not afraid of anyone!', 'fr.say4': 'I already know what you are up to!', 'fr.say5': 'Best friends forever!', 'pt.wins': 'We have already won {n} battles together!',
+    'fig.title': 'Your trainer', 'fig.sub': 'Take a photo and your trainer gets your colours. You choose the rest.', 'fig.cam': 'Colours from a photo', 'fig.shoot': 'Head in the oval, then tap here', 'fig.done': 'Done', 'fig.note': 'The photo is not saved and stays on your device. Only the trainer is sent.', 'fig.make': 'Build your own trainer', 'fig.mine': 'Your trainer', 'fig.noCam': 'No camera access. Just pick your colours.',
+    'fig.tab0': 'Hair', 'fig.tab1': 'Face', 'fig.tab2': 'Clothes', 'fig.hair': 'Hairstyle', 'fig.tint': 'Hair colour', 'fig.hat': 'On your head', 'fig.skin': 'Skin colour', 'fig.eyes': 'Eye colour', 'fig.glasses': 'Glasses', 'fig.face': 'Beard and freckles', 'fig.mood': 'Mouth', 'fig.wear': 'Clothes', 'fig.color': 'Colour', 'fig.color2': 'Second colour',
     'live.title': 'Live battle', 'live.sub': 'Two iPhones', 'live.pickSub': 'Your friend is picking too. Your first card starts.', 'live.how': 'Sitting together? Both open this page. Then you scan your friend, and your friend scans you back.', 'live.back': 'Now it is your friend\'s turn: they scan this code from you.', 'live.far': 'Is your friend somewhere else? Then send a message. The PeerJS service connects you.', 'live.safe': 'The two devices connect directly. Only play with people you know.', 'live.msg': '{name} wants to battle you live! Copy this message and paste it in PokéVault: Card duel, Live battle.',
     'live.connecting': 'Connecting …', 'live.ready': 'Ready! Waiting for your friend …', 'live.search': 'Looking for your friend …', 'live.slow': 'This is taking long. Does your friend have the app open? The same Wi-Fi works best.', 'live.noNet': 'No connection. Are you online?', 'live.lost': '{name} is away. Reconnecting …', 'live.wait': 'Waiting for {name} …', 'live.wants': '{name} is ready!', 'live.load': 'Here we go …',
     'live.bye': '{name} has left.', 'live.version': 'One of the two apps is out of date. Close and reopen both.', 'live.broken': 'The two games no longer match. Please start again.',
@@ -1545,7 +1578,7 @@ function save() {
 // ═══════════════════════════════════════════════════════
 // Play state that travels with a backup. The API key is left out on purpose
 // (backup files get shared around).
-const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist', 'pokevault_arena', 'pokevault_secret', 'pokevault_cups', 'pokevault_stars', 'pokevault_tower', 'pokevault_towerRun', 'pokevault_guests'];
+const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist', 'pokevault_arena', 'pokevault_secret', 'pokevault_cups', 'pokevault_stars', 'pokevault_tower', 'pokevault_towerRun', 'pokevault_guests', 'pokevault_figure'];
 
 function exportCollection() {
   if (!collection.length) { showToast(t('toast.collEmpty')); return; }
@@ -1800,7 +1833,7 @@ function esc(s) {
 // Element colour + holo foil for a card tile (older scans have no types → brand blue)
 const HOLO_RE = /holo|double|ultra|secret|hyper|illustration|special|radiant|amazing|shiny/i;
 function cardLook(c) {
-  return { type: `data-type="${esc(c.types?.[0] || '')}"`, holo: HOLO_RE.test(c.rarity || '') ? 'holo' : '' };
+  return { type: `data-type="${esc(c.types?.[0] || '')}"`, holo: (HOLO_RE.test(c.rarity || '') ? 'holo' : '') + (friendHearts(c) === 5 ? ' bff' : '') };
 }
 function fmtPrice(v) {
   if (v == null) return null;
@@ -2462,7 +2495,7 @@ function cardGridHtml(c, isNewest) {
     ${img}${ph}
     <div class="coll-name">${esc(c.name)}</div>
     <div class="coll-set">${esc(c.set || '—')}</div>
-    ${rel}${priceHtml}
+    ${friendHearts(c) ? heartsHtml(c) : ''}${rel}${priceHtml}
     <button class="coll-del" onclick="event.stopPropagation();removeCard('${esc(c.uid)}')" aria-label="${esc(c.name)} entfernen">
       <i class="ti ti-x" aria-hidden="true"></i>
     </button>
@@ -2484,6 +2517,7 @@ function cardListHtml(c, isNewest) {
     <div class="list-info">
       <div class="coll-name">${newBadge}${esc(c.name)}</div>
       <div class="coll-set">${esc(c.set || '—')}${c.cardNumber ? ' · #' + esc(c.cardNumber) : ''}</div>
+      ${friendHearts(c) ? heartsHtml(c) : ''}
     </div>
     <div class="list-price">${priceHtml}</div>
     <button class="coll-del" onclick="event.stopPropagation();removeCard('${esc(c.uid)}')" aria-label="${esc(c.name)} entfernen">
@@ -2653,6 +2687,7 @@ function openModal(uid) {
         ${c.rarity ? `<span class="rarity-pill">${esc(c.rarity)}</span>` : ''}
       </div>
     </div>
+    ${friendHtml(c)}
     <div class="modal-section-title">${esc(t('modal.prices'))}</div>
     ${priceHtml}
     <div class="modal-actions">
@@ -3753,7 +3788,8 @@ async function selectPickerCard(i) {
       collection[idx] = {
         ...c,
         uid: existingUid,           // keep stable ID
-        addedAt: collection[idx].addedAt
+        addedAt: collection[idx].addedAt,
+        friend: collection[idx].friend
       };
       save(); updateStats(); renderCollection();
     }
@@ -4573,6 +4609,7 @@ function partnerLines(fav) {
   const newest = newestCard(), today = caughtToday().length, info = currentChallengeInfo();
   const vars = newest && { name: quizName(newest), n: today };
   const lines = [t('pt.' + dayTime() + 'Say'), t('pt.count', { n: collection.length }), t('pt.tickle')];
+  if (fav.friend?.w > 1) lines.splice(1, 0, t('pt.wins', { n: fav.friend.w }));
   if (info && !getChallengesDone()[info.weekAbs]) lines.splice(1, 0, t('pt.ch', { c: chT(info.challenge) }));
   if (today) lines.unshift(newest === fav ? t('pt.self') : t(today > 1 ? 'pt.todayN' : 'pt.today', vars));
   else if (newest && newest !== fav && Date.now() - newest.addedAt < 7 * 86400000) lines.splice(1, 0, t('pt.week', vars));
@@ -5110,6 +5147,36 @@ function openDuelCup() {
   const foes = shuffle(ARENA.map((a, i) => i).slice(0, arenaMet())).slice(0, 3).sort((a, b) => a - b);
   openDuelPick(foes[0], { foes, round: 0 });
 }
+// ── Friendship: cards remember the duels they were part of. Only for the heart, never stronger in a fight ──
+// card.friend = { n: duels, w: wins, log: last five, newest first: [{ t: time, who: opponent, won }] }
+const FRIEND_STEPS = [2, 6, 14, 30, 60];   // points for each heart: one per duel, one more per win
+function friendPoints(c) { return c.friend ? c.friend.n + c.friend.w : 0; }
+function friendHearts(c) { return FRIEND_STEPS.filter(x => friendPoints(c) >= x).length; }
+function heartsHtml(c, short) {
+  const n = friendHearts(c), heart = on => `<i class="ti ti-heart${on ? '-filled' : ''}" aria-hidden="true"></i>`;
+  return `<span class="hearts" role="img" aria-label="${esc(t('fr.hearts', { n }))}">${short ? heart(1) + n : FRIEND_STEPS.map((x, k) => heart(k < n)).join('')}</span>`;
+}
+// Whole team after a finished duel. Returns the cards that got a new heart
+function friendsFought(team, won, who) {
+  const up = team.map(x => x.c.uid && collection.find(c => c.uid === x.c.uid)).filter(c => {   // a live duel plays with copies
+    if (!c) return false;
+    const before = friendHearts(c), f = c.friend || { n: 0, w: 0, log: [] };
+    c.friend = { n: f.n + 1, w: f.w + won, log: [{ t: Date.now(), who, won }, ...f.log].slice(0, 5) };
+    return friendHearts(c) > before;
+  });
+  save();
+  return up;
+}
+function friendHtml(c) {
+  if (c.duel ? !c.duel.hp : !c.hp && c.types) return '';   // trainer and energy cards can't fight
+  const n = friendHearts(c), from = FRIEND_STEPS[n - 1] || 0, next = FRIEND_STEPS[n];
+  return `<div class="friend"><div class="pick-title" style="margin:0">${esc(t('fr.title'))} ${heartsHtml(c)}</div>
+    <p class="friend-say">„${esc(t('fr.say' + n))}“</p>
+    ${next ? `<div class="ach-bar-track big" style="margin:0"><div class="ach-bar-fill friend-bar" style="width:${Math.round((friendPoints(c) - from) / (next - from) * 100)}%"></div></div><div class="level-sub">${esc(t('fr.next'))}</div>` : ''}
+    ${c.friend ? `<details><summary>${esc(t('fr.diary'))} · ${esc(t('fr.count', { w: c.friend.w, n: c.friend.n }))}</summary>${c.friend.log.map(l =>
+      `<div>${esc(fmtDate(l.t))} · ${esc(t(l.won ? 'fr.won' : 'fr.lost', { name: l.who }))}</div>`).join('')}</details>` : ''}</div>`;
+}
+
 // ── Stars: three extra ways to beat each arena trainer, noticed by themselves at the end of a duel ──
 const STARS = ['small', 'type', 'safe'];
 const STAR_SMALL = 100;   // HP
@@ -5212,19 +5279,19 @@ function towerHelped(run) {
 }
 
 // ── Guest trainers: a friend's team arrives as a QR code or inside a message, no server involved ──
-// Code: PV1|figure|name|card id,card id,card id|greeting|
+// Code: PV1|figure|name|card id,card id,card id|greeting| and, if there is one, the own figure (see FIG_KEYS)|
 // Only card ids travel; HP and attacks come from TCGdex, so nobody can invent cards.
 // Saved: [{ name, fig, say, cards: [{ cardId, name, nameDe, image, duel }], won, lost }], newest first
 const GUEST_SKILL = 0.6, GUESTS_MAX = 12;
-function guestCode({ fig, name, say, ids }) {
+function guestCode({ fig, name, say, ids, own }) {
   const clean = (x, n) => x.replace(/[|\s]+/g, ' ').trim().slice(0, n);
-  return ['PV1', fig, clean(name, 24), ids.join(','), clean(say, 60), ''].join('|');
+  return ['PV1', fig, clean(name, 24), ids.join(','), clean(say, 60), ...(own ? [own] : []), ''].join('|');
 }
 // Finds a code anywhere in the text; null = none or broken
 function readGuestCode(text) {
-  const m = /PV1\|(\d{1,2})\|([^|]{0,24})\|([^|\s]{1,120})\|([^|]{0,60})\|/.exec(text || '');
+  const m = /PV1\|(\d{1,2})\|([^|]{0,24})\|([^|\s]{1,120})\|([^|]{0,60})\|(?:([\da-z]{11})\|)?/.exec(text || '');
   const ids = m ? m[3].split(',') : [];
-  return ids.length === 3 && ids.every(Boolean) && ARENA[m[1]] ? { fig: Number(m[1]), name: m[2].trim(), say: m[4].trim(), ids } : null;
+  return ids.length === 3 && ids.every(Boolean) && ARENA[m[1]] ? { fig: Number(m[1]), name: m[2].trim(), say: m[4].trim(), ids, ...(m[5] && { own: m[5] }) } : null;
 }
 function getGuests() { return safeJson(localStorage.getItem('pokevault_guests') || '') || []; }
 function saveGuests(list) { localStorage.setItem('pokevault_guests', JSON.stringify(list.slice(0, GUESTS_MAX))); }
@@ -5264,7 +5331,7 @@ function openGuests() {
     <div id="guestIn"><button class="btn-confirm quiz-go" onclick="scanGuest()"><i class="ti ti-qrcode" aria-hidden="true"></i> ${esc(t('guest.scan'))}</button></div>
     <input class="settings-input guest-input" id="guestText" placeholder="${esc(t('guest.paste'))}" aria-label="${esc(t('guest.paste'))}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="pasteGuest(this)">
     <div class="pick-title">${esc(t('guest.list'))}</div>
-    ${guests.length ? `<div class="look-list">${guests.map((g, i) => `<button class="look-opt" onclick="openGuest(${i})">${arenaFace(g.fig)}<span style="min-width:0;overflow-wrap:anywhere">${esc(g.name)}<small>${g.won} : ${g.lost}</small></span></button>`).join('')}</div>`
+    ${guests.length ? `<div class="look-list">${guests.map((g, i) => `<button class="look-opt" onclick="openGuest(${i})">${guestFace(g)}<span style="min-width:0;overflow-wrap:anywhere">${esc(g.name)}<small>${g.won} : ${g.lost}</small></span></button>`).join('')}</div>`
       : `<p class="level-sub">${esc(t('guest.none'))}</p>`}
     <button class="btn-close-modal" style="margin-top:16px;color:var(--c-text);font-weight:800" onclick="openDuelPick(null, null, 'share')"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.share'))}</button>`);
   $('modalBg').classList.add('open');
@@ -5290,10 +5357,10 @@ async function scanGuest(read = readGuestCode, done = addGuest, back = openGuest
     await video.play();
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
     while (here()) {
-      const k = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight, 1));
-      cv.width = video.videoWidth * k; cv.height = video.videoHeight * k;
-      if (cv.width && cv.height) {
-        ctx.drawImage(video, 0, 0, cv.width, cv.height);
+      const { videoWidth: w, videoHeight: h } = video, size = Math.min(w, h);   // the visible square
+      cv.width = cv.height = Math.min(size, 720);
+      if (size) {
+        ctx.drawImage(video, (w - size) / 2, (h - size) / 2, size, size, 0, 0, cv.width, cv.height);
         const code = read(jsQR(ctx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'dontInvert' })?.data);
         if (code) { playSound('right'); done(code); return; }
       }
@@ -5310,36 +5377,266 @@ async function loadGuestCard(id) {
   if (!await loadDuelStats(c) || !c.image || !c.duel.hp) return null;
   return { cardId: id, name: c.name, nameDe: c.nameDe, image: c.image, duel: c.duel };
 }
-async function addGuest({ fig, name, say, ids }) {
+async function addGuest({ fig, name, say, ids, own }) {
   const box = $('guestIn');
   box.innerHTML = `<p class="guest-wait"><i class="spin ti ti-loader-2" aria-hidden="true"></i>${esc(t('guest.loading'))}</p>`;
   const cards = await Promise.all(ids.map(loadGuestCard));
   if (!box.isConnected || !$('modalBg').classList.contains('open')) return;
   if (!cards.every(Boolean)) { openGuests(); showToast(t(navigator.onLine ? 'guest.bad' : 'guest.offline')); return; }
-  const guest = { name: name || t('guest.anon'), fig, say, cards, won: 0, lost: 0 }, list = getGuests(), old = list.find(sameGuest(guest));
+  const guest = { name: name || t('guest.anon'), fig, say, own, cards, won: 0, lost: 0 }, list = getGuests(), old = list.find(sameGuest(guest));
   if (old) { guest.won = old.won; guest.lost = old.lost; }   // new team, same rivalry
   saveGuests([guest, ...list.filter(g => g !== old)]);
   playSound('found');
   openGuest(0);
   showToast(t('guest.arrived', { name: guest.name }));
 }
+// ── Own trainer figure ── drawn by code in the style of the arena trainers (same method as trainer.py in the project files).
+// A figure is one character per trait in the order of FIG_KEYS, so it fits into a guest code.
+const FIG_KEYS = ['skin', 'hair', 'tint', 'eyes', 'glasses', 'face', 'mood', 'hat', 'wear', 'color', 'color2'];
+const FIG_SIZE = [6, 9, 12, 6, 4, 4, 4, 6, 4, 12, 12];
+const FIG_SKIN = ['#FBE0C8', '#F9CFA6', '#F0BC92', '#E0A274', '#B87650', '#84502F'];
+const FIG_HAIR = ['#35303F', '#4E3222', '#8A5A2E', '#B8703A', '#D9AE62', '#F2DC8C', '#D2501E', '#9AA0AC', '#EEF1F8', '#3D7BE0', '#E45AA8', '#4FB04A'];   // the first nine are natural
+const FIG_EYES = ['#3F74B8', '#4A2A1C', '#3E8A2A', '#6B7480', '#A8701E', '#8E4BC4'];
+const FIG_WEAR = ['#D8332A', '#F08A24', '#FFCB3D', '#4FA83A', '#19A89A', '#2F7FD6', '#2C3F8F', '#7A4FC0', '#E8609F', '#F3F5FA', '#8A92A6', '#2E3044'];
+const FIG_START = '10010000052';
+function readFig(code) { return Object.fromEntries(FIG_KEYS.map((key, i) => [key, Math.min(parseInt(code[i], 36), FIG_SIZE[i] - 1)])); }
+const hexRgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+function figParts(code) {
+  const f = readFig(code), parts = [], dots = [];
+  const skin = FIG_SKIN[f.skin], hair = FIG_HAIR[f.tint], main = FIG_WEAR[f.color], extra = FIG_WEAR[f.color2], gold = '#FFCB3D', dark = '#2E3044';
+  const add = (col, draw, o = {}) => parts.push({ col: hexRgb(col), draw, shade: true, line: true, ...o });
+  const sharp = (col, p, o) => add(col, ctx => { ctx.beginPath(); p.forEach(q => ctx.lineTo(...q)); ctx.closePath(); ctx.fill(); }, o);
+  const poly = (col, p, o) => sharp(col, p.flatMap((b, i) => {   // round corners (Catmull-Rom)
+    const n = p.length, a = p[(i + n - 1) % n], c = p[(i + 1) % n], d = p[(i + 2) % n];
+    return Array.from({ length: 8 }, (_, j) => [0, 1].map(m => { const s = j / 8; return 0.5 * (2 * b[m] + (c[m] - a[m]) * s + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * s * s + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * s ** 3); }));
+  }), o);
+  const oval = (col, x, y, rx, ry, o) => add(col, ctx => { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 7); ctx.fill(); }, o);
+  const limb = (col, w, p, o) => add(col, ctx => { ctx.lineWidth = w; ctx.beginPath(); p.forEach(q => ctx.lineTo(...q)); ctx.stroke(); }, o);
+  const dot = (col, ...p) => p.forEach(q => dots.push([...q, hexRgb(col)]));
+  const row = (x, y, n) => Array.from({ length: n }, (_, i) => [x + i, y]);
+  const flip = p => p.map(([x, y]) => [64 - x, y]), both = fn => { fn(p => p); fn(flip); };
+  const flat = { shade: false }, plain = { shade: false, line: false }, h = { cut: f.hat === 1 || f.hat === 2 ? 12 : 0 };   // hair under a cap
+
+  // Behind the body
+  if (f.wear === 3) poly(extra, [[19, 32], [45, 32], [52, 58], [55, 74], [43, 71], [32, 74], [21, 71], [9, 74], [12, 58]]);
+  if (f.hair === 4) poly(hair, [[22, 10], [32, 3], [42, 10], [46, 24], [47, 40], [42, 45], [22, 45], [17, 40], [18, 24]], h);
+  if (f.hair === 5) poly(hair, [[38, 8], [46, 7], [52, 14], [52, 25], [47, 33], [45, 24], [43, 16]]);
+  if (f.hair === 6) both(m => { [[20, 24], [18.4, 29], [18, 34], [18.6, 39]].forEach(([x, y], i) => oval(hair, m([[x, y]])[0][0], y, 3.4 - i * 0.3, 3.2)); });
+  if (f.hair === 7) oval(hair, 32, 2.6, 5.6, 4.6, h);
+
+  // Legs and body
+  const legs = f.wear === 1 ? extra : f.wear === 2 ? '#4A5B7A' : dark, shoe = '#F2F2EE';
+  both(m => {
+    limb(legs, 7, m([[35.6, 47], [38.4, 72]]));
+    poly(f.wear === 3 ? '#6E2A20' : shoe, m([[35, 71], [41, 71], [44, 76], [43, 78], [34.5, 78]]));
+    sharp(f.wear === 3 ? gold : main, m([[34.5, 77], [44, 77], [43.6, 78.4], [34.5, 78.4]]), flat);
+  });
+  const arms = (col, w) => {   // left hand on the hip, right hand shows a card
+    const bare = f.wear === 2, hand = bare ? skin : col;
+    if (bare) limb(skin, 4.2, [[18, 41], [23, 47]]);
+    limb(col, w, bare ? [[23.6, 34.4], [18.6, 40]] : [[23.6, 34.4], [17.4, 41], [23, 47]]);
+    oval(skin, 24.4, 47.8, 2.7, 2.6);
+    if (bare) limb(skin, 4.2, [[46.6, 38.4], [50, 29]]);
+    limb(col, w, bare ? [[40.4, 34.4], [46, 38.4]] : [[40.4, 34.4], [47.4, 38.4], [50, 30]]);
+    sharp('#F7F4E6', [[45.6, 13], [54.4, 12], [55.8, 24], [47, 25.4]]); sharp(hand === skin ? main : hand, [[47.4, 15], [52.8, 14.3], [53.6, 20], [48.4, 20.8]], plain);
+    dot(gold, [50, 16], [51, 16], [50, 17], [51, 17]);
+    oval(skin, 50.4, 26, 3.1, 2.9);
+  };
+  if (f.wear === 0) {
+    poly(extra, [[25, 30], [39, 30], [39.6, 50], [24.4, 50]]);
+    both(m => { poly(main, m([[21.4, 32], [28.2, 28.8], [27.8, 50], [21.6, 51]])); limb('#E8ECF4', 0.9, m([[28.4, 32], [28, 49]]), plain); });
+    arms(main, 6.4);
+  } else if (f.wear === 1) {
+    poly(main, [[23, 31], [41, 31], [41.4, 49], [40, 52], [24, 52], [22.6, 49]]);
+    poly(main, [[27, 42], [37, 42], [39, 48], [25, 48]]);
+    arms(main, 6.8);
+    poly(main, [[23.4, 29], [32, 26.6], [40.6, 29], [39, 34], [32, 36], [25, 34]]);
+    dot('#F7F4E6', [29, 35], [29, 36], [29, 37], [34, 35], [34, 36], [34, 37]);
+  } else if (f.wear === 2) {
+    poly(main, [[23.4, 31], [40.6, 31], [39.6, 41], [40.6, 51], [23.4, 51], [24.4, 41]]);
+    sharp(extra, [[34, 33], [28.4, 41], [31.4, 41], [30, 47], [36, 38.8], [33, 38.8], [35.4, 33]], flat);
+    arms(main, 6.8);
+  } else {
+    poly(main, [[23.4, 31], [40.6, 31], [39, 41], [42, 55], [22, 55], [25, 41]]);
+    limb(gold, 1.2, [[32, 32], [32, 44]], flat); sharp(gold, [[24.4, 44.6], [39.6, 44.6], [40, 47], [24, 47]]);
+    arms(main, 6);
+    both(m => poly(gold, m([[39, 30], [46, 31], [48, 35], [40, 34.4]])));
+  }
+
+  // Head
+  limb(skin, 5, [[32, 24], [32, 29]]);
+  both(m => oval(skin, m([[39.6, 0]])[0][0], 19, 1.7, 2.3));
+  poly(skin, [[24.8, 13], [32, 8], [39.2, 13], [39, 20], [36, 24.4], [32, 26], [28, 24.4], [25, 20]]);
+  if (f.face === 3) poly(hair, [[23.8, 17], [26, 21.6], [32, 20.6], [38, 21.6], [40.2, 17], [40.4, 24], [36, 29], [32, 30.4], [28, 29], [23.6, 24]]);
+  if (f.hair === 0) poly(hair, [[24, 15.4], [23.6, 9], [28, 5.2], [33, 4.4], [38, 6], [40.6, 10], [40, 15.4], [38, 11], [32, 10], [26, 11]], h);
+  if (f.hair === 1) {
+    poly(hair, [[23.4, 18], [22.6, 9], [26, 4.6], [32, 2.8], [38, 4.2], [41.6, 9], [40.6, 18], [39, 12.6], [37, 13.6], [35, 11.6], [32.6, 13.4], [30, 11.6], [27.4, 13.6], [25.4, 12.4]], h);
+    [[[30, 5], [27, 10]], [[33.6, 4.6], [32.4, 10]], [[36.6, 5.6], [37.4, 10.4]]].forEach(p => limb('#' + hexRgb(hair).map(v => Math.round(v * 0.72).toString(16).padStart(2, '0')).join(''), 0.9, p, { ...plain, ...h }));
+  }
+  if (f.hair === 2) sharp(hair, [[23, 20], [18, 17], [21, 13], [17, 8], [24, 7], [25, 1], [31, 4], [36, 0], [38, 5], [45, 4], [42, 10], [47, 14], [42, 16], [41, 20], [38, 12], [33, 14], [28, 11], [26, 15]], h);
+  if (f.hair === 3) [[23, 18, 3.4], [41, 18, 3.4], [21.4, 12.6, 4], [42.6, 12.6, 4], [24, 7, 4.4], [40, 7, 4.4], [32, 4.6, 5.4], [28, 9.4, 3.6], [36, 9.4, 3.6]].forEach(([x, y, r]) => oval(hair, x, y, r, r, h));
+  if (f.hair === 4) poly(hair, [[22.6, 22], [22, 10], [32, 4], [42, 10], [41.4, 22], [38.8, 13], [33, 10.4], [27, 15]], h);
+  if (f.hair === 5) poly(hair, [[23.6, 19], [22.6, 11], [26, 5.4], [32, 3.8], [38.6, 6], [41.4, 12], [40.4, 19], [38, 12.6], [32, 9.8], [26.6, 13]], h);
+  if (f.hair === 6) poly(hair, [[22.8, 22], [22.2, 10], [32, 4], [41.8, 10], [41.2, 22], [38.8, 14.4], [32, 8.4], [25.2, 14.4]], h);
+  if (f.hair === 7) poly(hair, [[23.8, 18], [23, 10], [27, 5.6], [32, 4.6], [37, 5.6], [41, 10], [40.2, 18], [38, 11.4], [32, 9.6], [26, 11.4]], h);
+  if (f.hair === 5 && !h.cut) oval(extra, 41, 8.4, 2, 2.6);
+  if (f.hair === 6) both(m => oval(extra, m([[18.6, 42.4]])[0][0], 42.4, 2.2, 1.8));
+
+  // Hats
+  if (f.hat === 1) { poly(main, [[22.6, 12], [23.4, 5.4], [28, 2.4], [32, 1.8], [36, 2.4], [40.6, 5.4], [41.4, 12]]); poly(extra, [[21, 11], [32, 9.4], [43, 11], [44.6, 14], [32, 12.6], [19.4, 14]]); oval('#F7F4E6', 32, 6.4, 2.6, 2.4, flat); }
+  if (f.hat === 2) { oval(extra, 32, 0.6, 3, 2.8); poly(main, [[22.4, 11], [23.6, 4.8], [32, 1.4], [40.4, 4.8], [41.6, 11]]); sharp(extra, [[22, 9.4], [42, 9.4], [42.4, 13], [21.6, 13]]); }
+  if (f.hat === 3) { sharp(main, [[23.2, 9.4], [32, 8], [40.8, 9.4], [41, 12.4], [32, 11], [23, 12.4]]); }
+  if (f.hat === 4) { limb(extra, 1.9, [[22.4, 15], [23.4, 7], [32, 2.8], [40.6, 7], [41.6, 15]]); both(m => oval(main, m([[41.8, 0]])[0][0], 18, 3, 4)); }
+  if (f.hat === 5) { sharp(gold, [[23.4, 10], [23, 2.6], [27.6, 6.4], [32, 0.4], [36.4, 6.4], [41, 2.6], [40.6, 10], [32, 11.4]]); oval('#E6365A', 32, 7.4, 1.4, 1.6, flat); }
+
+  // Face
+  const brow = f.tint === 8 ? '#9AA6C4' : '#' + hexRgb(hair).map(v => Math.round(v * 0.7).toString(16).padStart(2, '0')).join(''), y = 18, bow = f.mood === 1 || f.mood === 2;
+  for (const right of [0, 1]) {
+    const e = right ? 34 : 28;
+    if (f.glasses === 3) { dot('#1C1A2B', ...[-2, -1, 0].flatMap(d => row(e - 1, y + d, 5)), ...row(e, y + 1, 3)); dot('#6F7FB8', [e, y - 1], [e + 1, y - 1], [e, y]); continue; }
+    dot('#23202E', ...row(e, y - 2, 3));
+    dot('#FFFFFF', [e + right * 2, y - 1], [e + right * 2, y]);
+    dot(FIG_EYES[f.eyes], ...[y - 1, y].flatMap(v => row(e + 1 - right, v, 2)));
+    dot('#16131F', [e + 1, y], [e + 1, y - 1]);
+    row(e, 0, 3).forEach(([x], i) => dot(brow, [x, y - 4 + (bow ? (right ? 2 - i : i) >> 1 : 0)]));
+    if (f.glasses) dot(f.glasses === 1 ? '#23262E' : '#D9A92E', ...row(e - 1, y + 2, 5), ...row(e - 1, y - 3, 5), ...[-2, -1, 0, 1].flatMap(d => [[e - 1, y + d], [e + 3, y + d]]));
+  }
+  if (f.glasses) dot(f.glasses === 2 ? '#D9A92E' : '#23262E', [31, 17], [32, 17]);
+  dot(f.skin > 3 ? '#6E3F28' : '#C97B62', [32, y + 3]);
+  if (f.face === 1) dot(f.skin > 3 ? '#5E351F' : '#D08A62', [27, 21], [29, 22], [26, 22], [36, 22], [38, 21], [37, 22]);
+  if (f.face === 2) dot(brow, ...row(29, y + 4, 7), [28, y + 5], [36, y + 5]);
+  const lip = '#8E3B3B', m = y + (f.face > 1 ? 1 : 0);
+  if (f.mood === 0) dot(lip, [30, m + 4], [31, m + 5], [32, m + 5], [33, m + 4]);
+  if (f.mood === 1) { dot('#FFFFFF', ...row(31, m + 5, 3)); dot(lip, [30, m + 4], ...row(31, m + 6, 3), [34, m + 4]); }
+  if (f.mood === 2) dot(lip, [31, m + 5], [32, m + 5], [33, m + 4]);
+  if (f.mood === 3) { dot(lip, ...row(30, m + 4, 4)); dot('#F28C8C', [31, m + 5], [32, m + 5]); }
+  return { parts, dots };
+}
+// Every part gets a light and a dark edge, lines where parts overlap and one outline around everything
+const figUrls = {};
+function figArt(code) {
+  if (figUrls[code]) return figUrls[code];
+  const W = 64, H = 83, UP = 3, cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
+  cv.width = W; cv.height = H;
+  const { parts, dots } = figParts(code), own = new Int16Array(W * H).fill(-1), col = [];
+  ctx.lineCap = ctx.lineJoin = 'round';
+  const mix = (c, d, k) => c.map((v, i) => Math.round(v + (d[i] - v) * k));
+  parts.forEach((p, i) => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.save(); ctx.translate(0, UP); p.draw(ctx); ctx.restore();
+    const { data } = ctx.getImageData(0, 0, W, H), on = (x, y) => x >= 0 && x < W && y < H && y >= (p.cut || 0) && data[(y * W + x) * 4 + 3] > 127;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (on(x, y)) {
+      own[y * W + x] = i;
+      col[y * W + x] = !p.shade ? p.col : !on(x + 2, y + 1) || !on(x + 1, y + 2) ? mix(p.col, [38, 22, 74], 0.34) : !on(x - 1, y - 2) || !on(x - 2, y - 1) ? mix(p.col, [255, 252, 226], 0.3) : p.col;
+    }
+  });
+  const img = ctx.createImageData(W, H), put = (x, y, c) => img.data.set([...c, 255], (y * W + x) * 4), at = (x, y) => x < 0 || x >= W || y < 0 || y >= H ? -1 : own[y * W + x];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = at(x, y), near = [at(x + 1, y), at(x - 1, y), at(x, y + 1), at(x, y - 1)];
+    if (i < 0) { if (near.some(j => j >= 0)) put(x, y, [28, 20, 44]); }
+    else put(x, y, near.some(j => j > i && parts[j].line && parts[j].col.join() !== parts[i].col.join()) ? mix(parts[i].col, [24, 14, 48], 0.62) : col[y * W + x]);
+  }
+  dots.forEach(([x, y, c]) => put(x, y + UP, c));
+  ctx.putImageData(img, 0, 0);
+  return figUrls[code] = cv.toDataURL();
+}
+const figFace = code => `<span class="look-dot arena-dot" data-type="Colorless"><i style="background-image:url(${figArt(code)})"></i></span>`;
+const guestFace = g => g.own ? figFace(g.own) : arenaFace(g.fig);
+const guestArt = g => g.own ? figArt(g.own) : trainerArt(g.fig);
+// Colours of the middle square of a photo, head in the oval (see .fig-cam): skin, hair, clothes. The nearest colour of ours wins.
+function figFromPhoto(data, size, code) {
+  const mid = (x0, x1, y0, y1) => {   // median, so eyes and glasses hardly count
+    const px = [[], [], []];
+    for (let y = Math.round(y0 * size); y < y1 * size; y++) for (let x = Math.round(x0 * size); x < x1 * size; x++) px.forEach((p, j) => p.push(data[(y * size + x) * 4 + j]));
+    return px.map(p => p.sort((a, b) => a - b)[p.length >> 1]);
+  };
+  const dist = (a, b) => Math.hypot(...a.map((v, j) => v - b[j])), nearest = (list, c) => { const d = list.map(x => dist(hexRgb(x), c)); return d.indexOf(Math.min(...d)); };
+  const cheeks = [mid(0.38, 0.45, 0.55, 0.63), mid(0.55, 0.62, 0.55, 0.63)], skin = cheeks[0].map((v, j) => (v + cheeks[1][j]) / 2), hair = mid(0.42, 0.58, 0.2, 0.27);
+  const look = readFig(code), long = dist(mid(0.24, 0.3, 0.68, 0.8), hair) < 45 && dist(mid(0.7, 0.76, 0.68, 0.8), hair) < 45;
+  look.skin = nearest(FIG_SKIN, skin);
+  look.tint = nearest(FIG_HAIR.slice(0, 9), hair);
+  look.color = nearest(FIG_WEAR, mid(0.35, 0.65, 0.9, 0.98));
+  if (dist(hair, skin) < 28) look.hair = 8;
+  else if (long !== [4, 5, 6].includes(look.hair) || look.hair === 8) look.hair = long ? 4 : 0;
+  return FIG_KEYS.map(key => look[key].toString(36)).join('');
+}
+let figTab = 0;
+const FIG_TABS = [['hair', 'tint', 'hat'], ['skin', 'eyes', 'glasses', 'face', 'mood'], ['wear', 'color', 'color2']];
+const FIG_COLORS = { skin: FIG_SKIN, tint: FIG_HAIR, eyes: FIG_EYES, color: FIG_WEAR, color2: FIG_WEAR };
+// Every tap is saved at once, so nothing is lost if a friend connects for a live duel in the meantime
+function openFigure() {
+  guestMe.own ||= localStorage.getItem('pokevault_figure') || FIG_START;
+  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('fig.title'))}</div>
+    <p class="level-sub" style="margin-bottom:12px">${esc(t('fig.sub'))}</p>
+    <div class="fig-stage"><img id="figArt" alt="${esc(t('fig.mine'))}"><div class="fig-cam" id="figCam" hidden></div></div>
+    <button class="btn-close-modal fig-shoot" id="figShoot" onclick="figCamera()"><i class="ti ti-camera" aria-hidden="true"></i> <span>${esc(t('fig.cam'))}</span></button>
+    <div class="fig-tabs">${FIG_TABS.map((_, i) => `<button aria-pressed="${i === figTab}" onclick="figTab = ${i}; pressOnly(this); showFigure()">${esc(t('fig.tab' + i))}</button>`).join('')}</div>
+    <div id="figOpts"></div>
+    <button class="btn-confirm quiz-go" onclick="live ? showLiveCode() : showGuestCode()">${esc(t('fig.done'))}</button>
+    <p class="level-sub" style="margin-top:10px">${esc(t('fig.note'))}</p>`);
+  $('modalBg').scrollTop = 0;
+  showFigure();
+}
+function showFigure(tapped) {
+  const { own } = guestMe, scroll = tapped && [...document.querySelectorAll('#figOpts .fav-strip')].map(x => x.scrollLeft);
+  localStorage.setItem('pokevault_figure', own);
+  $('figArt').src = figArt(own);
+  $('figOpts').innerHTML = FIG_TABS[figTab].map(key => {
+    const k = FIG_KEYS.indexOf(key), name = t('fig.' + key);
+    return `<div class="pick-title">${esc(name)}</div><div class="fav-strip">${Array.from({ length: FIG_SIZE[k] }, (_, i) => {
+      const code = own.slice(0, k) + i.toString(36) + own.slice(k + 1), color = FIG_COLORS[key]?.[i];
+      return `<button class="fav-opt ${color ? 'fig-color' : 'guest-fig ' + key}" aria-label="${esc(name)} ${i + 1}" aria-pressed="${code === own}" onclick="guestMe.own = '${code}'; showFigure(true)" ${color ? `style="background:${color}"` : ''}>${color ? '' : figFace(code)}</button>`;
+    }).join('')}</div>`;
+  }).join('');
+  document.querySelectorAll('#figOpts .fav-strip').forEach((x, i) => { x.scrollLeft = scroll ? scroll[i] : x.querySelector('[aria-pressed=true]').offsetLeft - 100; });
+}
+// First tap starts the camera, the second one takes the colours. The photo itself is never kept.
+async function figCamera() {
+  const box = $('figCam'), label = $('figShoot').lastElementChild, old = box.querySelector('video');
+  if (old) {
+    const size = 100, cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true }), w = old.videoWidth, h = old.videoHeight, s = Math.min(w, h);
+    if (!s) return;
+    cv.width = cv.height = size;
+    ctx.drawImage(old, (w - s) / 2, (h - s) / 2, s, s, 0, 0, size, size);
+    guestMe.own = figFromPhoto(ctx.getImageData(0, 0, size, size).data, size, guestMe.own);
+    playSound('found');
+    showFigure();
+  }
+  box.hidden = !!old;
+  box.innerHTML = old ? '' : '<video playsinline muted></video><i></i>';
+  label.textContent = t(old ? 'fig.cam' : 'fig.shoot');
+  if (old) return;
+  const video = box.firstElementChild, here = () => video.isConnected && $('modalBg').classList.contains('open');
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 } } });
+    if (!here()) return;
+    video.srcObject = stream;
+    await video.play();
+    while (here()) await sleep(200);
+  } catch (e) {
+    if (here()) { box.hidden = true; box.innerHTML = ''; label.textContent = t('fig.cam'); showToast(t('fig.noCam')); }
+  } finally { stream?.getTracks().forEach(tr => tr.stop()); }
+}
+
 // Own team as a code for the other phone
 let guestMe = null;
 function newGuestMe(team) {
   const name = getCollectorName();
   duelPick = null;
-  guestMe = { ids: team.map(c => c.cardId || c.id), fig: Math.max(0, ARENA.findIndex(a => !a.secret && a.name.toLowerCase() === name.toLowerCase())), name, say: '' };
+  guestMe = { ids: team.map(c => c.cardId || c.id), fig: Math.max(0, ARENA.findIndex(a => !a.secret && a.name.toLowerCase() === name.toLowerCase())), name, say: '', own: localStorage.getItem('pokevault_figure') || '' };
 }
 function guestFigs() {
+  const mine = localStorage.getItem('pokevault_figure');
   return `<div class="pick-title">${esc(t('guest.fig'))}</div>
-    <div class="fav-strip">${ARENA.map((a, i) => a.secret && arenaWins() <= i ? '' : `<button class="fav-opt guest-fig" aria-label="${esc(a.name)}" aria-pressed="${i === guestMe.fig}" onclick="guestMe.fig = ${i}; pressOnly(this); drawGuestCode()">${arenaFace(i)}</button>`).join('')}</div>`;
+    <div class="fav-strip"><button class="fav-opt guest-fig fig-new" aria-label="${esc(t('fig.make'))}" onclick="openFigure()"><i class="ti ti-${mine ? 'pencil' : 'plus'}" aria-hidden="true"></i></button>${mine ? `<button class="fav-opt guest-fig" aria-label="${esc(t('fig.mine'))}" aria-pressed="${!!guestMe.own}" onclick="guestMe.own = localStorage.getItem('pokevault_figure'); pressOnly(this); drawGuestCode()">${figFace(mine)}</button>` : ''}${ARENA.map((a, i) => a.secret && arenaWins() <= i ? '' : `<button class="fav-opt guest-fig" aria-label="${esc(a.name)}" aria-pressed="${!guestMe.own && i === guestMe.fig}" onclick="guestMe.fig = ${i}; guestMe.own = ''; pressOnly(this); drawGuestCode()">${arenaFace(i)}</button>`).join('')}</div>`;
 }
 function showGuestFig() {
   const fig = document.querySelector('.guest-fig[aria-pressed=true]');
   fig.parentElement.scrollLeft = fig.offsetLeft - 100;
 }
-function openGuestCode(team) {
-  newGuestMe(team);
+function openGuestCode(team) { newGuestMe(team); showGuestCode(); }
+function showGuestCode() {
   const field = (key, max, ph) => `<label class="pick-title" style="display:block" for="guest-${key}">${esc(t('guest.' + key))}</label>
     <input class="settings-input guest-input" id="guest-${key}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}" value="${esc(guestMe[key])}" oninput="guestMe.${key} = this.value; drawGuestCode()">`;
   setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('guest.ready'))}</div>
@@ -5423,10 +5720,10 @@ function seededRandom(seed) {   // mulberry32
 }
 const liveName = () => live.theirs?.name || live.guest?.name || t('guest.anon');
 function openLive(team) {
-  const fig = live && guestMe.fig;
+  const { fig, own } = guestMe || {};
   newGuestMe(team);
   if (live) {   // new cards for the next round, the phones are still connected
-    guestMe.fig = fig;
+    Object.assign(guestMe, { fig, own });
     live.team = team;
     showLiveWait();
     liveReady();
@@ -5434,6 +5731,12 @@ function openLive(team) {
   }
   const id = 'pv' + Array.from(crypto.getRandomValues(new Uint8Array(20)), b => (b % 36).toString(36)).join('');
   live = { id, team, sent: [], got: 0, inbox: [], since: Date.now(), ticks: 0 };
+  showLiveCode();
+  live.timer = setInterval(liveTick, 2000, live);
+  offerLine(live);
+  keepAwake();
+}
+function showLiveCode() {
   setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('live.title'))}</div>
     <p class="level-sub" style="margin-bottom:12px">${esc(t('live.how'))}</p>
     <div class="guest-qr" id="guestQr"></div>
@@ -5447,9 +5750,8 @@ function openLive(team) {
   liveScanButton();
   showGuestFig();
   $('modalBg').scrollTop = 0;
-  live.timer = setInterval(liveTick, 2000, live);
-  offerLine(live);
-  keepAwake();
+  if (live.code) drawGuestCode();
+  liveStatus();
 }
 function liveScanButton() {
   $('guestIn').innerHTML = `<button class="btn-confirm quiz-go" onclick="scanGuest(readFriendCode, dialLive, liveScanButton)"><i class="ti ti-qrcode" aria-hidden="true"></i> ${esc(t('guest.scan'))}</button>`;
@@ -5596,7 +5898,7 @@ async function startLive(l) {
   if (theirs.v !== APP_VERSION) { endLive(t('live.version')); return; }
   l.loading = true;
   l.mine = l.theirs = null;
-  l.guest = { name: theirs.name || t('guest.anon'), fig: theirs.fig, say: theirs.say, img: theirs.img, won: l.guest?.won || 0, lost: l.guest?.lost || 0 };
+  l.guest = { name: theirs.name || t('guest.anon'), fig: theirs.fig, say: theirs.say, own: theirs.own, won: l.guest?.won || 0, lost: l.guest?.lost || 0 };
   let own, foe;
   for (let n = 0; n < 4; n++) {
     [own, foe] = await Promise.all([mine.team.map(c => c.cardId || c.id), theirs.ids].map(ids => Promise.all(ids.map(loadGuestCard))));
@@ -5684,10 +5986,10 @@ function renderDuelPick() {
   const { teams, foe, cup, tower, guest } = duelPick, used = tower === 'fresh' ? towerRun().used : [];
   setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(tower ? t({ fresh: 'tower.freshPick', share: 'guest.pickTeam', live: 'live.title' }[tower] || 'tower.pick') : cup ? t('duel.cupPick') : foe != null ? t('duel.challenge', { name: guest?.name || ARENA[foe].name }) : t('duel.pick', { name: duelName(teams.length - 1) }))}</div>
     <p class="level-sub" style="margin-bottom:14px">${esc(t({ fresh: 'tower.freshSub', share: 'guest.pickSub', live: 'live.pickSub', team: 'tower.pickSub' }[tower] || 'duel.pickSub'))}</p>
-    ${guest ? `<div class="pick-title" style="margin-top:0">${esc(t('guest.team', { name: guest.name }))}</div><div class="tower-row" style="margin-bottom:16px">${arenaFace(foe)}${guest.cards.map(c => `<div><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}"></div>`).join('')}</div>` : ''}
+    ${guest ? `<div class="pick-title" style="margin-top:0">${esc(t('guest.team', { name: guest.name }))}</div><div class="tower-row" style="margin-bottom:16px">${guestFace(guest)}${guest.cards.map(c => `<div><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}"></div>`).join('')}</div>` : ''}
     ${foe != null && !cup && !tower && !guest ? `<div class="star-tasks"><strong>${esc(t('star.sub'))}</strong>${STARS.map((id, k) => `<div>${starIcon(starsOf(foe)[k])} ${esc(t('star.' + id, { n: STAR_SMALL }))}</div>`).join('')}</div>` : ''}
     <div class="duel-grid">${duelPool().filter(c => (teams.length === 1 || !teams[0].includes(c)) && !used.includes(c.uid)).map(c =>
-      `<button class="duel-pick" data-uid="${esc(c.uid)}" onclick="pickDuelCard('${esc(c.uid)}')" aria-label="${esc(quizName(c))}"><img src="${esc(thumbUrl(c.image))}" alt="" loading="lazy"><b></b></button>`).join('')}</div>
+      `<button class="duel-pick" data-uid="${esc(c.uid)}" onclick="pickDuelCard('${esc(c.uid)}')" aria-label="${esc(quizName(c))}"><img src="${esc(thumbUrl(c.image))}" alt="" loading="lazy"><b></b>${friendHearts(c) ? heartsHtml(c, 1) : ''}</button>`).join('')}</div>
     <div class="duel-foot"><button class="btn-close-modal" id="duelRandom" onclick="randomDuelTeam(this)"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> ${esc(t('duel.random'))}</button>
       <button class="btn-confirm quiz-go" id="duelDone" onclick="finishDuelTeam()">${esc(t(tower === 'fresh' ? 'tower.freshDone' : tower === 'share' ? 'guest.make' : tower === 'live' ? 'duel.more' : teams.length === 1 && foe == null && !tower ? 'duel.next' : 'duel.start'))}</button></div>
     ${guest ? `<button class="btn-close-modal" style="margin-top:16px" onclick="removeGuest()">${esc(t('guest.remove'))}</button>` : ''}`);
@@ -5776,7 +6078,7 @@ function startDuel(teams, first, foe, cup, run, guest, seed) {
 }
 // The trainer steps in front of the cards until the next drawDuel(). line: see ARENA `say`
 function showDuelTrainer(line) {
-  $('duelHalf1').insertAdjacentHTML('beforeend', `<div class="duel-trainer"><img src="${trainerArt(duel.foe)}" alt=""></div>`);
+  $('duelHalf1').insertAdjacentHTML('beforeend', `<div class="duel-trainer"><img src="${duel.guest ? guestArt(duel.guest) : trainerArt(duel.foe)}" alt=""></div>`);
   const { guest } = duel;
   $('duelHalf0').querySelector('.duel-say').textContent = guest ? (!line && guest.say) || t(['guest.hi', 'guest.ha', 'guest.oh'][line], { name: guest.name }) : duel.run && !towerBoss(duel.run.floor)
     ? t(['tower.hi', 'tower.ha', 'tower.oh'][line], { n: duel.run.floor }) : ARENA[duel.foe].say[LANG][line];
@@ -5791,9 +6093,10 @@ function closeDuel() {
   duel = null;
   $('duel')?.remove();
   document.body.style.overflow = '';
+  renderCollection();   // new hearts
   syncLevel(true);   // medals give XP
 }
-function openDuelMenu(winner, medal, stars = [], record) {
+function openDuelMenu(winner, medal, stars = [], record, hearts = []) {
   if ($('duelMenu')) return;
   const { foe, cup, run, guest } = duel, solo = foe != null, won = solo && !winner, last = cup?.round === 2;
   const btn = (fn, label, main) => `<button class="${main ? 'btn-confirm quiz-go' : 'btn-close-modal'}" onclick="${fn}">${esc(t(label))}</button>`;
@@ -5801,11 +6104,12 @@ function openDuelMenu(winner, medal, stars = [], record) {
   let html;
   if (winner == null) html = `<h2>${esc(t(run ? 'tower.pauseQ' : cup ? 'duel.cupStopQ' : 'duel.stopQ'))}</h2>${run ? `<p>${esc(t('tower.pauseSub', { n: run.floor }))}</p>` : ''}` + btn("$('duelMenu').remove()", 'duel.resume', 1) + quit;
   else {
-    html = (solo ? `<img class="duel-menu-art" src="${trainerArt(foe)}" alt="">` : '')
+    html = (solo ? `<img class="duel-menu-art" src="${guest ? guestArt(guest) : trainerArt(foe)}" alt="">` : '')
       + `<h2>${esc(run ? t(won ? 'tower.won' : 'tower.lost', { n: run.floor }) : won ? t(cup && last ? 'duel.cupWon' : 'duel.won') : t('duel.win', { name: duelName(winner) }))}</h2>`
       + (cup && last && won ? `<p class="duel-cup">${duelTrophy}</p>` : '')
       + (medal ? `<p><i class="ti ti-medal" aria-hidden="true"></i> <strong>${esc(t('duel.medal', { n: XP.arena }))}</strong></p>` : '')
       + stars.map(id => `<p>${starIcon(true)} <strong>${esc(t('star.new', { n: XP.star }))}</strong><br>${esc(t('star.' + id, { n: STAR_SMALL }))}</p>`).join('')
+      + hearts.map(c => `<p>${heartsHtml(c)}<strong>${esc(t(friendHearts(c) === 5 ? 'fr.best' : 'fr.up', { card: quizName(c) }))}</strong></p>`).join('')
       + (run ? `<p><strong>${esc(record ? t('tower.record', { n: XP.tower }) : t('tower.best', { n: towerBest() }))}</strong></p>` : '')
       + (run && won && towerBoss(run.floor) ? `<p>${esc(t('tower.rest'))}</p>` : '');
     if (duel.live) html += `<p><strong>${esc(guestScore(guest))}</strong></p>` + (live ? '<p class="live-state" role="status"></p>' + btn('liveRematch(this)', 'duel.rematch', 1) + btn('liveNewCards()', 'duel.newCards') : `<p>${esc(t('live.bye', { name: guest.name }))}</p>`) + quit;
@@ -6027,6 +6331,7 @@ async function koDuelCard(j) {
     drawDuel([0, 1].map(n => t(n === i ? 'duel.won' : 'duel.lost')));
     const lost = d.foe != null && i === 1, medal = d.foe != null && !d.run && !d.guest && i === 0 && d.foe === arenaWins();
     const news = d.foe == null || i || d.run || d.guest ? [] : winStars(d.foe, d.players[0].team), record = d.run && towerDone(d, !lost);
+    const hearts = [0, 1].flatMap(k => d.foe != null && k ? [] : friendsFought(d.players[k].team, k === i, duelName(1 - k)));
     if (medal) localStorage.setItem('pokevault_arena', d.foe + 1);
     if (d.cup?.round === 2 && i === 0) localStorage.setItem('pokevault_cups', duelCups() + 1);
     if (d.guest) guestDone(d.guest, !lost);
@@ -6034,7 +6339,7 @@ async function koDuelCard(j) {
     playSound(lost ? 'escape' : 'level');
     if (!lost) fireConfetti();
     await sleep(d.foe != null ? 3000 : 1800);
-    if (duel === d) { $('duelMenu')?.remove(); openDuelMenu(i, medal, news, record); }
+    if (duel === d) { $('duelMenu')?.remove(); openDuelMenu(i, medal, news, record, hearts); }
   } else if (left.length === 1 || (d.foe != null && !d.live && j === 1)) {
     d.choose = j;
     const smart = d.foe != null && j === 1 && Math.random() < d.skill && left.find(x => duelStrong(x, me));

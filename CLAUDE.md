@@ -75,6 +75,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_tower` — höchste geschaffte Etage im Endlos-Turm
 - `pokevault_towerRun` — laufender Aufstieg (Etage, Team mit KP, verbrauchte Karten, nächster Gegner), fehlt ohne Aufstieg
 - `pokevault_guests` — Gast-Trainer (höchstens 12): Name, Figur, Spruch, drei Karten mit Kampfdaten, Siege/Niederlagen
+- `pokevault_figure` — eigene Trainer-Figur als Text (`FIG_KEYS`)
 - `pokevault_look` — gewähltes Design (`blau`|`rot`|`neon`|`pixel`|`gold`)
 - `pokevault_favCard` — `uid` der Lieblingskarte auf der Trainer-Karte (Default = teuerste Karte)
 - `pokevault_sound` — Sounds an/aus (`'0'` = aus)
@@ -121,6 +122,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   types,        // Array, z.B. ["Fire"] (TCGdex EN; für Typ-Challenges)
   addedAt,      // Timestamp
   nameDe        // optional: deutscher Name, vom Karten-Quiz nachgeladen (`name` ist englisch),
+  friend,       // optional: { n: Duelle, w: Siege, log: letzte fünf } für die Freundschaft
   duel          // optional: { v, hp, types, weak, atks } fürs Karten-Duell; hp 0 = kann nicht kämpfen
 }
 ```
@@ -179,7 +181,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v47)
+## Features (Stand v48)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -244,6 +246,12 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   `readGuestCode()`) enthält nur Karten-IDs, Name, Figur und Spruch; Kampfdaten kommen immer von TCGdex. Alles daraus ist fremde Eingabe:
   immer `esc()`. `duel.foe` ist beim Gast nur die Figur, `duel.guest` der Gast: keine Orden, Sterne oder XP.
   Kein Link im QR-Code: Er würde Safari öffnen, und dort liegt nicht die Sammlung der Homescreen-App.
+- **Eigene Trainer-Figur** (`openFigure()`, in der Figurenauswahl bei Gast-Code und Live-Kampf): `figArt()` zeichnet sie im Code mit derselben
+  Methode wie die Arena-Trainer (64×83). Eine Figur ist ein Text aus 11 Zeichen (`FIG_KEYS`): neue Auswahl nur hinten an die Listen anhängen.
+  `figFromPhoto()` liest aus dem Selfie nur Haut-, Haar-, Kleiderfarbe und lange Haare, das Foto wird nie gespeichert oder verschickt.
+  Gäste immer über `guestArt()`/`guestFace()` zeichnen, nicht über `trainerArt(fig)`.
+- **Freundschaft** (`friendsFought()` am Ende jedes Duells): Karten zählen gemeinsame Kämpfe, Siege doppelt, Niederlagen nie negativ. Herzen
+  (`FRIEND_STEPS`), Tagebuch im Detail-Modal, ab 5 Herzen eigener Rahmen (`.bff`). Macht Karten bewusst nie stärker.
 - **Live-Kampf** (`openLive()`, im Karten-Duell): zwei Freunde, zwei iPhones, direkt verbunden per WebRTC. Nebeneinander scannen sie sich
   gegenseitig (`PL2` hin, `PL3` zurück, `packLine()`), das braucht keinen Dienst. Klappt das nicht, reißt die Verbindung ab oder ist der
   Freund woanders (`PL1` als Nachricht), hilft der öffentliche Dienst PeerJS beim Verbinden (`goOnline()`), vorher wird er nicht geladen.
