@@ -65,6 +65,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_installHintDismissed` — ob der iOS-Install-Hinweis weggetippt wurde
 - `pokevault_onboardingDismissed` — ob der Erststart-Hinweis weggetippt wurde
 - `pokevault_collectorName` — optionaler Sammler-Name (zeigt „{Name}' Sammlung" in der Topbar)
+- `pokevault_level` — höchstes erreichtes Trainer-Level (nur damit ein Aufstieg genau einmal gefeiert wird)
+- `pokevault_quiz` — `{xp, best, day, today}`: Quiz-XP gesamt, Rekord in Sternen, heute schon verdiente XP
 - `pokevault_lang` — UI-Sprache `de`|`en` (Default = Gerätesprache)
 
 ### CSS / Theming
@@ -135,7 +137,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v26)
+## Features (Stand v28)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -152,6 +154,13 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   Set-Fortschritt + Erfolge bündelt (hält die Startseite aufgeräumt).
 - **Achievements**: 18 Abzeichen mit **Fortschrittsbalken**, antippbarer Detail-Ansicht,
   „Nächster Erfolg"-Nudge und 3 **geheimen** Erfolgen. Freischaltung mit Konfetti + Popup.
+- **Trainer-Level** (Karte unter den Stats): XP werden in `getLevel()` aus Karten, Erfolgen, Challenges und
+  Quiz-XP **abgeleitet**, nicht gespeichert. Feier nur über `syncLevel(true)`.
+- **Karten-Quiz** (Banner in „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
+  werdenden Bild erkennen. `.quiz-img` zeigt nur das Artwork-Fenster, der Name darüber bleibt abgeschnitten.
+  XP pro Tag gedeckelt (`QUIZ_XP_PER_DAY`), gespielt werden darf beliebig oft.
+- **3D-Karte** im Detail-Modal: `initTilt()` kippt `.card3d` zum Finger. `touch-action:pan-y` nicht entfernen,
+  sonst lässt sich das Modal auf der Karte nicht mehr scrollen.
 - **Wochen-Challenges**: jede Woche eine neue Aufgabe (12er-Zyklus, Scan-to-complete),
   z.B. „Karte mit B", „>130 KP", „Feuer-Pokémon".
 - **Detail-Modal** pro Karte mit allen Preisdaten (Cardmarket EUR + TCGplayer USD).
