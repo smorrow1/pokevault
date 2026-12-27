@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v29 — Deutsche Namen im Karten-Quiz -->
+<!-- PokéVault v30 — Scan überarbeitet -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -37,8 +37,8 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .app{max-width:480px;margin:0 auto;padding-bottom:120px;background:var(--c-bg)}
 
 /* ── Game-style buttons: solid lower edge that sinks when pressed ── */
-.btn-add,.btn-confirm,.btn-capture,.onboarding-cta{box-shadow:0 4px 0 var(--c-press)}
-.btn-add:active,.btn-confirm:active,.btn-capture:active,.onboarding-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-press)}
+.btn-add,.btn-confirm,.onboarding-cta{box-shadow:0 4px 0 var(--c-press)}
+.btn-add:active,.btn-confirm:active,.onboarding-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-press)}
 /* ── Element colours — data-type comes from card.types[0]; --ty falls back to brand ── */
 [data-type]{--ty:#2457FF}
 [data-type="Fire"]{--ty:#E8451C} [data-type="Water"]{--ty:#1487E0} [data-type="Grass"]{--ty:#2E9E3E}
@@ -105,7 +105,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .onboarding-cta{width:100%;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
 
 /* ── Scan ── */
-.scan-section{padding:14px}
+.scan-section{padding:14px;scroll-margin-top:76px}
 .scan-trigger{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;border-radius:22px;background:repeating-conic-gradient(from 0deg at 14% 50%,rgba(255,255,255,0.3) 0 9deg,transparent 9deg 18deg) var(--c-yellow);box-shadow:0 6px 0 var(--c-yellow-d);padding:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 0.08s,box-shadow 0.08s}
 .scan-trigger:active{transform:translateY(5px);box-shadow:0 1px 0 var(--c-yellow-d)}
 .scan-trigger .icon{grid-row:1/3;width:64px;height:86px;border-radius:12px;background:var(--c-ink);color:var(--c-yellow);font-size:34px;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:5px 4px 0 var(--c-brand)}
@@ -117,40 +117,54 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 /* Camera stage fills all space above the bottom control bar */
 .cam-stage{position:relative;width:100%;flex:1;min-height:0;background:#000;overflow:hidden}
 #video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* Card guide frame — FIXED card aspect ratio (5:7), centred, device-independent.
-   Sized by height so it keeps real card proportions regardless of screen ratio. */
-.cam-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:72%;aspect-ratio:5/7;max-width:82%;border:3px solid rgba(255,255,255,0.95);border-radius:14px;pointer-events:none;z-index:2}
-.cam-frame span{position:absolute;width:24px;height:24px;border:3px solid #FFD43B;z-index:4}
-.cam-corner-tl{top:-3px;left:-3px;border-right:none;border-bottom:none;border-radius:14px 0 0 0}
-.cam-corner-tr{top:-3px;right:-3px;border-left:none;border-bottom:none;border-radius:0 14px 0 0}
-.cam-corner-bl{bottom:-3px;left:-3px;border-right:none;border-top:none;border-radius:0 0 0 14px}
-.cam-corner-br{bottom:-3px;right:-3px;border-left:none;border-top:none;border-radius:0 0 14px 0}
+/* Card guide frame — FIXED card aspect ratio (5:7), centred. Only the width is set;
+   the height follows from the ratio, so no second limit can squash the shape. */
+.cam-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(82vw,48vh);aspect-ratio:5/7;border-radius:16px;pointer-events:none;z-index:2}
+.cam-frame span{position:absolute;width:44px;height:44px;border:6px solid var(--c-yellow);z-index:4;transition:border-color 0.2s}
+.cam-frame.locked span{border-color:#3DDC84}
+.cam-frame .cam-corner-tl{top:-6px;left:-6px;border-right:none;border-bottom:none;border-radius:20px 0 0 0}
+.cam-frame .cam-corner-tr{top:-6px;right:-6px;border-left:none;border-bottom:none;border-radius:0 20px 0 0}
+.cam-frame .cam-corner-bl{bottom:-6px;left:-6px;border-right:none;border-top:none;border-radius:0 0 0 20px}
+.cam-frame .cam-corner-br{bottom:-6px;right:-6px;border-left:none;border-top:none;border-radius:0 0 20px 0}
 /* Dark dimming around the frame via a single overlay with a transparent "hole"
    created by a huge box-shadow on the frame. z-index:0 keeps it BEHIND the card-back. */
-.cam-frame::after{content:'';position:absolute;inset:-3px;border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,0.5);z-index:0}
-.cam-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,0.8);padding:0 16px;pointer-events:none;z-index:6}
+.cam-frame::after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:0 0 0 100vmax rgba(17,26,54,0.62);z-index:0}
+.cam-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:15px;font-weight:700;padding:0 16px;pointer-events:none;z-index:6}
 /* Iconic Pokémon card-back placeholder inside the frame (above the dimming) */
 .cam-cardback{position:absolute;inset:8px;opacity:0.7;transition:opacity 0.4s ease;pointer-events:none;z-index:3}
 .cam-cardback.hidden{opacity:0}
 /* Sharpness / stability status pill */
-.cam-status{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;background:rgba(0,0,0,0.6);color:#fff;font-size:12px;font-weight:600;padding:6px 14px;border-radius:999px;display:flex;align-items:center;gap:6px;pointer-events:none;transition:background 0.3s,color 0.3s;white-space:nowrap}
-.cam-status.good{background:rgba(29,158,117,0.92);color:#fff}
-/* Auto-capture toggle pill (top-left, tappable) */
-.cam-auto-toggle{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:8;background:rgba(0,0,0,0.55);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border:1px solid rgba(255,255,255,0.25);border-radius:999px;display:flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.cam-auto-toggle i{font-size:14px}
-.cam-auto-toggle.on{background:rgba(36,87,255,0.92);border-color:transparent}
-.cam-auto-toggle.off{opacity:0.7}
-.cam-auto-toggle.off i{opacity:0.6}
-.cam-status.blurry{background:rgba(240,180,41,0.92);color:var(--c-text)}
-.cam-status i{font-size:14px}
+.cam-status{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;background:var(--c-ink);color:#fff;font-size:16px;font-weight:800;padding:10px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;pointer-events:none;white-space:nowrap}
+.cam-status.good{background:#3DDC84;color:var(--c-ink)}
+.cam-status.blurry{background:var(--c-yellow);color:var(--c-ink)}
+.cam-status i{font-size:18px}
+/* Captured photo + scan beam while the card is being recognised */
+.cam-shot{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;z-index:3}
+.cam-beam{display:none;position:absolute;inset:0;border-radius:16px;overflow:hidden;z-index:4}
+.cam-beam::after{content:'';position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,transparent 62%,rgba(255,212,59,0.55) 98%,#fff 98%);animation:camBeam 1.5s ease-in-out infinite alternate}
+@keyframes camBeam{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+#videoWrap.busy .cam-shot,#videoWrap.busy .cam-beam{display:block}
+#videoWrap.busy .cam-cardback,#videoWrap.busy .cam-hint,#videoWrap.busy #video{display:none}
+#videoWrap.busy .btn-shutter,#videoWrap.busy .cam-auto-toggle{visibility:hidden}
 /* Tap-to-focus ring */
 .cam-focus-ring{position:absolute;width:70px;height:70px;border:2px solid #FFD43B;border-radius:50%;transform:translate(-50%,-50%) scale(1.4);opacity:0;pointer-events:none;z-index:5;transition:none}
 .cam-focus-ring.show{animation:focusPulse 0.6s ease-out}
 @keyframes focusPulse{0%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(0.9)}}
-.video-overlay{background:#111;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;flex-shrink:0}
-.btn-capture{flex:1;padding:15px;background:var(--c-brand);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.btn-capture:disabled{opacity:0.6;cursor:not-allowed}
-.btn-cancel{padding:15px 18px;background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:12px;font-size:15px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+/* Control bar: cancel · shutter · auto. Equal side columns keep the shutter centred. */
+.video-overlay{background:repeating-conic-gradient(from 0deg at 50% 130%,rgba(255,255,255,0.09) 0 7deg,transparent 7deg 14deg) var(--c-brand);padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex-shrink:0;z-index:1}
+.btn-shutter{position:relative;width:78px;height:78px;border-radius:50%;border:none;background:var(--c-yellow);color:var(--c-ink);font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 var(--c-yellow-d);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn-shutter:active{transform:translateY(4px);box-shadow:0 1px 0 var(--c-yellow-d)}
+.btn-shutter:disabled{opacity:0.5;cursor:not-allowed}
+.btn-shutter svg{position:absolute;inset:-9px;width:96px;height:96px;transform:rotate(-90deg);pointer-events:none}
+.btn-shutter circle{fill:none;stroke:#3DDC84;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0}
+/* duration must match AUTO_CAPTURE_DWELL_MS */
+.btn-shutter.counting circle{opacity:1;animation:camRing 1.5s linear forwards}
+@keyframes camRing{to{stroke-dashoffset:0}}
+.btn-cancel,.cam-auto-toggle{height:48px;border:none;border-radius:14px;background:var(--c-press);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.btn-cancel{justify-self:start;width:52px;font-size:22px}
+.cam-auto-toggle{justify-self:end;padding:0 14px}
+.cam-auto-toggle.on{background:#fff;color:var(--c-brand-dd)}
+@media (prefers-color-scheme:dark){.cam-auto-toggle.on{color:#122F96}}
 
 /* ── Processing ── */
 #processingMsg{display:none;text-align:center;padding:28px 16px}
@@ -160,41 +174,41 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
 /* ── Confirm ── */
 #confirmStep{display:none}
-.confirm-wrap{background:var(--c-surface);border-radius:12px;border:0.5px solid var(--c-border);padding:14px;margin-bottom:10px}
-.confirm-wrap h3{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--c-brand-dd);display:flex;align-items:center;gap:6px}
+.confirm-wrap{background:var(--c-surface);border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:16px;margin-bottom:10px}
+.confirm-wrap h3{font-size:20px;font-weight:900;margin-bottom:6px;color:var(--c-brand-dd);display:flex;align-items:center;gap:6px}
 .confirm-hint{font-size:13px;color:var(--c-n-666);margin-bottom:12px;line-height:1.5}
 .confirm-detected{background:var(--c-mint);border-radius:8px;padding:10px 12px;margin-bottom:10px}
 .confirm-detected strong{display:block;font-size:15px;margin-bottom:2px;color:var(--c-brand-dd)}
 .confirm-detected .sub{font-size:12px;color:var(--c-brand-d)}
 .confirm-img-row{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
-.confirm-img-row img{width:60px;height:84px;border-radius:6px;object-fit:cover;border:0.5px solid var(--c-border);flex-shrink:0}
+.confirm-img-row img{width:100px;height:140px;border-radius:8px;object-fit:cover;flex-shrink:0}
 .confirm-fields{flex:1;display:flex;flex-direction:column;gap:8px}
 .field-label{font-size:11px;color:var(--c-n-888);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.03em}
-.confirm-wrap input{width:100%;padding:9px 12px;font-size:15px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
+.confirm-wrap input{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--c-bd2);border-radius:12px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
 .confirm-wrap input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
 .confirm-btns{display:flex;gap:8px;margin-top:12px}
 .btn-confirm{flex:1;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .btn-confirm:disabled{opacity:0.6;cursor:not-allowed}
-.btn-secondary{padding:12px 14px;background:var(--c-surface);color:var(--c-n-666);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.btn-secondary{padding:12px 14px;background:var(--c-surface);color:var(--c-n-666);border:1px solid var(--c-bd2);border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 
 /* ── Card Picker ── */
 #cardPicker{display:none}
-.picker-wrap{background:var(--c-surface);border-radius:12px;border:0.5px solid var(--c-border);padding:14px;margin-bottom:10px}
-.picker-wrap h3{font-size:15px;font-weight:600;color:var(--c-brand-dd);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.picker-wrap{background:var(--c-surface);border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:16px;margin-bottom:10px}
+.picker-wrap h3{font-size:20px;font-weight:900;color:var(--c-brand-dd);margin-bottom:4px;display:flex;align-items:center;gap:6px}
 .picker-sub{font-size:13px;color:var(--c-n-666);margin-bottom:12px;line-height:1.5}
-.picker-filter{width:100%;padding:10px 12px;font-size:14px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface-2);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit;margin-bottom:10px}
+.picker-filter{width:100%;padding:11px 12px;font-size:16px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface-2);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit;margin-bottom:10px}
 .picker-filter:focus{border-color:var(--c-brand);background:var(--c-surface);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
 .picker-empty-filter{font-size:13px;color:var(--c-n-aaa);text-align:center;padding:16px 0;margin:0}
 .picker-loadmore{width:100%;padding:11px;font-size:13px;font-weight:600;color:var(--c-brand-dd);background:var(--c-mint);border:0.5px solid var(--c-mint-bd);border-radius:8px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
 .picker-loadmore:disabled{opacity:0.6;cursor:not-allowed}
 /* No max-height here — let it be part of the natural page scroll */
 .picker-grid{display:flex;flex-direction:column;gap:8px}
-.picker-item{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;border:0.5px solid var(--c-border);cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--c-surface);transition:background 0.1s}
+.picker-item{display:flex;gap:12px;align-items:center;width:100%;padding:10px;border-radius:14px;border:2px solid var(--c-border);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--c-surface);transition:background 0.1s}
 .picker-item:active,.picker-item.selected{border-color:var(--c-brand);background:var(--c-mint)}
-.picker-thumb{width:44px;height:62px;border-radius:5px;object-fit:cover;border:0.5px solid var(--c-border);flex-shrink:0;background:var(--c-ph)}
-.picker-thumb-ph{width:44px;height:62px;border-radius:5px;background:var(--c-ph);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--c-n-ccc);flex-shrink:0}
+.picker-thumb{width:56px;height:78px;border-radius:5px;object-fit:cover;border:0.5px solid var(--c-border);flex-shrink:0;background:var(--c-ph)}
+.picker-thumb-ph{width:56px;height:78px;border-radius:5px;background:var(--c-ph);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--c-n-ccc);flex-shrink:0}
 .picker-info{flex:1;min-width:0}
-.picker-name{font-size:14px;font-weight:600;color:var(--c-text);margin-bottom:2px}
+.picker-name{font-size:16px;font-weight:800;color:var(--c-text);margin-bottom:2px}
 .picker-set{font-size:12px;color:var(--c-n-888);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .picker-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .picker-num{font-size:11px;color:var(--c-n-aaa);background:var(--c-bg);padding:2px 6px;border-radius:4px}
@@ -208,12 +222,12 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
 /* ── Result card ── */
 #scanResult{display:none}
-.result-card{background:var(--c-surface);border-radius:12px;border:0.5px solid var(--c-border);padding:14px}
+.result-card{background:var(--c-surface);border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:16px}
 .result-header{display:flex;gap:12px;margin-bottom:12px}
-.card-img{width:80px;height:112px;border-radius:6px;object-fit:cover;border:0.5px solid var(--c-border);flex-shrink:0}
-.card-img-ph{width:80px;height:112px;border-radius:6px;background:var(--c-ph);border:0.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--c-n-aaa);flex-shrink:0}
+.card-img{width:110px;height:154px;border-radius:6px;object-fit:cover;border:0.5px solid var(--c-border);flex-shrink:0}
+.card-img-ph{width:110px;height:154px;border-radius:6px;background:var(--c-ph);border:0.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--c-n-aaa);flex-shrink:0}
 .result-info{flex:1;min-width:0}
-.result-name{font-size:17px;font-weight:600;color:var(--c-text);margin-bottom:2px}
+.result-name{font-size:20px;font-weight:900;color:var(--c-text);margin-bottom:2px}
 .result-num{font-size:12px;color:var(--c-n-aaa);font-weight:400}
 .result-set{font-size:12px;color:var(--c-n-888);margin-bottom:2px;display:flex;align-items:center;gap:4px}
 .result-release{font-size:11px;color:var(--c-n-aaa);margin-bottom:8px;display:flex;align-items:center;gap:4px}
@@ -231,13 +245,13 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .price-summary-na{font-size:14px;color:var(--c-n-aaa)}
 .result-btns{display:flex;gap:8px;margin-top:12px}
 .btn-add{flex:1;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.btn-wrong{padding:12px 14px;background:var(--c-surface);color:var(--c-n-555);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.btn-wrong{padding:12px 14px;background:var(--c-surface);color:var(--c-n-555);border:1px solid var(--c-bd2);border-radius:14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .btn-result-secondary{width:100%;margin-top:8px;padding:11px;background:transparent;color:var(--c-n-888);border:none;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:5px}
 .btn-result-secondary:active{background:var(--c-bg)}
 
 /* ── Manual search ── */
 .manual-section{padding:0 14px 14px;display:flex;gap:8px}
-.manual-input{flex:1;padding:12px 14px;font-size:15px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
+.manual-input{flex:1;min-width:0;padding:12px 14px;font-size:16px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
 .manual-input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
 .btn-search{padding:12px 14px;background:var(--c-mint);color:var(--c-brand-dd);border:0.5px solid var(--c-mint-bd);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;min-width:48px;display:flex;align-items:center;justify-content:center}
 .btn-search:disabled{opacity:0.5;cursor:not-allowed}
@@ -354,8 +368,10 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .btn-close-modal{padding:11px;background:var(--c-surface);color:var(--c-n-888);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%;text-align:center}
 
 /* ── Undo toast ── */
-#undoBar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111A36;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;pointer-events:auto;opacity:0;transition:opacity 0.2s;white-space:nowrap;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
+#undoBar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111A36;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;pointer-events:none;opacity:0;transition:opacity 0.2s;white-space:nowrap;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
 #undoBar.show{opacity:1}
+/* Only the button is tappable: the (invisible) bar sits right over the shutter */
+#undoBar.show button{pointer-events:auto}
 #undoBar button{background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
 
 /* ── API setup ── */
@@ -530,7 +546,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .confetti-piece{position:absolute;top:-20px;width:9px;height:9px;border-radius:2px;animation:confettiFall linear forwards}
 @keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg);opacity:0.9}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.card3d,.card3d.holo::after{animation:none}.quiz-img{animation-name:quizBlur}}
+@media (prefers-reduced-motion:reduce){.card3d,.card3d.holo::after,.cam-beam::after{animation:none}.quiz-img{animation-name:quizBlur}}
 /* ── Dark mode (folgt iOS-Systemeinstellung) ── */
 @media (prefers-color-scheme: dark){
 :root{
@@ -596,17 +612,19 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
     <div class="scan-trigger" id="scanTrigger" onclick="startScan()" role="button" tabindex="0" aria-label="Kamera öffnen um eine Karte zu scannen" onkeydown="if(event.key==='Enter'||event.key===' ')startScan()">
       <div class="icon" aria-hidden="true"><i class="ti ti-camera"></i></div>
       <h2 data-i18n="scan.title">Karte scannen</h2>
-      <p data-i18n="scan.sub">Kamera öffnen → fotografieren → Edition wählen</p>
+      <p data-i18n="scan.sub">Karte in den Rahmen halten, sie löst von selbst aus</p>
     </div>
 
-    <div id="videoWrap" aria-label="Kamera-Vorschau">
+    <div id="videoWrap" role="dialog" aria-modal="true" data-i18n-aria="scan.title" aria-label="Karte scannen">
       <div class="cam-stage" id="camStage" onclick="tapToFocus(event)">
         <video id="video" autoplay playsinline muted aria-label="Kamera-Stream"></video>
-        <div class="cam-frame" aria-hidden="true">
+        <div class="cam-frame" id="camFrame" aria-hidden="true">
           <span class="cam-corner-tl"></span>
           <span class="cam-corner-tr"></span>
           <span class="cam-corner-bl"></span>
           <span class="cam-corner-br"></span>
+          <img class="cam-shot" id="camShot" alt="">
+          <div class="cam-beam"></div>
           <!-- Iconic Pokémon card-back placeholder, fades out once a card fills the frame -->
           <div class="cam-cardback" id="camCardback" aria-hidden="true">
             <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
@@ -629,25 +647,26 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
         </div>
         <!-- Focus ring shown on tap-to-focus -->
         <div class="cam-focus-ring" id="camFocusRing" aria-hidden="true"></div>
-        <!-- Auto-capture toggle -->
-        <button class="cam-auto-toggle" id="camAutoToggle" onclick="toggleAutoCapture(event)" aria-pressed="true" aria-label="Automatischen Auslöser umschalten">
-          <i class="ti ti-bolt" aria-hidden="true"></i> <span>Auto</span>
-        </button>
         <!-- Sharpness / stability indicator -->
-        <div class="cam-status" id="camStatus" aria-hidden="true">
+        <div class="cam-status" id="camStatus" role="status">
           <i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i> <span data-i18n="cam.start">Kamera startet…</span>
         </div>
-        <div class="cam-hint" aria-hidden="true" data-i18n="cam.hint">Karte in den Rahmen legen · auf die Karte tippen für Schärfe</div>
+        <div class="cam-hint" aria-hidden="true" data-i18n="cam.hint">Karte in den Rahmen halten. Unscharf? Etwas weiter weg!</div>
       </div>
       <div class="video-overlay">
-        <button class="btn-capture" id="captureBtn" onclick="captureFrame()" aria-label="Karte jetzt scannen">
-          <i class="ti ti-camera" aria-hidden="true"></i> <span data-i18n="scan.btn">Scannen</span>
+        <button class="btn-cancel" onclick="cancelScan()" data-i18n-aria="common.cancel" aria-label="Abbrechen"><i class="ti ti-x" aria-hidden="true"></i></button>
+        <button class="btn-shutter" id="captureBtn" onclick="captureFrame()" data-i18n-aria="scan.btn" aria-label="Scannen">
+          <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" pathLength="100"/></svg>
+          <i class="ti ti-camera" aria-hidden="true"></i>
         </button>
-        <button class="btn-cancel" onclick="cancelScan()" aria-label="Scan abbrechen">✕</button>
+        <button class="cam-auto-toggle" id="camAutoToggle" onclick="toggleAutoCapture()" aria-pressed="true" data-i18n-aria="set.auto" aria-label="Auto-Auslöser">
+          <i class="ti ti-bolt" aria-hidden="true"></i> <span>Auto</span>
+        </button>
       </div>
     </div>
     <canvas id="snap" style="display:none" aria-hidden="true"></canvas>
     <canvas id="analyzeCanvas" style="display:none" aria-hidden="true" width="64" height="90"></canvas>
+    <canvas id="focusCanvas" style="display:none" aria-hidden="true" width="192" height="192"></canvas>
 
     <div id="processingMsg" role="status" aria-live="polite">
       <i class="spin ti ti-loader-2" aria-hidden="true"></i>
@@ -814,7 +833,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v30';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -833,6 +852,8 @@ let currentPickerName = '';
 let currentPickerRemaining = [];  // Raw candidates not yet loaded (for "load more")
 let editingCollId = null;         // stable card ID being re-editioned (null = new card)
 let scanInProgress = false;       // debounce flag
+let scanToken = 0;                // bumped on every reset; async scan steps stop when theirs is stale
+let lastShot = '';                // base64 of the last captured photo (for the confirm step)
 let autoCaptureEnabled = localStorage.getItem('pokevault_autoCapture') !== '0'; // default ON
 let deletedCard = null;           // for undo
 let deletedIndex = -1;
@@ -857,7 +878,7 @@ const STRINGS = {
     'topbar.subDefault': 'Deine Karten-Sammlung',
     'stats.cards': 'Karten', 'stats.total': 'Gesamtwert',
     'section.play': 'Spielen', 'section.setProgress': 'Set-Fortschritt', 'section.achievements': 'Erfolge',
-    'scan.title': 'Karte scannen', 'scan.sub': 'Kamera öffnen → fotografieren → Edition wählen',
+    'scan.title': 'Karte scannen', 'scan.sub': 'Karte in den Rahmen halten, sie löst von selbst aus',
     'search.placeholder': 'Kartenname suchen, z.B. Mewtu…',
     'coll.title': 'Meine Sammlung', 'coll.searchPlaceholder': 'In Sammlung suchen…', 'coll.filter': 'Filter',
     'coll.cardsSuffix': 'Karten', 'coll.new': 'NEU',
@@ -905,17 +926,18 @@ const STRINGS = {
     'price.updated': 'Stand: {d}', 'price.market': 'Market', 'price.low': 'Low',
     'modal.prices': 'Preise', 'modal.released': 'Erschienen: {d}', 'modal.changeEd': 'Falsche Edition? Andere wählen',
     'modal.noCmData': 'Keine Cardmarket-Preisdaten verfügbar.',
-    'conf.title': 'Karte manuell eingeben', 'conf.hintFix': 'Name oder Nummer korrigieren falls nötig, dann suchen:',
-    'conf.hintNew': 'Pokémon-Name von der Karte eingeben (steht oben auf der Karte):',
-    'conf.nameLabel': 'Pokémon-Name *', 'conf.namePh': 'z.B. Mewtu',
+    'conf.title': 'Welche Karte ist das?', 'conf.hintFix': 'Name oder Nummer korrigieren falls nötig, dann suchen:',
+    'conf.hintNew': 'Gib den Namen ein, der oben auf der Karte steht:',
+    'conf.nameLabel': 'Kartenname *', 'conf.namePh': 'z.B. Mewtu',
     'conf.numLabel': 'Kartennummer (optional)', 'conf.numPh': 'z.B. 025/165',
     'conf.search': 'Suchen', 'conf.notInDb': 'Karte erkannt, aber nicht in der Datenbank. Name/Nummer ggf. korrigieren.',
-    'conf.noPoke': 'Kein Pokemon erkannt. Bitte Name manuell eingeben.',
-    'proc.wait': 'Bitte warten…', 'proc.recognising': 'Karte wird erkannt…', 'proc.claude': 'Claude analysiert das Bild',
+    'conf.noPoke': 'Keine Karte erkannt. Scanne sie nochmal oder gib den Namen ein.', 'conf.retry': 'Nochmal scannen',
+    'conf.noKey': 'Damit Karten von selbst erkannt werden, fehlt in den Einstellungen noch der API-Key. Mit dem Namen klappt es auch so.',
+    'proc.wait': 'Bitte warten…', 'proc.recognising': 'Karte wird erkannt…',
     'proc.searchEd': 'Suche Editionen…', 'proc.searchAll': 'Suche alle Editionen…', 'proc.searchDb': 'Durchsuche TCGdex-Datenbank',
-    'cam.start': 'Kamera startet…', 'cam.ready': 'Scharf — bereit!', 'cam.hold': 'Ruhig halten…',
-    'cam.align': 'Karte ausrichten…', 'cam.blurry': 'Unscharf — näher/Licht',
-    'cam.autoIn': 'Auto-Scan in {n}…', 'cam.autoNow': 'Auto-Scan…', 'cam.hint': 'Karte in den Rahmen legen · auf die Karte tippen für Schärfe',
+    'cam.start': 'Kamera startet…', 'cam.ready': 'Scharf, jetzt auslösen!', 'cam.hold': 'Ruhig halten…',
+    'cam.align': 'Karte ausrichten…', 'cam.blurry': 'Suche Karte…',
+    'cam.autoIn': 'Auto-Scan in {n}…', 'cam.autoNow': 'Auto-Scan…', 'cam.hint': 'Karte in den Rahmen halten. Unscharf? Etwas weiter weg!', 'cam.autoOn': 'Auto', 'cam.autoOff': 'Auto aus',
     'scan.btn': 'Scannen', 'cap.removed': '„{name}" entfernt', 'cap.restored': 'Wiederhergestellt!',
     'undo.removed': 'Karte entfernt', 'undo.undo': 'Rückgängig',
     'toast.added': '✓ Karte hinzugefügt!', 'toast.first': '🎉 Deine erste Karte!', 'toast.ten': '🏅 Schon 10 Karten!',
@@ -930,9 +952,10 @@ const STRINGS = {
     'err.noHits': 'Keine Treffer für „{name}". Anderen Namen oder Schreibweise versuchen.',
     'err.searchFail': 'Suche fehlgeschlagen. Bitte versuche es erneut.',
     'err.saveFull': 'Speichern fehlgeschlagen — Speicher voll?', 'err.badFormat': 'Ungültiges Format',
+    'err.offline': 'Keine Verbindung. Prüfe das Internet und versuche es nochmal.',
     'err.badJson': 'Ungültige JSON-Antwort', 'err.apiInvalid': 'API-Key ungültig. Bitte unter console.anthropic.com prüfen.',
     'err.credits': 'Kein Guthaben auf dem Anthropic-Konto. Lade unter console.anthropic.com → Billing Guthaben auf, oder nutze einfach die manuelle Suche unten — die funktioniert kostenlos.',
-    'err.recognFail': 'Erkennung fehlgeschlagen. Bitte Name manuell eingeben.', 'err.noPokeRecog': 'Kein Pokémon erkannt',
+    'err.recognFail': 'Erkennung fehlgeschlagen. Bitte Name manuell eingeben.',
     'err.camDenied': 'Kamerazugriff verweigert. Bitte in den Browser-Einstellungen erlauben.',
     'err.camUnavail': 'Kamera nicht verfügbar — bitte manuell suchen.', 'common.back': 'Zurück',
     'err.emptyImage': 'Leeres Bild — bitte erneut scannen', 'err.tooMany': 'Zu viele Anfragen. Bitte kurz warten und erneut versuchen.',
@@ -952,7 +975,7 @@ const STRINGS = {
     'topbar.subDefault': 'Your card collection',
     'stats.cards': 'Cards', 'stats.total': 'Total value',
     'section.play': 'Play', 'section.setProgress': 'Set progress', 'section.achievements': 'Achievements',
-    'scan.title': 'Scan card', 'scan.sub': 'Open camera → take a photo → pick edition',
+    'scan.title': 'Scan card', 'scan.sub': 'Hold the card in the frame, it captures by itself',
     'search.placeholder': 'Search card name, e.g. Mewtwo…',
     'coll.title': 'My collection', 'coll.searchPlaceholder': 'Search your collection…', 'coll.filter': 'Filter',
     'coll.cardsSuffix': 'cards', 'coll.new': 'NEW',
@@ -1000,17 +1023,18 @@ const STRINGS = {
     'price.updated': 'As of: {d}', 'price.market': 'Market', 'price.low': 'Low',
     'modal.prices': 'Prices', 'modal.released': 'Released: {d}', 'modal.changeEd': 'Wrong edition? Pick another',
     'modal.noCmData': 'No Cardmarket price data available.',
-    'conf.title': 'Enter card manually', 'conf.hintFix': 'Correct the name or number if needed, then search:',
-    'conf.hintNew': 'Type the Pokémon name from the card (printed at the top):',
-    'conf.nameLabel': 'Pokémon name *', 'conf.namePh': 'e.g. Mewtwo',
+    'conf.title': 'Which card is this?', 'conf.hintFix': 'Correct the name or number if needed, then search:',
+    'conf.hintNew': 'Type the name printed at the top of the card:',
+    'conf.nameLabel': 'Card name *', 'conf.namePh': 'e.g. Mewtwo',
     'conf.numLabel': 'Card number (optional)', 'conf.numPh': 'e.g. 025/165',
     'conf.search': 'Search', 'conf.notInDb': 'Card recognised but not in the database. Adjust name/number if needed.',
-    'conf.noPoke': 'No Pokémon recognised. Please enter the name manually.',
-    'proc.wait': 'Please wait…', 'proc.recognising': 'Recognising card…', 'proc.claude': 'Claude is analysing the image',
+    'conf.noPoke': 'No card recognised. Scan it again or type the name.', 'conf.retry': 'Scan again',
+    'conf.noKey': 'To recognise cards automatically, add an API key in the settings. Typing the name works without it.',
+    'proc.wait': 'Please wait…', 'proc.recognising': 'Recognising card…',
     'proc.searchEd': 'Searching editions…', 'proc.searchAll': 'Searching all editions…', 'proc.searchDb': 'Searching the TCGdex database',
-    'cam.start': 'Starting camera…', 'cam.ready': 'Sharp — ready!', 'cam.hold': 'Hold steady…',
-    'cam.align': 'Align the card…', 'cam.blurry': 'Blurry — closer/light',
-    'cam.autoIn': 'Auto-scan in {n}…', 'cam.autoNow': 'Auto-scan…', 'cam.hint': 'Place the card in the frame · tap the card to focus',
+    'cam.start': 'Starting camera…', 'cam.ready': 'Sharp, take the photo!', 'cam.hold': 'Hold steady…',
+    'cam.align': 'Align the card…', 'cam.blurry': 'Looking for a card…',
+    'cam.autoIn': 'Auto-scan in {n}…', 'cam.autoNow': 'Auto-scan…', 'cam.hint': 'Hold the card in the frame. Blurry? Move back a little!', 'cam.autoOn': 'Auto', 'cam.autoOff': 'Auto off',
     'scan.btn': 'Scan', 'cap.removed': '“{name}” removed', 'cap.restored': 'Restored!',
     'undo.removed': 'Card removed', 'undo.undo': 'Undo',
     'toast.added': '✓ Card added!', 'toast.first': '🎉 Your first card!', 'toast.ten': '🏅 Already 10 cards!',
@@ -1025,9 +1049,10 @@ const STRINGS = {
     'err.noHits': 'No matches for “{name}”. Try another name or spelling.',
     'err.searchFail': 'Search failed. Please try again.',
     'err.saveFull': 'Saving failed — storage full?', 'err.badFormat': 'Invalid format',
+    'err.offline': 'No connection. Check the internet and try again.',
     'err.badJson': 'Invalid JSON response', 'err.apiInvalid': 'API key invalid. Please check at console.anthropic.com.',
     'err.credits': 'No credit on the Anthropic account. Top up at console.anthropic.com → Billing, or just use manual search below — it is free.',
-    'err.recognFail': 'Recognition failed. Please enter the name manually.', 'err.noPokeRecog': 'No Pokémon recognised',
+    'err.recognFail': 'Recognition failed. Please enter the name manually.',
     'err.camDenied': 'Camera access denied. Please allow it in your browser settings.',
     'err.camUnavail': 'Camera unavailable — please search manually.', 'common.back': 'Back',
     'err.emptyImage': 'Empty image — please scan again', 'err.tooMany': 'Too many requests. Please wait a moment and try again.',
@@ -1050,6 +1075,7 @@ function applyI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
 }
 
 function setLang(l) {
@@ -2120,8 +2146,8 @@ async function changeEdition(uid) {
     showCardPicker(result);
   } catch (e) {
     hideProcessing();
-    document.getElementById('scanTrigger').style.display = 'block';
-    showError(t('err.searchFail'));
+    document.getElementById('scanTrigger').style.display = '';
+    showError(e.offline ? e.message : t('err.searchFail'));
   }
 }
 
@@ -2132,6 +2158,8 @@ async function startScan() {
   if (scanInProgress) return;
   editingCollId = null;
   resetScanUI();
+  const token = scanToken;
+  document.getElementById('captureBtn').disabled = true;   // until the first video frame
   // Full-screen camera overlay (flex column) + lock page scroll behind it
   document.getElementById('videoWrap').style.display = 'flex';
   document.body.style.overflow = 'hidden';
@@ -2143,7 +2171,7 @@ async function startScan() {
   updateAutoToggleLabel();
   setCamStatus('starting', t('cam.start'));
   try {
-    mediaStream = await navigator.mediaDevices.getUserMedia({
+    const stream = await navigator.mediaDevices.getUserMedia({
       video: {
         facingMode: 'environment',
         width: { ideal: 1920 },
@@ -2153,6 +2181,9 @@ async function startScan() {
         advanced: [{ focusMode: 'continuous' }]
       }
     });
+    // Cancelled while the permission prompt was open → don't leave the camera running
+    if (token !== scanToken) { stream.getTracks().forEach(tr => tr.stop()); return; }
+    mediaStream = stream;
     const video = document.getElementById('video');
     video.srcObject = mediaStream;
 
@@ -2165,6 +2196,7 @@ async function startScan() {
         await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
       }
     } catch (e) { /* not supported, ignore */ }
+    if (token !== scanToken) return;
 
     // Start the sharpness loop — handle both "metadata not yet loaded" and "already loaded"
     if (video.readyState >= 1 && video.videoWidth) {
@@ -2172,17 +2204,32 @@ async function startScan() {
     } else {
       video.onloadedmetadata = () => startSharpnessLoop();
       // Fallback in case the event doesn't fire on some iOS versions
-      setTimeout(() => { if (!sharpnessRAF) startSharpnessLoop(); }, 800);
+      setTimeout(() => { if (token === scanToken && !scanInProgress && !sharpnessRAF) startSharpnessLoop(); }, 800);
     }
   } catch (e) {
+    if (token !== scanToken) return;
     document.getElementById('videoWrap').style.display = 'none';
     document.body.style.overflow = '';   // unlock page scroll on failure
-    document.getElementById('scanTrigger').style.display = 'block';
+    document.getElementById('scanTrigger').style.display = '';
     const msg = e.name === 'NotAllowedError'
       ? t('err.camDenied')
       : t('err.camUnavail');
     showError(msg);
   }
+}
+
+// Leaving the app freezes the iOS camera stream, so close the scanner instead of showing a dead picture
+document.addEventListener('visibilitychange', () => { if (document.hidden && mediaStream) cancelScan(); });
+
+// The on-screen guide frame in video pixels (the video is shown with object-fit:cover).
+// factor 1 = exactly the frame, >1 = with a margin around it.
+function frameRect(factor) {
+  const video = document.getElementById('video');
+  const vw = video.videoWidth, vh = video.videoHeight;
+  const scale = Math.max(video.clientWidth / vw, video.clientHeight / vh);
+  const w = Math.min(document.getElementById('camFrame').clientWidth / scale * factor, vw, vh * 5 / 7);
+  const h = w * 7 / 5;
+  return { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
 }
 
 // ── Sharpness analysis ──────────────────────────────────
@@ -2194,6 +2241,8 @@ function startSharpnessLoop() {
   const canvas = document.getElementById('analyzeCanvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const W = canvas.width, H = canvas.height;
+  const focusCtx = document.getElementById('focusCanvas').getContext('2d', { willReadFrequently: true });
+  const F = focusCtx.canvas.width;
 
   let lastTime = 0;
   function tick(now) {
@@ -2203,16 +2252,24 @@ function startSharpnessLoop() {
     if (now - lastTime < 160) return;
     lastTime = now;
 
-    // Sample the centre region of the video (where the card guide sits)
-    const vw = video.videoWidth, vh = video.videoHeight;
-    const cropW = vw * 0.5, cropH = cropW * (7 / 5);
-    const sx = (vw - cropW) / 2, sy = (vh - cropH) / 2;
+    document.getElementById('captureBtn').disabled = false;
+
+    // Middle two thirds of the guide frame; the thresholds below are tuned to this region
+    const c = frameRect(0.66);
     try {
-      ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, W, H);
+      ctx.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, W, H);
     } catch (e) { return; }
 
     const m = measureFrame(ctx, W, H);
     updateSharpnessUI(m.sharp, m.motion);
+
+    // The 64px sample can't see slight blur. During the countdown, compare real pixels
+    // and keep the sharpest photo so far; that one is sent instead of the last frame.
+    if (goodSince != null) {
+      focusCtx.drawImage(video, (video.videoWidth - F) / 2, (video.videoHeight - F) / 2, F, F, 0, 0, F, F);
+      const focus = edgeVariance(grayPixels(focusCtx, F, F), F, F);
+      if (focus > bestFocus) { bestFocus = focus; grabPhoto(); }
+    } else bestFocus = -1;
   }
   sharpnessRAF = requestAnimationFrame(tick);
 }
@@ -2229,16 +2286,17 @@ function stopSharpnessLoop() {
 //          barely registers, while gross movement (sliding a card in) clearly does.
 const MOTION_GRID_W = 8, MOTION_GRID_H = 11;
 let prevSmall = null;
-function measureFrame(ctx, W, H) {
-  let data;
-  try { data = ctx.getImageData(0, 0, W, H).data; } catch (e) { return { sharp: 0, motion: 999 }; }
-  const n = W * H;
-  const gray = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
+function grayPixels(ctx, W, H) {
+  const data = ctx.getImageData(0, 0, W, H).data;
+  const gray = new Float32Array(W * H);
+  for (let i = 0; i < gray.length; i++) {
     const j = i * 4;
     gray[i] = data[j] * 0.299 + data[j+1] * 0.587 + data[j+2] * 0.114;
   }
-  // Sharpness: variance of horizontal gradient (edge energy)
+  return gray;
+}
+// Variance of the horizontal gradient (edge energy)
+function edgeVariance(gray, W, H) {
   let sum = 0, sumSq = 0, cnt = 0;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W - 1; x++) {
@@ -2247,7 +2305,12 @@ function measureFrame(ctx, W, H) {
     }
   }
   const mean = cnt ? sum / cnt : 0;
-  const sharp = cnt ? (sumSq / cnt - mean * mean) : 0;
+  return cnt ? (sumSq / cnt - mean * mean) : 0;
+}
+function measureFrame(ctx, W, H) {
+  let gray;
+  try { gray = grayPixels(ctx, W, H); } catch (e) { return { sharp: 0, motion: 999 }; }
+  const sharp = edgeVariance(gray, W, H);
 
   // Downscale to a coarse grid by block-averaging, then diff vs the previous frame.
   const gw = MOTION_GRID_W, gh = MOTION_GRID_H;
@@ -2281,6 +2344,7 @@ const MOTION_STABLE_THRESHOLD = 12;
 let sharpnessHistory = [];
 let motionHistory = [];
 let goodSince = null;    // timestamp when the frame first became sharp+still
+let bestFocus = -1;      // focus score of the photo currently held in the #snap canvas
 let scanArmedAt = 0;     // when the camera opened (for the arming delay)
 
 function updateSharpnessUI(score, motion) {
@@ -2302,9 +2366,11 @@ function updateSharpnessUI(score, motion) {
   const isStable = motionAvg < MOTION_STABLE_THRESHOLD;      // not grossly moving
   const armed = (Date.now() - scanArmedAt) > AUTO_ARM_DELAY_MS;
 
+  document.getElementById('camFrame').classList.toggle('locked', isGood);
+
   // Not sharp yet → still positioning
   if (!isGood) {
-    goodSince = null;
+    stopCountdown();
     if (cardback) cardback.classList.remove('hidden');
     if (avg > 35) setCamStatus('', t('cam.align'));
     else setCamStatus('blurry', t('cam.blurry'));
@@ -2315,36 +2381,42 @@ function updateSharpnessUI(score, motion) {
   if (cardback) cardback.classList.add('hidden');
 
   if (!autoCaptureEnabled || scanInProgress) {
-    goodSince = null;
+    stopCountdown();
     setCamStatus('good', t('cam.ready'));
     return;
   }
 
   // Sharp but still moving (or not armed yet) → ask the user to hold steady; no countdown
   if (!armed || !isStable) {
-    goodSince = null;
+    stopCountdown();
     setCamStatus('good', t('cam.hold'));
     return;
   }
 
   // Sharp + still + armed → run the dwell countdown, then auto-fire
-  if (goodSince == null) goodSince = Date.now();
+  if (goodSince == null) {
+    goodSince = Date.now();
+    document.getElementById('captureBtn').classList.add('counting');
+  }
   const remaining = AUTO_CAPTURE_DWELL_MS - (Date.now() - goodSince);
   if (remaining <= 0) {
     setCamStatus('good', t('cam.autoNow'));
-    captureFrame();            // identical to tapping "Scannen"
+    captureFrame(true);
     return;
   }
   setCamStatus('good', t('cam.autoIn', { n: Math.ceil(remaining / 1000) }));
 }
 
-// Toggle the auto-capture feature (persisted). stopPropagation so the tap
-// doesn't also trigger tap-to-focus on the camera stage underneath.
-function toggleAutoCapture(event) {
-  if (event) event.stopPropagation();
+function stopCountdown() {
+  goodSince = null;
+  document.getElementById('captureBtn').classList.remove('counting');
+}
+
+// Toggle the auto-capture feature (persisted)
+function toggleAutoCapture() {
   autoCaptureEnabled = !autoCaptureEnabled;
   localStorage.setItem('pokevault_autoCapture', autoCaptureEnabled ? '1' : '0');
-  goodSince = null;            // restart the dwell after switching
+  stopCountdown();             // restart the dwell after switching
   updateAutoToggleLabel();
 }
 
@@ -2354,15 +2426,17 @@ function updateAutoToggleLabel() {
   btn.classList.toggle('on', autoCaptureEnabled);
   btn.classList.toggle('off', !autoCaptureEnabled);
   btn.setAttribute('aria-pressed', autoCaptureEnabled ? 'true' : 'false');
-  btn.querySelector('span').textContent = autoCaptureEnabled ? 'Auto' : 'Auto aus';
+  btn.querySelector('span').textContent = t(autoCaptureEnabled ? 'cam.autoOn' : 'cam.autoOff');
 }
 
 function setCamStatus(cls, text) {
   const el = document.getElementById('camStatus');
   if (!el) return;
+  const span = el.querySelector('span');
+  if (span && span.textContent === text) return;   // unchanged → don't restart the icon or re-announce
   el.className = 'cam-status' + (cls ? ' ' + cls : '');
   const icon = cls === 'good' ? 'ti-circle-check'
-             : cls === 'blurry' ? 'ti-alert-triangle'
+             : cls === 'blurry' ? 'ti-search'
              : cls === 'starting' ? 'ti-loader-2'
              : 'ti-camera';
   const spin = cls === 'starting' ? ' style="animation:spin 1s linear infinite"' : '';
@@ -2409,17 +2483,24 @@ function stopCam() {
   sharpnessHistory = [];
   cameraTrack = null;
   if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-  document.body.style.overflow = '';   // unlock page scroll once the camera closes
+}
+
+function hideCamera() {
+  document.getElementById('videoWrap').style.display = 'none';
+  document.body.style.overflow = '';   // unlock page scroll
 }
 
 function resetScanUI() {
   stopCam();
   scanInProgress = false;
-  goodSince = null;
+  scanToken++;
+  stopCountdown();
+  document.getElementById('videoWrap').classList.remove('busy');
+  document.getElementById('camFrame').classList.remove('locked');
   const cardback = document.getElementById('camCardback');
   if (cardback) cardback.classList.remove('hidden');
-  document.getElementById('videoWrap').style.display = 'none';
-  document.getElementById('scanTrigger').style.display = 'block';
+  hideCamera();
+  document.getElementById('scanTrigger').style.display = '';
   document.getElementById('confirmStep').style.display = 'none';
   document.getElementById('confirmStep').innerHTML = '';
   document.getElementById('cardPicker').style.display = 'none';
@@ -2436,97 +2517,84 @@ function showProcessing(msg, sub) {
 }
 function hideProcessing() { document.getElementById('processingMsg').style.display = 'none'; }
 
-async function captureFrame() {
-  if (scanInProgress) return;
+// Draw the guide frame (plus a margin for crooked cards) into #snap. Longest edge is at
+// most 1024px: keeps the vision payload small and avoids 400s.
+function grabPhoto() {
+  const canvas = document.getElementById('snap');
+  const c = frameRect(1.12);
+  const scale = Math.min(1, 1024 / c.h);
+  canvas.width = Math.round(c.w * scale);
+  canvas.height = Math.round(c.h * scale);
+  canvas.getContext('2d').drawImage(document.getElementById('video'), c.x, c.y, c.w, c.h, 0, 0, canvas.width, canvas.height);
+}
+
+async function captureFrame(auto) {
+  if (scanInProgress || !document.getElementById('video').videoWidth) return;
   scanInProgress = true;
+  const token = scanToken;
   stopSharpnessLoop();
-  const captureBtn = document.getElementById('captureBtn');
-  captureBtn.disabled = true;
+  stopCountdown();
 
   // Haptic feedback (supported on most Android; iOS Safari ignores silently)
   if (navigator.vibrate) navigator.vibrate(30);
 
-  const video = document.getElementById('video');
-  const canvas = document.getElementById('snap');
-  const vw = video.videoWidth || 640;
-  const vh = video.videoHeight || 480;
-
-  // The guide frame is a fixed 5:7 card shape. Crop a centred 5:7 region from the
-  // video that's generous enough to include the whole card even if alignment isn't
-  // perfect. We fit the largest 5:7 rectangle that covers ~85% of the frame area.
-  const cardAspect = 5 / 7; // width / height
-  // Start from 86% of height, derive width from card aspect; clamp to video bounds.
-  let cropH = vh * 0.86;
-  let cropW = cropH * cardAspect;
-  if (cropW > vw * 0.92) { cropW = vw * 0.92; cropH = cropW / cardAspect; }
-  const sx = (vw - cropW) / 2;
-  const sy = (vh - cropH) / 2;
-
-  // Downscale so the longest edge is at most 1024px — Anthropic's recommended
-  // size for fast vision; also keeps the base64 payload small and avoids 400s.
-  const maxEdge = 1024;
-  const scale = Math.min(1, maxEdge / Math.max(cropW, cropH));
-  canvas.width = Math.round(cropW * scale);
-  canvas.height = Math.round(cropH * scale);
-  canvas.getContext('2d').drawImage(video, sx, sy, cropW, cropH, 0, 0, canvas.width, canvas.height);
-  const b64 = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
-
+  if (!auto || bestFocus < 0) grabPhoto();   // auto: #snap already holds the sharpest photo
+  bestFocus = -1;
+  const shot = document.getElementById('snap').toDataURL('image/jpeg', 0.85);
+  lastShot = shot.split(',')[1];
   stopCam();
-  document.getElementById('videoWrap').style.display = 'none';
 
-  if (getKey()) {
-    showProcessing(t('proc.recognising'), t('proc.claude'));
-    try {
-      const info = await recognizeWithClaude(b64);
-      hideProcessing();
-
-      // CONFIDENT: Claude explicitly confident AND name + number both readable
-      if (info.confident && info.name && info.number) {
-        showProcessing(t('proc.searchEd'), info.name + ' · #' + info.number);
-        try {
-          const result = await searchAllCards(info.name, info.number);
-          hideProcessing();
-          if (result.cards.length === 1 && !result.remaining.length) {
-            // Unique match → straight to result
-            showResult(result.cards[0]);
-          } else {
-            // Multiple matches → picker, best match already sorted to top
-            showCardPicker(result);
-          }
-        } catch (e2) {
-          hideProcessing();
-          // Not in DB → fall back to confirm so user can fix
-          showConfirmStep({ ...info, _hint: t('conf.notInDb') }, b64);
-        }
-
-      // UNCERTAIN: name only, no number → pre-fill confirm
-      } else if (info.name) {
-        showConfirmStep(info, b64);
-
-      // NOT RECOGNISED
-      } else {
-        showConfirmStep({ name: '', number: '', set: '', _error: t('conf.noPoke') }, b64);
-      }
-
-    } catch (e) {
-      hideProcessing();
-      // Show the actual error so problems are diagnosable (invalid key, bad request, etc.)
-      showConfirmStep({ name: '', number: '', set: '', _error: e.message || t('err.recognFail') }, b64);
-    }
-  } else {
-    showConfirmStep({ name: '', number: '', set: '' }, b64);
+  if (!getKey()) {
+    hideCamera();
+    showConfirmStep({ _hint: t('conf.noKey') }, lastShot);
+    scanInProgress = false;
+    return;
   }
+
+  // Keep the overlay open with the photo while Claude reads it
+  document.getElementById('camShot').src = shot;
+  document.getElementById('videoWrap').classList.add('busy');
+  setCamStatus('starting', t('proc.recognising'));
+
+  let show;   // the step that follows, run once the overlay is closed
+  let info = {};
+  try {
+    info = await recognizeWithClaude(lastShot);
+    if (token !== scanToken) return;
+    if (info.confident && info.name && info.number) {
+      setCamStatus('starting', t('proc.searchEd'));
+      const result = await searchAllCards(info.name, info.number);
+      show = () => showSearchResult(result);
+    } else {
+      // Name only → pre-filled confirm; nothing readable → ask to scan again
+      show = () => showConfirmStep(info.name ? info : { _hint: t('conf.noPoke') }, lastShot);
+    }
+  } catch (e) {
+    show = () => showConfirmStep(info.name
+      ? { ...info, _hint: e.offline ? e.message : t('conf.notInDb') }
+      : { _error: e.message || t('err.recognFail') }, lastShot);
+  }
+  if (token !== scanToken) return;   // cancelled meanwhile
+  document.getElementById('videoWrap').classList.remove('busy');
+  hideCamera();
   scanInProgress = false;
-  captureBtn.disabled = false;
+  show();
 }
 
 // ═══════════════════════════════════════════════════════
 // CLAUDE VISION
 // ═══════════════════════════════════════════════════════
+function offlineError() {
+  const e = new Error(t('err.offline'));
+  e.offline = true;
+  return e;
+}
+
 async function recognizeWithClaude(b64) {
   if (!b64 || b64.length < 100) throw new Error(t('err.emptyImage'));
 
-  const res = await fetchWithTimeout('https://api.anthropic.com/v1/messages', {
+  let res;
+  try { res = await fetchWithTimeout('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -2545,7 +2613,7 @@ async function recognizeWithClaude(b64) {
 
 Return ONLY valid JSON — no markdown, no explanation:
 {
-  "name": "exact Pokémon species name as printed on card top (e.g. 'Mewtu', 'Glurak', 'Pikachu ex'). Empty string if unsure.",
+  "name": "exact card name as printed on card top (e.g. 'Mewtu', 'Glurak', 'Pikachu ex'). Empty string if unsure.",
   "number": "card number exactly as printed, usually bottom-left or bottom-right corner (e.g. '025/165' or '136/264'). Empty string if not clearly visible.",
   "set": "set name printed at the very bottom of the card. Empty string if not visible.",
   "language": "de if card text is German, en otherwise",
@@ -2553,21 +2621,21 @@ Return ONLY valid JSON — no markdown, no explanation:
 }
 
 Critical rules:
-- name must be ONLY the Pokémon species name at the top of the card — not move names, trainer names or item names
-- number format is digits/digits — look carefully at bottom corners
+- name must be ONLY the card title at the top: the Pokémon name incl. suffix like ex, V or VMAX, or the title of a Trainer/Energy card — never move or ability names
+- number format is usually digits/digits, sometimes with letters (e.g. 'TG05/TG30', 'SWSH123') — look carefully at bottom corners
 - If the image is blurry, dark, or not a Pokémon card: set name and number to empty strings and confident to false
 - Return ONLY the JSON object` }
         ]
       }]
     })
-  }, 15000);
+  }, 15000); } catch (e) { throw offlineError(); }
 
   // Read the body ONCE, then decide — works for both success and error
   let data;
   try {
     data = await res.json();
   } catch (e) {
-    throw new Error(`API ${res.status} (keine lesbare Antwort)`);
+    throw new Error(t('err.badJson'));
   }
 
   if (!res.ok) {
@@ -2591,7 +2659,6 @@ Critical rules:
   const raw = (data.content || []).map(b => b.text || '').join('');
   const parsed = safeJson(raw);
   if (!parsed) throw new Error(t('err.badJson'));
-  if (!parsed.name) throw new Error(t('err.noPokeRecog'));
   return parsed;
 }
 
@@ -2601,7 +2668,7 @@ Critical rules:
 function showConfirmStep(info, b64) {
   const previewSrc = b64 ? 'data:image/jpeg;base64,' + b64 : '';
   const imgTag = previewSrc
-    ? `<img src="${previewSrc}" style="width:60px;height:84px;border-radius:6px;object-fit:cover;border:0.5px solid #e0e0d8;flex-shrink:0" alt="Gescannte Karte">`
+    ? `<img src="${previewSrc}" alt="">`
     : '';
 
   // Special handling: credit-balance message → friendly amber box, not scary red
@@ -2637,7 +2704,7 @@ function showConfirmStep(info, b64) {
         </div>
         <div>
           <label class="field-label" for="confNumber">${esc(t('conf.numLabel'))}</label>
-          <input type="text" id="confNumber" value="${esc(info.number || '')}" placeholder="${esc(t('conf.numPh'))}" autocomplete="off" inputmode="numeric"/>
+          <input type="text" id="confNumber" value="${esc(info.number || '')}" placeholder="${esc(t('conf.numPh'))}" autocomplete="off" autocapitalize="characters"/>
         </div>
       </div>
     </div>
@@ -2645,8 +2712,9 @@ function showConfirmStep(info, b64) {
       <button class="btn-confirm" id="confirmSearchBtn" onclick="searchFromConfirm()">
         <i class="ti ti-search" aria-hidden="true"></i> ${esc(t('conf.search'))}
       </button>
-      <button class="btn-secondary" onclick="cancelScan()">${esc(t('common.cancel'))}</button>
+      <button class="btn-secondary" onclick="startScan()"><i class="ti ti-camera" aria-hidden="true"></i> ${esc(t('conf.retry'))}</button>
     </div>
+    <button class="btn-result-secondary" onclick="cancelScan()">${esc(t('common.cancel'))}</button>
   </div>`;
   document.getElementById('confirmStep').style.display = 'block';
   document.getElementById('scanTrigger').style.display = 'none';
@@ -2677,76 +2745,99 @@ async function searchFromConfirm() {
   try {
     const result = await searchAllCards(name, number);
     hideProcessing();
-    showCardPicker(result);
+    showSearchResult(result);
   } catch (e) {
     hideProcessing();
-    document.getElementById('scanTrigger').style.display = 'block';
-    showError(t('err.noEditions', { name }));
+    // Back to the form, so the photo and the typed text aren't lost
+    showConfirmStep({ name, number, _hint: e.offline ? e.message : t('err.noEditions', { name }) }, lastShot);
   }
+}
+
+// One certain match → straight to the result, otherwise let the user pick
+function showSearchResult(result) {
+  if (!result.best) { showCardPicker(result); return; }
+  currentPickerCards = result.cards;        // so "wrong edition" can offer the others
+  currentPickerRemaining = result.remaining;
+  currentPickerName = result.name;
+  showResult(result.best);
 }
 
 // ═══════════════════════════════════════════════════════
 // TCGDEX API
 // ═══════════════════════════════════════════════════════
-async function searchAllCards(name, numberHint) {
-  let cards = [];
+// "TG05" / "tg5" / "005" compare equal however they are printed
+function normNum(n) { return String(n || '').trim().toLowerCase().replace(/(^|\D)0+(?=\d)/g, '$1'); }
+// TCGdex writes "Glurak-ex" and "Glurak EX"; on the card both look the same
+function normName(n) { return String(n || '').trim().toLowerCase().replace(/[\s-]+/g, ' '); }
 
-  // Try German first, then English — sequential to avoid rate-limit spikes
+async function searchAllCards(name, numberHint) {
+  const [numPart, totalPart] = (numberHint || '').split('/');
+  const wantNum = normNum(numPart);
+  const wantTotal = parseInt(totalPart, 10) || 0;
+  const other = name.replace(/([\s-])(ex|gx)$/i, (m, sep, suffix) => (sep === '-' ? ' ' : '-') + suffix);
+  const spellings = other === name ? [name] : [name, other];
+
+  let cards = [];
+  let reached = false;
+  // Try German first, then English — sequential to avoid rate-limit spikes.
+  // With a number, go on to English when no German card has it (some sets are English only).
   for (const lang of ['de', 'en']) {
-    try {
-      const r = await fetchWithTimeout(
-        `https://api.tcgdex.net/v2/${lang}/cards?name=${encodeURIComponent(name)}`,
-        {}, 8000
-      );
-      if (r.ok) {
-        const d = await r.json();
-        if (Array.isArray(d) && d.length) { cards = d; break; }
-      }
-    } catch (e) { /* timeout or network error, try next lang */ }
+    const found = new Map();
+    for (const spelling of spellings) {
+      try {
+        const r = await fetchWithTimeout(
+          `https://api.tcgdex.net/v2/${lang}/cards?name=${encodeURIComponent(spelling)}`,
+          {}, 8000
+        );
+        reached = true;
+        if (r.ok) (await r.json()).forEach(c => found.set(c.id, c));
+      } catch (e) { /* timeout or network error, try next */ }
+    }
+    const numHit = wantNum && [...found.values()].some(c => normNum(c.localId) === wantNum);
+    if (found.size && (!cards.length || numHit)) cards = [...found.values()];
+    if (cards.length && (!wantNum || numHit)) break;
   }
 
-  if (!cards.length) throw new Error('not found');
+  if (!cards.length) throw reached ? new Error('not found') : offlineError();
 
-  const wantNum = numberHint ? numberHint.split('/')[0].replace(/^0+/, '') : '';
-  const nameLower = name.trim().toLowerCase();
+  const nameLower = normName(name);
 
   // Score every candidate so the most relevant cards survive the limit.
   // This is what fixes common names like "Pikachu" with 100+ results.
   const scored = cards.map(c => {
     let score = 0;
-    const cName = (c.name || '').toLowerCase();
+    const cName = normName(c.name);
     // Exact name match beats partial ("Pikachu" vs "Pikachu ex", "Surfing Pikachu")
     if (cName === nameLower) score += 100;
     else if (cName.startsWith(nameLower)) score += 40;
     else if (cName.includes(nameLower)) score += 20;
     // Card-number match is the strongest signal when we have it
-    if (wantNum && c.localId && c.localId.replace(/^0+/, '') === wantNum) score += 200;
+    if (wantNum && normNum(c.localId) === wantNum) score += 200;
     return { card: c, score };
   });
 
-  // If we have a number hint AND there are number matches, keep only those
-  // (plus exact-name fallbacks) — this is what disambiguates Pikachu reliably.
-  let candidates = scored;
-  if (wantNum) {
-    const numMatches = scored.filter(s => s.score >= 200);
-    if (numMatches.length) candidates = numMatches;
-  }
+  // Best first, and a larger slice so we don't miss the right edition
+  scored.sort((a, b) => b.score - a.score);
+  const allCandidates = scored.slice(0, 60).map(s => s.card);
 
-  // Sort by score descending, take a larger slice so we don't miss the right edition
-  candidates.sort((a, b) => b.score - a.score);
-  const allCandidates = candidates.slice(0, 60).map(s => s.card);
-
-  // Lazy-load: only fetch details for the first page (12). The rest are kept as
-  // raw candidates and enriched on demand via "load more" — faster + fewer API calls.
-  const PAGE = 12;
-  const firstPage = allCandidates.slice(0, PAGE);
-  const remaining = allCandidates.slice(PAGE);
+  // Lazy-load: only fetch details for the first page. The rest are kept as raw candidates
+  // and enriched on demand via "load more". When cards match the number, the first page is
+  // just those: that is what disambiguates common names like Pikachu.
+  const numMatches = scored.filter(s => s.score >= 200).length;
+  const firstCount = Math.min(12, numMatches || 12);
+  const firstPage = allCandidates.slice(0, firstCount);
+  const remaining = allCandidates.slice(firstCount);
 
   const results = await enrichCards(firstPage, name);
   sortEnriched(results, nameLower);
 
-  // Return both the loaded cards and the not-yet-loaded raw candidates
-  return { cards: results, remaining, name, nameLower };
+  // Certain only if exactly one card has this number (and set size, when it was readable)
+  const certain = numMatches && numMatches <= 12 && results.length === firstCount
+    ? results.filter(c => !wantTotal || c.setTotal === wantTotal) : [];
+  const best = certain.length === 1 ? certain[0] : null;
+  if (certain.length) results.sort((a, b) => certain.includes(b) - certain.includes(a));
+
+  return { cards: results, remaining, name, nameLower, best };
 }
 
 // Enrich a list of raw TCGdex card stubs with image + pricing (batched)
@@ -2763,8 +2854,8 @@ async function enrichCards(stubs, name) {
 // Order: exact-name matches first, then newest release
 function sortEnriched(results, nameLower) {
   results.sort((a, b) => {
-    const aExact = (a.name || '').toLowerCase() === nameLower ? 1 : 0;
-    const bExact = (b.name || '').toLowerCase() === nameLower ? 1 : 0;
+    const aExact = normName(a.name) === nameLower ? 1 : 0;
+    const bExact = normName(b.name) === nameLower ? 1 : 0;
     if (aExact !== bExact) return bExact - aExact;
     return (b.releaseDate || '').localeCompare(a.releaseDate || '');
   });
@@ -2818,7 +2909,7 @@ function showCardPicker(result, nameArg) {
   currentPickerRemaining = remaining;
 
   if (!cards.length) {
-    document.getElementById('scanTrigger').style.display = 'block';
+    document.getElementById('scanTrigger').style.display = '';
     showError(t('err.noEditions', { name }));
     return;
   }
@@ -2848,8 +2939,9 @@ function showCardPicker(result, nameArg) {
 }
 
 // Render the picker item buttons for a set of cards, indexed by position
-function pickerItemsHtml(cards) {
-  return cards.map((c, i) => {
+function pickerItemsHtml(cards, offset = 0) {
+  return cards.map((c, j) => {
+    const i = offset + j;
     const img = c.image
       ? `<img class="picker-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
       : '';
@@ -2900,7 +2992,7 @@ async function loadMoreResults() {
   // Append new item buttons to the grid
   const grid = document.getElementById('pickerGrid');
   if (grid) {
-    grid.insertAdjacentHTML('beforeend', pickerItemsHtmlFrom(more, startIdx));
+    grid.insertAdjacentHTML('beforeend', pickerItemsHtml(more, startIdx));
   }
   // Update count + load-more button
   const sub = document.querySelector('.picker-sub');
@@ -2915,33 +3007,6 @@ async function loadMoreResults() {
   // Re-apply any active set filter to the newly added items
   const filterInput = document.getElementById('pickerFilter');
   if (filterInput && filterInput.value) filterPicker(filterInput.value);
-}
-
-// Render items with an index offset (for appended pages)
-function pickerItemsHtmlFrom(cards, offset) {
-  return cards.map((c, j) => {
-    const i = offset + j;
-    const img = c.image
-      ? `<img class="picker-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
-      : '';
-    const ph = `<div class="picker-thumb-ph" style="${c.image ? 'display:none' : ''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
-    const serieSet = c.serie ? `${esc(c.serie)} › ${esc(c.set)}` : esc(c.set || '—');
-    const rarity = c.rarity ? `<span class="picker-rarity">${esc(c.rarity)}</span>` : '';
-    const num = c.cardNumber ? `<span class="picker-num">#${esc(c.cardNumber)}</span>` : '';
-    const rel = c.releaseDate ? `<span class="picker-num"><i class="ti ti-calendar" aria-hidden="true" style="font-size:10px;vertical-align:-1px"></i> ${esc(c.releaseDate)}</span>` : '';
-    const priceEl = c.price != null
-      ? `<span class="picker-price">${fmtPrice(c.price)}</span>`
-      : `<span class="picker-no-price">${esc(t('pick.noPrice'))}</span>`;
-    return `<button class="picker-item" id="pi-${i}" onclick="selectPickerCard(${i})" aria-label="${esc(c.name)}, ${esc(c.set)}, ${c.price != null ? fmtPrice(c.price) : esc(t('pick.noPrice'))}">
-      ${img}${ph}
-      <div class="picker-info">
-        <div class="picker-name">${esc(c.name)}</div>
-        <div class="picker-set">${serieSet}</div>
-        <div class="picker-meta">${num}${rarity}${rel}</div>
-      </div>
-      ${priceEl}
-    </button>`;
-  }).join('');
 }
 
 // Filter the visible picker items by set/serie name (client-side, instant)
@@ -3072,6 +3137,8 @@ function showResult(card) {
   </div>`;
   document.getElementById('scanResult').style.display = 'block';
   document.getElementById('scanTrigger').style.display = 'none';
+  // A long picker may have been scrolled down
+  document.querySelector('.scan-section').scrollIntoView({ block: 'nearest' });
 }
 
 // Dismiss the result without adding — returns straight to the scan start
@@ -3831,8 +3898,8 @@ async function manualSearch() {
     input.value = '';
     showCardPicker(result);
   } catch (e) {
-    document.getElementById('scanTrigger').style.display = 'block';
-    showError(t('err.noHits', { name }));
+    document.getElementById('scanTrigger').style.display = '';
+    showError(e.offline ? e.message : t('err.noHits', { name }));
   }
   btn.disabled = false;
   btn.innerHTML = '<i class="ti ti-search" aria-hidden="true"></i>';

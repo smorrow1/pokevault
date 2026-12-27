@@ -121,6 +121,16 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   oft nicht dabei.
 - **Kamera-Rahmen** hat festes 5:7-Seitenverhältnis (echte Kartenproportion), NICHT
   prozentual zur Display-Höhe — sonst sah er auf iPhone 17 Pro vs. 12 unterschiedlich aus.
+- **`frameRect(factor)` ist die einzige Quelle für den Bildausschnitt**: rechnet den sichtbaren Rahmen in
+  Video-Pixel um. Messung (0.66) und Foto (1.12) nutzen sie beide. Die Schwellen sind auf 0.66 abgestimmt.
+- **`scanToken`**: Jeder async Scan-Schritt prüft nach dem `await`, ob sein Token noch gilt. Sonst lief die
+  Kamera nach „Abbrechen" während der Berechtigungsfrage weiter.
+- **Bestes Foto im Countdown**: `bestFocus` vergleicht echte Pixel (192×192), das schärfste Bild liegt in `#snap`.
+  Relativer Vergleich, also keine Schwelle zum Kalibrieren.
+- **`searchAllCards` liefert `best`** nur, wenn genau eine Karte Nummer UND Set-Größe trifft. Bei `ex`/`GX` werden
+  beide Schreibweisen gesucht (TCGdex: „Glurak-ex" neu, „Glurak EX" alt). Immer `showSearchResult()` nutzen.
+- **`#scanTrigger` mit `style.display = ''` einblenden**, nie `'block'` (CSS ist `grid`).
+- **Eingabefelder mindestens 16px Schrift**, sonst zoomt iOS beim Antippen.
 - **Schärfe-Indikator**: misst Kanten-Varianz im Bildzentrum (~6 fps, reines JS, kein
   Paket). Loop-Start hat einen Fallback-Timeout, falls iOS `onloadedmetadata` nicht feuert.
 - **Thumbnails laden `low.webp`** (Helper `thumbUrl()` leitet aus der gespeicherten
@@ -131,18 +141,19 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   detailreichen Karten schon bei 1px Versatz aus). Schwellen: `MOTION_STABLE_THRESHOLD`,
   `AUTO_CAPTURE_DWELL_MS`, `AUTO_ARM_DELAY_MS`.
 - **Scan ist ein Vollbild-Overlay** (`#videoWrap` fixed), Auslöser fest unten mit
-  Safe-Area. Body-Scroll wird währenddessen gesperrt und in `stopCam()` wieder freigegeben.
+  Safe-Area. Body-Scroll wird währenddessen gesperrt und in `hideCamera()` wieder freigegeben.
 - **Service Worker (`sw.js`)**: HTML **network-first** (online immer frische Version, kein
   „stuck on stale"), Bilder/Font stale-while-revalidate, API-Hosts NIE cachen. Diese
   Reihenfolge nicht umdrehen, sonst kehrt das iOS-Cache-Update-Problem zurück.
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v29)
+## Features (Stand v30)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
-  manuelle Namenssuche (ohne API-Key).
+  manuelle Namenssuche (ohne API-Key). Während der Erkennung bleibt das Overlay mit Foto + Scan-Strahl offen
+  (`#videoWrap.busy`); klappt sie nicht, gibt es „Nochmal scannen".
 - **Editions-Picker** mit Set-Filter und "Mehr laden"; Auto-Sprung bei eindeutigem Treffer.
 - **Duplikat-Erkennung**: bei bereits vorhandener Karte ist "Überspringen" die
   Primäraktion, "Trotzdem" fügt als Dublette hinzu.
