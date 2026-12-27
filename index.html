@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v34 — Entwicklungs-Szene bei kompletter Entwicklungsreihe -->
+<!-- PokéVault v36 — Karten-Duell für zwei -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -121,6 +121,20 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .level-rules{list-style:none;margin:14px 0 4px;text-align:left}
 .level-rules li{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-top:1px solid var(--c-border);font-size:15px}
 .level-rules strong{color:var(--c-brand-d);white-space:nowrap}
+
+/* ── Partner: the favourite card on a meadow, the sky (--sky, --orb) follows the clock ── */
+.partner{--sky:#5DB8F5,#C4E9FF;--orb:#FFE66B;--hill:#6FB453;display:flex;align-items:center;gap:12px;width:calc(100% - 28px);min-height:124px;margin:12px 14px 0;padding:10px 12px;border:none;border-radius:18px;box-shadow:0 4px 0 var(--c-edge);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse 75% 46px at 22% 100%,var(--hill) 98%,transparent),radial-gradient(circle at calc(100% - 22px) 18px,var(--orb) 12px,transparent 13px),linear-gradient(var(--sky))}
+.partner[data-time=morning]{--sky:#8CCBFF,#FFE3B0;--orb:#FFC23C}
+.partner[data-time=evening]{--sky:#6A4BB8,#FF9A6B;--orb:#FF6A3C;--hill:#4B8A4A}
+.partner[data-time=night]{--sky:#0B1440,#2A3A86;--orb:#FFF3C4;--hill:#24523F}
+.partner-cards{display:flex;align-items:flex-end;flex-shrink:0}
+.partner-card{width:74px;aspect-ratio:5/7;border-radius:7px;border:3px solid var(--ty);background:var(--c-ph);overflow:hidden;box-shadow:0 4px 8px rgba(5,10,40,0.35)}
+.partner-card.holo{border-color:transparent;background:var(--frame) border-box}
+.partner-card.guest{width:44px;border-width:2px;border-radius:5px;margin-left:-10px;transform:rotate(7deg)}
+.partner-card img{display:block;width:100%;height:100%;object-fit:cover}
+.partner[data-time=night] .partner-card:not(.guest){rotate:-7deg}
+.partner-say{position:relative;flex:1;min-width:0;margin:14px 0 4px;padding:9px 11px;border-radius:13px;background:#FDFDF8;color:#23262E;font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.partner-say::before{content:'';position:absolute;left:-8px;top:50%;margin-top:-7px;border:solid transparent;border-width:7px 9px 7px 0;border-right-color:#FDFDF8}
 
 /* ── Onboarding (first run) ── */
 .onboarding{position:relative;margin:14px 14px 0;background:linear-gradient(180deg,var(--c-mint),var(--c-surface));border:0.5px solid var(--c-mint-bd);border-radius:14px;padding:16px 16px 14px}
@@ -731,7 +745,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 [data-look=neon] .scan-trigger{background:#1A0A18;border:2px solid #FF2E93;box-shadow:0 0 22px rgba(255,46,147,0.5),inset 0 0 26px rgba(255,46,147,0.2)}
 [data-look=neon] .scan-trigger :is(h2,p){color:#fff}
 [data-look=neon] .scan-trigger .icon{background:none;border:2px solid #2DF0FF;color:#2DF0FF;box-shadow:0 0 14px rgba(45,240,255,0.6)}
-[data-look=neon] :is(.set-card,.next-ach,.level-card){border:1.5px solid #3A3A58}
+[data-look=neon] :is(.set-card,.next-ach,.level-card,.partner){border:1.5px solid #3A3A58}
 [data-look=neon] :is(.challenge-card,.challenge-card.done){background:#0C1F1A;border:2px solid #3DFF9A;box-shadow:0 0 18px rgba(61,255,154,0.35)}
 [data-look=neon] .challenge-card .challenge-icon{background:none;border:2px solid #3DFF9A;color:#3DFF9A}
 [data-look=neon] .quiz-banner{background:#150C2A;border:2px solid #9B5CFF;box-shadow:0 0 18px rgba(155,92,255,0.45)}
@@ -744,7 +758,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 [data-look=pixel] .ball-ring{border-radius:50%!important}
 [data-look=pixel] .topbar{border-bottom:4px solid #23291C}
 [data-look=pixel] .stats-row{background:repeating-linear-gradient(90deg,#8DBB5A 0 16px,#7FAE4E 16px 32px);border-bottom:4px solid #23291C;padding:16px 14px}
-[data-look=pixel] :is(.stat-card,.set-card,.next-ach,.level-card,.scan-trigger,.challenge-card,.quiz-banner,.modal,.ach-pop-inner){border:4px solid #23291C;box-shadow:4px 4px 0 rgba(35,41,28,0.35)}
+[data-look=pixel] :is(.stat-card,.set-card,.next-ach,.level-card,.partner,.scan-trigger,.challenge-card,.quiz-banner,.modal,.ach-pop-inner){border:4px solid #23291C;box-shadow:4px 4px 0 rgba(35,41,28,0.35)}
 [data-look=pixel] .scan-trigger{background:#FFC93C}
 [data-look=pixel] :is(.scan-trigger .icon,.challenge-icon,.coll-badge-new){transform:none}
 [data-look=pixel] .challenge-card{background:#C8402F}
@@ -759,7 +773,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 :root[data-look=gold]{color-scheme:dark;--c-brand:#3A0F4F;--c-brand-d:#FFCB45;--c-brand-dd:#FFE08A;--c-on-brand:#FFF6DC;--c-on-brand-2:#E6D2EE;--c-bg:#210A2E;--c-surface:#35144A;--c-surface-2:#3F1B57;--c-ph:#4A2263;--c-track:#4F2A68;--c-border:#5A3172;--c-bd2:#7A4C94;--c-edge:#170520;--c-mint:#4A2263;--c-mint-bd:#8A5AA6;--c-brand-tint:#43205C;--c-text:#FFF6DC;--c-press:#170520;--c-yellow:#FFCB45;--c-yellow-d:#A87400;--c-ink:#2A0E38;--c-gold-tint:#4B3410;--c-n-444:#F2E4F7;--c-n-555:#EAD8F1;--c-n-666:#DCC6E6;--c-n-888:#CDB2DA;--c-n-999:#CDB2DA;--c-n-aaa:#BFA2CE;--c-n-bbb:#A988BB;--c-n-ccc:#805E94;--frame:linear-gradient(135deg,#FFF3B8,#F0A800 35%,#FFE27A 55%,#B87900)}
 [data-look=gold] .topbar-title{color:#FFCB45}
 [data-look=gold] .stat-card{border:2px solid #FFCB45}
-[data-look=gold] :is(.set-card,.next-ach,.level-card){border:1.5px solid #A87400}
+[data-look=gold] :is(.set-card,.next-ach,.level-card,.partner){border:1.5px solid #A87400}
 [data-look=gold] .quiz-banner{background:linear-gradient(135deg,#7A2FA6,#4B1C78);box-shadow:0 5px 0 #170520}
 [data-look=gold] :is(.ach-bar-fill,.set-bar-fill){background:linear-gradient(90deg,#F0A800,#FFE27A)}
 /* Their --c-brand is almost black, so filled controls use the bright accent instead */
@@ -800,6 +814,8 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
       <div class="stat-val green" id="totalVal" aria-live="polite">€0.00</div>
     </div>
   </section>
+
+  <button class="partner" id="partner" onclick="tapPartner()" style="display:none"></button>
 
   <button class="level-card" id="levelCard" onclick="openLevelInfo()" style="display:none"></button>
 
@@ -1056,7 +1072,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v34';
+const APP_VERSION = 'v36';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1094,7 +1110,11 @@ const STRINGS = {
     'lvl.quiz': 'Stern im Quiz (höchstens {n} am Tag)',
     'look.title': 'Dein Design', 'look.lock': 'Ab Level {n}', 'look.new': 'Neues Design: {name}!',
     'look.blau': 'Blau-Gelb', 'look.rot': 'Rot-Schwarz', 'look.neon': 'Neon', 'look.pixel': 'Retro-Pixel', 'look.gold': 'Champion-Gold',
-    'tc.noName': 'Trainer', 'tc.name': 'Dein Trainer-Name', 'tc.fav': 'Deine Lieblingskarte', 'tc.cards': 'Karten', 'tc.ach': 'Erfolge', 'tc.quiz': 'Quiz-Rekord',
+    'pt.morning': 'Guten Morgen{name}!', 'pt.day': 'Hallo{name}!', 'pt.evening': 'Guten Abend{name}!', 'pt.night': 'Pssst{name}!',
+    'pt.morningSay': 'Ich bin schon wach. Und du?', 'pt.daySay': 'Schön, dass du da bist!', 'pt.eveningSay': 'Schauen wir uns noch ein paar Karten an?', 'pt.nightSay': 'Ich bin schon ganz müde …',
+    'pt.self': 'Danke, dass du mich gefangen hast!', 'pt.today': '{name} ist heute neu dabei. Toller Fang!', 'pt.todayN': 'Heute schon {n} neue Karten! {name} kam zuletzt dazu.', 'pt.week': '{name} hat sich schon gut eingelebt.',
+    'pt.ch': 'Challenge der Woche: {c}. Suchen wir zusammen?', 'pt.count': 'Unser Team hat schon {n} Karten!', 'pt.tickle': 'Hihi, das kitzelt!',
+    'tc.noName': 'Trainer', 'tc.name': 'Dein Trainer-Name', 'tc.fav': 'Dein Partner (Lieblingskarte)', 'tc.cards': 'Karten', 'tc.ach': 'Erfolge', 'tc.quiz': 'Quiz-Rekord',
     'set.sound': 'Sounds', 'set.soundSub': 'Töne beim Scannen, im Quiz und beim Level-Aufstieg.',
     'quiz.title': 'Karten-Quiz', 'quiz.play': 'Erkennst du deine Karten? Rekord: {n} Sterne', 'quiz.locked': 'Sammle noch {n} verschiedene Karten, dann geht es los!',
     'quiz.head': 'Karte {i} von {n} · {s} Sterne', 'quiz.q': 'Welche Karte ist das?', 'quiz.fast': 'Je schneller, desto mehr Sterne!',
@@ -1210,7 +1230,11 @@ const STRINGS = {
     'lvl.quiz': 'Star in the quiz (up to {n} a day)',
     'look.title': 'Your design', 'look.lock': 'From level {n}', 'look.new': 'New design: {name}!',
     'look.blau': 'Blue & yellow', 'look.rot': 'Red & black', 'look.neon': 'Neon', 'look.pixel': 'Retro pixel', 'look.gold': 'Champion gold',
-    'tc.noName': 'Trainer', 'tc.name': 'Your trainer name', 'tc.fav': 'Your favourite card', 'tc.cards': 'Cards', 'tc.ach': 'Achievements', 'tc.quiz': 'Quiz record',
+    'pt.morning': 'Good morning{name}!', 'pt.day': 'Hello{name}!', 'pt.evening': 'Good evening{name}!', 'pt.night': 'Psst{name}!',
+    'pt.morningSay': 'I am already awake. Are you?', 'pt.daySay': 'Great to see you!', 'pt.eveningSay': 'Shall we look at a few more cards?', 'pt.nightSay': 'I am getting really sleepy …',
+    'pt.self': 'Thanks for catching me!', 'pt.today': '{name} joined us today. Great catch!', 'pt.todayN': '{n} new cards today! {name} was the latest.', 'pt.week': '{name} has settled in nicely.',
+    'pt.ch': 'Weekly challenge: {c}. Shall we search together?', 'pt.count': 'Our team already has {n} cards!', 'pt.tickle': 'Hee hee, that tickles!',
+    'tc.noName': 'Trainer', 'tc.name': 'Your trainer name', 'tc.fav': 'Your partner (favourite card)', 'tc.cards': 'Cards', 'tc.ach': 'Achievements', 'tc.quiz': 'Quiz record',
     'set.sound': 'Sounds', 'set.soundSub': 'Sounds when scanning, in the quiz and on level-ups.',
     'quiz.title': 'Card quiz', 'quiz.play': 'Do you know your cards? Record: {n} stars', 'quiz.locked': 'Collect {n} more different cards to start!',
     'quiz.head': 'Card {i} of {n} · {s} stars', 'quiz.q': 'Which card is this?', 'quiz.fast': 'The faster you are, the more stars!',
@@ -1518,6 +1542,7 @@ function saveCollectorName() {
   const name = el ? el.value.trim().slice(0, 24) : '';
   if (name) { localStorage.setItem('pokevault_collectorName', name); showToast(t('toast.nameSaved')); }
   else { localStorage.removeItem('pokevault_collectorName'); showToast(t('toast.nameRemoved')); }
+  renderPartner();
   updateTopbarGreeting();
   if (document.querySelector('.settings-head')) openSettings();   // refresh hint if open
 }
@@ -1760,6 +1785,7 @@ function updateStats() {
   document.getElementById('cardCount').textContent = collection.length;
   document.getElementById('collCount').textContent = collection.length + ' ' + t('coll.cardsSuffix');
   renderLevel(); renderQuizBanner(); renderDuelBanner();
+  renderPartner();
   updateBackupNote();
 }
 
@@ -4413,7 +4439,72 @@ function setFavCard(btn, uid) {
   localStorage.setItem('pokevault_favCard', uid);
   pressOnly(btn);
   renderTrainerCard();
+  greetPartner();
 }
+
+// ── Partner: the favourite card greets on the start page ──
+// Everything is derived from the clock and `addedAt`, so there is nothing to store. It never
+// mentions days without a catch: no pressure to come back.
+let partnerLine = 0;   // 0 = greeting, every tap moves on
+function dayTime() {
+  const h = new Date().getHours();
+  return h < 5 || h >= 21 ? 'night' : h < 11 ? 'morning' : h < 17 ? 'day' : 'evening';
+}
+function newestCard() {
+  return collection.reduce((a, c) => (c.addedAt || 0) > (a?.addedAt || 0) ? c : a, null);
+}
+function caughtToday() {
+  const today = new Date().toDateString();
+  return collection.filter(c => c.addedAt && new Date(c.addedAt).toDateString() === today);
+}
+function partnerLines(fav) {
+  const newest = newestCard(), today = caughtToday().length, info = currentChallengeInfo();
+  const vars = newest && { name: quizName(newest), n: today };
+  const lines = [t('pt.' + dayTime() + 'Say'), t('pt.count', { n: collection.length }), t('pt.tickle')];
+  if (info && !getChallengesDone()[info.weekAbs]) lines.splice(1, 0, t('pt.ch', { c: chT(info.challenge) }));
+  if (today) lines.unshift(newest === fav ? t('pt.self') : t(today > 1 ? 'pt.todayN' : 'pt.today', vars));
+  else if (newest && newest !== fav && Date.now() - newest.addedAt < 7 * 86400000) lines.splice(1, 0, t('pt.week', vars));
+  return lines;
+}
+function partnerText(fav) {
+  const lines = partnerLines(fav), name = getCollectorName();
+  const hello = partnerLine ? '' : t('pt.' + dayTime(), { name: name && ', ' + name }) + ' ';
+  return hello + lines[partnerLine % lines.length];
+}
+function renderPartner() {
+  const el = $('partner'), fav = favCard();
+  el.style.display = fav ? 'flex' : 'none';
+  if (!fav) return;
+  const newest = newestCard();
+  const guest = newest !== fav && newest?.image && caughtToday().length ? newest : null;
+  const card = (c, cls) => `<span class="partner-card ${cls} ${cardLook(c).holo}" ${cardLook(c).type}><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}" onerror="this.style.visibility='hidden'"></span>`;
+  el.dataset.time = dayTime();
+  el.innerHTML = `<span class="partner-cards">${card(fav, '')}${guest ? card(guest, 'guest') : ''}</span>
+    <span class="partner-say" aria-live="polite">${esc(partnerText(fav))}</span>`;
+}
+function hopPartner() {
+  document.querySelectorAll('.partner-card').forEach((el, i) => anim(el, [
+    { translate: '0 0', easing: 'ease-out' }, { translate: '0 -14px', easing: 'ease-in' }, { translate: '0 0', easing: 'ease-out' },
+    { translate: '0 -6px', easing: 'ease-in' }, { translate: '0 0' }], 560, { delay: i * 140, fill: 'none' }));
+}
+function tapPartner() {
+  partnerLine++;
+  playSound('tick');
+  document.querySelector('.partner-say').textContent = partnerText(favCard());
+  hopPartner();
+}
+// Fresh greeting: app start, back from the background, new partner
+async function greetPartner() {
+  partnerLine = 0;
+  renderPartner();
+  hopPartner();
+  const cards = [favCard(), newestCard()].filter(c => c && !c.nameDe);
+  if (LANG !== 'de' || !cards.length) return;
+  await Promise.all(cards.map(loadGermanName));
+  if (cards.some(c => c.nameDe)) { save(); renderPartner(); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) greetPartner(); });
+
 function renderTrainerCard() {
   const { level } = getLevel();
   const fav = favCard();
@@ -4944,7 +5035,13 @@ function addCard() {
   // Celebrate the strongest event; queued celebrations stack safely.
   if (newAchievements.length) celebrateAchievement(newAchievements[0]);
   syncLevel(true);
-  showXpGain(msg, before).then(() => { if (holdPopups) runNextCelebration(); });
+  showXpGain(msg, before).then(() => {
+    const fav = favCard();
+    if (fav) partnerLine = partnerLines(fav).length;   // back to the catch line, without another "hello"
+    renderPartner();
+    hopPartner();
+    if (holdPopups) runNextCelebration();
+  });
 }
 
 // Text window with the XP bar filling from the old to the new state, level by level
@@ -5063,6 +5160,7 @@ renderAchievements();
 renderWeeklyChallenge();
 checkChallengeProgress(false);
 syncLevel(false);
+greetPartner();
 // Restore the "Spielen" hub collapsed state
 if (localStorage.getItem('pokevault_playHubCollapsed') === '1') {
   const hub = document.getElementById('playHub');
