@@ -75,7 +75,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_tower` — höchste geschaffte Etage im Endlos-Turm
 - `pokevault_towerRun` — laufender Aufstieg (Etage, Team mit KP, verbrauchte Karten, nächster Gegner), fehlt ohne Aufstieg
 - `pokevault_guests` — Gast-Trainer (höchstens 12): Name, Figur, Spruch, drei Karten mit Kampfdaten, Siege/Niederlagen
-- `pokevault_pixel` — eigenes Pixel-Bild als Text (`encodePix()`), Figur für den Gast-Code
+- `pokevault_figure` — eigene Trainer-Figur als Text (`FIG_KEYS`)
 - `pokevault_look` — gewähltes Design (`blau`|`rot`|`neon`|`pixel`|`gold`)
 - `pokevault_favCard` — `uid` der Lieblingskarte auf der Trainer-Karte (Default = teuerste Karte)
 - `pokevault_sound` — Sounds an/aus (`'0'` = aus)
@@ -181,7 +181,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v44)
+## Features (Stand v46)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -244,11 +244,19 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   `readGuestCode()`) enthält nur Karten-IDs, Name, Figur und Spruch; Kampfdaten kommen immer von TCGdex. Alles daraus ist fremde Eingabe:
   immer `esc()`. `duel.foe` ist beim Gast nur die Figur, `duel.guest` der Gast: keine Orden, Sterne oder XP.
   Kein Link im QR-Code: Er würde Safari öffnen, und dort liegt nicht die Sammlung der Homescreen-App.
-- **Eigenes Pixel-Bild** (`openPixEditor()`, in der Figurenauswahl beim Gast-Code): 24×24 Punkte in 8 Farben aus Kamera, Foto oder selbst
-  gemalt. Genau 310 Zeichen, damit es in den QR-Code passt; ältere Apps ignorieren das Feld und zeigen die Figur. Fotos bleiben auf dem Gerät.
+- **Eigene Trainer-Figur** (`openFigure()`, in der Figurenauswahl bei Gast-Code und Live-Kampf): `figArt()` zeichnet sie im Code mit derselben
+  Methode wie die Arena-Trainer (64×83). Eine Figur ist ein Text aus 11 Zeichen (`FIG_KEYS`): neue Auswahl nur hinten an die Listen anhängen.
+  `figFromPhoto()` liest aus dem Selfie nur Haut-, Haar-, Kleiderfarbe und lange Haare, das Foto wird nie gespeichert oder verschickt.
   Gäste immer über `guestArt()`/`guestFace()` zeichnen, nicht über `trainerArt(fig)`.
 - **Freundschaft** (`friendsFought()` am Ende jedes Duells): Karten zählen gemeinsame Kämpfe, Siege doppelt, Niederlagen nie negativ. Herzen
   (`FRIEND_STEPS`), Tagebuch im Detail-Modal, ab 5 Herzen eigener Rahmen (`.bff`). Macht Karten bewusst nie stärker.
+- **Live-Kampf** (`openLive()`, im Karten-Duell): zwei Freunde, zwei iPhones, direkt verbunden per WebRTC. Nebeneinander scannen sie sich
+  gegenseitig (`PL2` hin, `PL3` zurück, `packLine()`), das braucht keinen Dienst. Klappt das nicht, reißt die Verbindung ab oder ist der
+  Freund woanders (`PL1` als Nachricht), hilft der öffentliche Dienst PeerJS beim Verbinden (`goOnline()`), vorher wird er nicht geladen.
+  Beide Geräte rechnen dasselbe Duell: jeder ist bei sich Spieler 0, übertragen werden nur Züge (`sendMove()`), alle Münzen kommen aus
+  `duel.rand` mit gemeinsamem Startwert. **In Duell-Regeln nie `Math.random()` direkt nehmen**, sonst laufen die Geräte auseinander
+  (`duelSum()` merkt es und bricht ab). Beide brauchen dieselbe `APP_VERSION`. Nachrichten sind nummeriert und werden nach einer Pause
+  nachgeschickt. Alles vom Freund ist fremde Eingabe: prüfen und `esc()`. Keine Orden, Sterne oder XP.
 - **Sterne**: drei Aufgaben je Arena-Trainer (`STARS`, `starChecks()`), werden am Duellende von selbst erkannt, auch im Turnier.
 - **3D-Karte** im Detail-Modal: `initTilt()` kippt `.card3d` zum Finger. `touch-action:pan-y` nicht entfernen,
   sonst lässt sich das Modal auf der Karte nicht mehr scrollen.
@@ -303,7 +311,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - Vor jedem Commit: JS-Syntax prüfen (`node --check` auf den extrahierten Script-Block).
 - Klammer-Balance der ganzen Datei nach Edits gegenchecken.
 - Keine externen JS-Libs einbauen ohne guten Grund (Ausnahmen: Tabler-Icons-Webfont via CDN;
-  jsQR und qrcode-generator für den Gast-Trainer, erst bei Bedarf geladen, feste Version + `integrity`-Hash, weil der API-Key im selben Speicher liegt).
+  jsQR, qrcode-generator und PeerJS für Gast-Trainer und Live-Kampf, erst bei Bedarf geladen, feste Version + `integrity`-Hash, weil der API-Key im selben Speicher liegt).
 
 ## Mögliche nächste Schritte (vom Nutzer/Strategie genannt, NICHT umgesetzt)
 
