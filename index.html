@@ -4875,7 +4875,7 @@ function duelName(i) { return i && duel?.foe != null ? ARENA[duel.foe].name : (!
 
 // ── Arena: ten trainers played by the computer, each one unlocks the next ──
 // `secret`: last one, stays out of sight until all others are beaten and playSecret() has introduced it.
-// `say`: greeting, trainer wins, trainer loses. Cards from the set 151: [number, name, German name, HP, type, weakness, ...[attack, German attack, damage, cost, effects]]
+// `say`: greeting, trainer wins, trainer loses. `energy`: head start. Cards from the set 151 (or a path to another set): [number, name, German name, HP, type, weakness, ...[attack, German attack, damage, cost, effects]]
 const ARENA = [
   { name: 'Finn', skill: 0.15, cards: [
     ['010', 'Caterpie', 'Raupy', 50, 'Grass', 'Fire', ['Leaf Munch', 'Laubmampfer', 10, 1]],
@@ -4937,10 +4937,10 @@ const ARENA = [
     ['068', 'Machamp', 'Machomei', 180, 'Fighting', 'Psychic', ['Mountain Chopping', 'Bergspalter', 100, 2]],
   ], say: { de: ['Da bist du ja endlich! Die Pizza gibt es erst nach dem Kampf.', 'Gewonnen! Jetzt aber schnell, die Pizza wird kalt.', 'Wahnsinn! Du bist der neue Champion. Pizza für alle!'],
     en: ['There you are! No pizza until after the fight.', 'I win! Now hurry, the pizza is getting cold.', 'Amazing! You are the new champion. Pizza for everyone!'] } },
-  { name: 'Oskorov', secret: true, skill: 0.95, cards: [
+  { name: 'Oskorov', secret: true, skill: 1, energy: 3, cards: [
     ['149', 'Dragonite', 'Dragoran', 180, 'Dragon', '', ['Dragon Pulse', 'Drachenpuls', 180, 2]],
-    ['150', 'Mewtwo', 'Mewtu', 130, 'Psychic', 'Darkness', ['Reflective Barrier', 'Reflektive Barriere', 20, 2], ['Psyslash', 'Psy-Schlitzer', 130, 3]],
-    ['068', 'Machamp', 'Machomei', 180, 'Fighting', 'Psychic', ['Mountain Chopping', 'Bergspalter', 100, 2]],
+    ['swsh/swsh3.5/74', 'Charizard VMAX', 'Glurak VMAX', 330, 'Fire', 'Water', ['Claw Slash', 'Klauenschlitzer', 100, 3], ['G-Max Wildfire', 'Giga-Feuerflug', 300, 5]],
+    ['swsh/swsh8/114', 'Mew VMAX', 'Mew VMAX', 310, 'Psychic', 'Darkness', ['Max Miracle', 'Dyna-Wunder', 130, 2]],
   ], say: { de: ['Meine Katze sagt, du bist gut. Zeig es mir!', 'Miau! Das heißt: Versuch es gleich nochmal!', 'Unfassbar! Du hast den geheimen Champion besiegt!'],
     en: ['My cat says you are good. Show me!', 'Meow! That means: try again!', 'Unbelievable! You beat the secret champion!'] } },
 ];
@@ -4963,7 +4963,7 @@ const trainerArt = foe => `data:image/png;base64,${TRAINER_ART[ARENA[foe].name]}
 function arenaWins() { return Math.min(ARENA.length, Number(localStorage.getItem('pokevault_arena')) || 0); }
 function arenaTeam(foe) {
   return ARENA[foe].cards.map(([no, name, nameDe, hp, type, weak, ...atks]) => ({
-    name, nameDe, image: `https://assets.tcgdex.net/en/sv/sv03.5/${no}/high.webp`,
+    name, nameDe, image: `https://assets.tcgdex.net/en/${no.includes('/') ? no : 'sv/sv03.5/' + no}/high.webp`,
     duel: { hp, types: [type], weak: [weak], atks: atks.map(([n, de, dmg, cost, fx]) => ({ n, de, dmg, cost, ...fx })) },
   }));
 }
@@ -5101,7 +5101,7 @@ function finishDuelTeam() {
 function startDuel(teams, first, foe, cup) {
   $('duel')?.remove();
   document.body.style.overflow = 'hidden';
-  duel = { teams, foe, cup, turn: first, busy: true, players: teams.map(team => ({ team: team.map(c => ({ c, hp: c.duel.hp })), at: 0, energy: 0 })) };
+  duel = { teams, foe, cup, turn: first, busy: true, players: teams.map((team, i) => ({ team: team.map(c => ({ c, hp: c.duel.hp })), at: 0, energy: (i && ARENA[foe]?.energy) || 0 })) };
   const el = document.createElement('div');
   el.id = 'duel'; el.className = foe == null ? 'duel' : 'duel solo';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t('duel.title'));

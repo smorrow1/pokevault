@@ -223,6 +223,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   Trainerkarten stehen mit Kampfdaten im Code (Set 151), eigene Namen, keine Figuren aus den Spielen (Rayene und Sönke auf Wunsch des Besitzers). Neue Trainer oder andere
   `skill`-Werte mit `node tests/duel.js` prüfen (Siegquote je Trainer). Jeder erste Sieg gibt 50 XP. `pokevault_arena` ist eine Anzahl: Reihenfolge nicht ändern.
   Der letzte (`secret`) ist geheim: Er taucht erst auf, wenn alle anderen besiegt sind und `playSecret()` lief. Vorher nirgends erwähnen.
+  Er startet mit Kraft-Vorsprung (`energy`), weil große KP durch die Schadensregel allein nicht stärker machen.
   Die Pixel-Bilder (`TRAINER_ART`, Base64-PNG) sind selbst gezeichnet, keine Grafiken aus den Spielen übernehmen.
 - **Spezialattacken**: `duelFx()` liest den englischen Kartentext und erkennt Gift, Brand, Schlaf, Lähmung, Verwirrung, Heilung,
   Schutz und Münzwurf, alles andere zählt nicht. Regeln nur in `duelUpkeep()` und `duelHit()` (ohne DOM, laufen im Test mit).

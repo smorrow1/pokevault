@@ -78,8 +78,8 @@ const pool = [...small, ...big];
 const trio = l => [...l].sort(() => Math.random() - 0.5).slice(0, 3);
 
 // Both sides are played by the computer, with the given skill
-function play(teams, skills) {
-  const p = teams.map(team => ({ team: team.map(s => ({ c: { duel: s }, hp: s.hp })), at: 0, energy: 0 }));
+function play(teams, skills, start = 0) {
+  const p = teams.map((team, i) => ({ team: team.map(s => ({ c: { duel: s }, hp: s.hp })), at: 0, energy: i && start }));
   for (let n = 1, w = Math.random() < 0.5 ? 0 : 1; n < 500; n++, w = 1 - w) {
     const me = p[w], it = p[1 - w], next = x => (x.at = x.team.findIndex(c => c.hp > 0)) < 0;
     const up = duelUpkeep(me);
@@ -102,9 +102,9 @@ function play(teams, skills) {
   }
   assert.fail('duel never ends');
 }
-const N = 3000, rate = (a, b, skills) => {
+const N = 3000, rate = (a, b, skills, start) => {
   let won = 0, turns = 0;
-  for (let i = 0; i < N; i++) { const r = play([a(), b()], skills); won += r.winner === 0; turns += r.turns; }
+  for (let i = 0; i < N; i++) { const r = play([a(), b()], skills, start); won += r.winner === 0; turns += r.turns; }
   return { won: Math.round(won / N * 100), turns: Math.round(turns / N) };
 };
 
@@ -127,8 +127,8 @@ assert(!sleeper.team[0].st, 'nobody sleeps twice in a row');
 
 // Arena: a player who always thinks, with random cards, against each trainer
 const team = foe => foe.cards.map(([, , , hp, type, weak, ...atks]) => ({ hp, types: [type], weak: [weak], atks: atks.map(([, , dmg, cost, fx]) => ({ dmg, cost, ...fx })) }));
-const rates = ARENA.map(foe => rate(() => trio(pool), () => team(foe), [1, foe.skill]).won);
+const rates = ARENA.map(foe => rate(() => trio(pool), () => team(foe), [1, foe.skill], foe.energy).won);
 console.log('arena, wins in %:', ARENA.map((a, i) => a.name + ' ' + rates[i]).join(', '));
 const open = rates.filter((r, i) => !ARENA[i].secret);
 assert(open[0] > 70 && open.at(-1) > 15 && open.at(-1) < 50, 'easy start, hard but beatable end');
-assert(ARENA.findIndex(a => a.secret) === ARENA.length - 1 && rates.at(-1) > 7 && rates.at(-1) < open.at(-1), 'the secret one is last and the hardest');
+assert(ARENA.findIndex(a => a.secret) === ARENA.length - 1 && rates.at(-1) > 3 && rates.at(-1) < open.at(-1), 'the secret one is last and the hardest');
