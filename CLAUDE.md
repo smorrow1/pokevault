@@ -67,6 +67,9 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_collectorName` — optionaler Sammler-Name (zeigt „{Name}' Sammlung" in der Topbar)
 - `pokevault_level` — höchstes erreichtes Trainer-Level (nur damit ein Aufstieg genau einmal gefeiert wird)
 - `pokevault_quiz` — `{xp, best, day, today}`: Quiz-XP gesamt, Rekord in Sternen, heute schon verdiente XP
+- `pokevault_look` — gewähltes Design (`blau`|`rot`|`neon`|`pixel`|`gold`)
+- `pokevault_favCard` — `uid` der Lieblingskarte auf der Trainer-Karte (Default = teuerste Karte)
+- `pokevault_sound` — Sounds an/aus (`'0'` = aus)
 - `pokevault_lang` — UI-Sprache `de`|`en` (Default = Gerätesprache)
 
 ### CSS / Theming
@@ -90,6 +93,11 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
     NICHT in JS-Farb-Arrays (Konfetti) oder in `<head>`-Meta / SVG-Data-URIs (dort kein `var()`).
   - Inline-Textfarben in HTML/JS-Templates sollten Tokens nutzen, damit sie im Dark Mode
     lesbar bleiben (Ausnahme: der selbst-weiße iOS-Install-Hinweis behält feste Farben).
+
+- **Designs** (seit v31): `:root[data-look=…]` am Ende des `<style>`-Blocks, steht bewusst NACH dem Dark-Mode-Block
+  und schlägt ihn per Spezifität. Neon, Pixel und Gold sehen in beiden Modi gleich aus, Rot hat eine dunkle Variante.
+  Neue Komponenten in allen fünf Designs prüfen. `--frame` ist der Karten-/Trainer-Rahmen. Bei Neon und Gold ist
+  `--c-brand` fast schwarz: gefüllte Buttons dort auf `--c-brand-d` setzen (Sammelregel am Ende).
 
 ### Karten-Datenmodell (ein Eintrag in der Sammlung)
 ```js
@@ -145,10 +153,13 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Service Worker (`sw.js`)**: HTML **network-first** (online immer frische Version, kein
   „stuck on stale"), Bilder/Font stale-while-revalidate, API-Hosts NIE cachen. Diese
   Reihenfolge nicht umdrehen, sonst kehrt das iOS-Cache-Update-Problem zurück.
+- **Sounds nur über `playSound()`** und das eine gemeinsame `<audio>` (`sfx`): iOS erlaubt `play()` ohne Tippen
+  (Auto-Auslöser) nur für ein Element, das schon in einem Tipp gestartet wurde. Kein Web Audio (war auf dem iPhone
+  nicht hörbar). Die MP3s sind eigene Melodien, keine Originale aus den Spielen übernehmen.
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v30)
+## Features (Stand v31)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -168,6 +179,10 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   „Nächster Erfolg"-Nudge und 3 **geheimen** Erfolgen. Freischaltung mit Konfetti + Popup.
 - **Trainer-Level** (Karte unter den Stats): XP werden in `getLevel()` aus Karten, Erfolgen, Challenges und
   Quiz-XP **abgeleitet**, nicht gespeichert. Feier nur über `syncLevel(true)`.
+- **Trainer-Karte + Designs** (`openLevelInfo()`, Tipp auf die Level-Karte): kippbare Karte mit Name, Rang,
+  Lieblingskarte, Erfolgen und Quiz-Rekord. Darunter die Designs, freigeschaltet über `LOOKS[].level`
+  (höchstes je erreichtes Level zählt).
+- **Sounds** beim Auslösen, Treffer, Hinzufügen, im Quiz und bei Feiern, abschaltbar in den Einstellungen.
 - **Karten-Quiz** (Banner in „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
   werdenden Bild erkennen. `.quiz-img` zeigt nur das Artwork-Fenster, der Name darüber bleibt abgeschnitten.
   XP pro Tag gedeckelt (`QUIZ_XP_PER_DAY`), gespielt werden darf beliebig oft.
@@ -186,7 +201,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   (erklärt Scan vs. Suche ohne API-Key). Nur einmal, danach gemerkt.
 - **Dark Mode**: folgt automatisch der iOS-Systemeinstellung (kein Schalter).
 - **Einstellungen-Menü** (Zahnrad in der Topbar → `openSettings()`, Reuse des Modals):
-  bündelt **API-Key**, **Auto-Auslöser**-Schalter und **Backup** (Export/Import) + Versions-Tag.
+  bündelt **API-Key**, **Auto-Auslöser**- und **Sound**-Schalter und **Backup** (Export/Import) + Versions-Tag.
   Die früheren eigenständigen Sektionen `api-section`/`backup-section` wurden dorthin verlagert
   (Startseite aufgeräumt). Der versteckte `#importFile`-Input lebt jetzt auf Body-Ebene.
   Funktionen `saveApiKey`/`exportCollection`/`importCollection`/`updateBackupNote` unverändert
@@ -229,7 +244,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 
 - **Wunschliste** für fehlende Karten (direkt aus der Set-Detail-Ansicht heraus).
 - **Preishistorie** über Zeit (bräuchte eigenes Backend mit Speicherung).
-- **Level-/XP-System** oder tägliche Scan-Streak (falls Achievements gut ankommen).
+- Tägliche Scan-Streak (falls Achievements gut ankommen).
 - **Cardmarket-API direkt** statt TCGdex (genauere/vollständigere Preise, braucht aber
   Entwickler-Registrierung + Key).
 - **Monetarisierung** (nur Hypothese, mit echten Nutzern testen): größtes Hindernis ist
