@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v36 — Karten-Duell für zwei -->
+<!-- PokéVault v37 — Arena: allein gegen Computer-Trainer -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -645,6 +645,12 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .duel-act.super strong{color:#C2183A}
 .duel-act.charge{grid-column:1/-1;min-height:44px;justify-content:center;background:var(--c-yellow);color:var(--c-ink)}
 .duel-x{position:absolute;z-index:4;right:8px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:3px solid #fff;background:#0B0D18;color:#fff;font-size:19px;cursor:pointer}
+/* Arena: the computer's half is upright and has no buttons */
+.duel-half.bot{flex:0 0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 14px}
+.duel-half.bot .duel-main{flex-direction:row-reverse}
+.duel.solo .duel-x{top:calc(3px + env(safe-area-inset-top));margin:0}
+.arena-dot{display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:var(--ty);color:#fff;font-size:20px}
+.look-opt:disabled .arena-dot{background:var(--c-n-bbb)}
 .duel-menu{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,6,15,0.6)}
 .duel-menu>div{width:min(100%,320px);display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--c-surface);text-align:center}
 .duel-menu h2{font-size:24px;font-weight:900}
@@ -945,7 +951,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
       <button class="quiz-banner" id="quizBanner" onclick="this.disabled = true; battleWipe(() => { this.disabled = false; return startQuiz(); })" style="display:none"></button>
 
-      <button class="quiz-banner duel-banner" id="duelBanner" onclick="openDuelPick()" style="display:none"></button>
+      <button class="quiz-banner duel-banner" id="duelBanner" onclick="openDuelHome()" style="display:none"></button>
 
       <!-- Set progress — the retention loop: "what do I still need?" -->
       <section class="set-progress-section" id="setProgress" aria-label="Sammelalben" style="display:none">
@@ -1072,7 +1078,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v36';
+const APP_VERSION = 'v37';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1122,7 +1128,7 @@ const STRINGS = {
     'quiz.next': 'Weiter', 'quiz.result': 'Ergebnis', 'quiz.score': '{s} von {m}', 'quiz.stars': 'Sterne', 'quiz.record': 'Neuer Rekord!',
     'quiz.xp': '+{n} XP', 'quiz.cap': 'Quiz-XP für heute sind voll. Morgen gibt es neue!', 'quiz.again': 'Nochmal spielen',
     'quiz.loadErr': 'Die Kartenbilder konnten nicht geladen werden. Bist du online?',
-    'duel.title': 'Karten-Duell', 'duel.play': 'Zu zweit an einem iPhone, jeder mit 3 Karten', 'duel.locked': 'Sammle noch {n} Pokémon-Karten, dann geht es los!',
+    'duel.title': 'Karten-Duell', 'duel.play': 'Zu zweit oder allein in der Arena', 'duel.two': 'Zu zweit spielen', 'duel.twoLocked': 'Zu zweit: noch {n} Karten sammeln', 'duel.arena': 'Arena: allein gegen Trainer', 'duel.medals': '{n} von {m} Orden', 'duel.beaten': 'Orden gewonnen', 'duel.challenge': 'Fordere {name} heraus!', 'duel.medal': 'Orden gewonnen! +{n} XP', 'duel.champion': 'Du hast die ganze Arena besiegt!', 'duel.more': 'Weiter', 'lvl.arena': 'Orden in der Arena', 'duel.locked': 'Sammle noch {n} Pokémon-Karten, dann geht es los!',
     'duel.player': 'Spieler {n}', 'duel.pick': '{name}: Wähle 3 Karten', 'duel.pickSub': 'Die erste Karte fängt an. Auch kleine Karten können gewinnen: Gegen große schlagen sie härter zu.',
     'duel.random': 'Zufall', 'duel.next': 'Weitergeben', 'duel.start': 'Duell starten', 'duel.noPkmn': 'Diese Karte kann nicht kämpfen.', 'duel.offline': 'Kartendaten nicht geladen. Bist du online?',
     'duel.first': '{name} fängt an!', 'duel.turn': 'Du bist dran!', 'duel.wait': '{name} ist dran', 'duel.attack': '{card}: {atk}!', 'duel.tackle': 'Rempler', 'duel.weak': 'Schwäche ×2',
@@ -1242,7 +1248,7 @@ const STRINGS = {
     'quiz.next': 'Next', 'quiz.result': 'Result', 'quiz.score': '{s} of {m}', 'quiz.stars': 'stars', 'quiz.record': 'New record!',
     'quiz.xp': '+{n} XP', 'quiz.cap': 'No more quiz XP today. Come back tomorrow!', 'quiz.again': 'Play again',
     'quiz.loadErr': 'Could not load the card pictures. Are you online?',
-    'duel.title': 'Card duel', 'duel.play': 'Two players, one iPhone, 3 cards each', 'duel.locked': 'Collect {n} more Pokémon cards to start!',
+    'duel.title': 'Card duel', 'duel.play': 'With a friend or solo in the arena', 'duel.two': 'Two players', 'duel.twoLocked': 'Two players: collect {n} more cards', 'duel.arena': 'Arena: solo against trainers', 'duel.medals': '{n} of {m} medals', 'duel.beaten': 'Medal won', 'duel.challenge': 'Challenge {name}!', 'duel.medal': 'You won a medal! +{n} XP', 'duel.champion': 'You beat the whole arena!', 'duel.more': 'Continue', 'lvl.arena': 'Medal in the arena', 'duel.locked': 'Collect {n} more Pokémon cards to start!',
     'duel.player': 'Player {n}', 'duel.pick': '{name}: Pick 3 cards', 'duel.pickSub': 'Your first card starts. Small cards can win too: they hit harder against big ones.',
     'duel.random': 'Random', 'duel.next': 'Pass it on', 'duel.start': 'Start duel', 'duel.noPkmn': 'This card can\'t battle.', 'duel.offline': 'Could not load the card data. Are you online?',
     'duel.first': '{name} goes first!', 'duel.turn': 'Your turn!', 'duel.wait': '{name}\'s turn', 'duel.attack': '{card}: {atk}!', 'duel.tackle': 'Bump', 'duel.weak': 'Weakness ×2',
@@ -1442,7 +1448,7 @@ function save() {
 // ═══════════════════════════════════════════════════════
 // Play state that travels with a backup. The API key is left out on purpose
 // (backup files get shared around).
-const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist'];
+const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist', 'pokevault_arena'];
 
 function exportCollection() {
   if (!collection.length) { showToast(t('toast.collEmpty')); return; }
@@ -4357,7 +4363,7 @@ async function runEvolution(el, slots, names) {
 // ═══════════════════════════════════════════════════════
 // TRAINER LEVEL — XP is derived from existing progress, so it needs no storage
 // ═══════════════════════════════════════════════════════
-const XP = { card: 10, ach: 50, ch: 100 };
+const XP = { card: 10, ach: 50, ch: 100, arena: 50 };
 const QUIZ_XP_PER_DAY = 30;
 // [from level, German, English]
 const LEVEL_TITLES = [
@@ -4372,7 +4378,7 @@ function levelTitle(level) {
 function levelXp(level) { return 25 * level * (level - 1); }
 function getLevel() {
   const xp = collection.length * XP.card + getUnlockedAchievements().length * XP.ach
-    + Object.keys(getChallengesDone()).length * XP.ch + getQuiz().xp;
+    + Object.keys(getChallengesDone()).length * XP.ch + getQuiz().xp + arenaWins() * XP.arena;
   let level = 1;
   while (xp >= levelXp(level + 1)) level++;
   const from = levelXp(level), next = levelXp(level + 1);
@@ -4549,7 +4555,7 @@ function openLevelInfo() {
 
     <div class="pick-title">${esc(t('lvl.how'))}</div>
     <ul class="level-rules" style="margin-top:0">
-      ${row(t('lvl.card'), XP.card)}${row(t('lvl.ach'), XP.ach)}${row(t('lvl.ch'), XP.ch)}${row(t('lvl.quiz', { n: QUIZ_XP_PER_DAY }), 1)}
+      ${row(t('lvl.card'), XP.card)}${row(t('lvl.ach'), XP.ach)}${row(t('lvl.ch'), XP.ch)}${row(t('lvl.arena'), XP.arena)}${row(t('lvl.quiz', { n: QUIZ_XP_PER_DAY }), 1)}
     </ul>
     <button class="btn-close-modal" style="margin-top:12px" onclick="closeModalDirect()">${esc(t('set.close'))}</button>`;
   renderTrainerCard();
@@ -4759,7 +4765,7 @@ function duelPool() {
   return collection.filter(c => c.image && (c.cardId || c.id) && (c.duel ? c.duel.hp : c.hp || !c.types));
 }
 function renderDuelBanner() {
-  const el = $('duelBanner'), missing = 6 - duelPool().length;
+  const el = $('duelBanner'), missing = 3 - duelPool().length;
   el.style.display = collection.length ? 'flex' : 'none';
   el.disabled = missing > 0;
   el.innerHTML = `<div class="challenge-icon"><i class="ti ${missing > 0 ? 'ti-lock' : 'ti-swords'}" aria-hidden="true"></i></div>
@@ -4768,22 +4774,87 @@ function renderDuelBanner() {
       <div class="challenge-desc">${esc(missing > 0 ? t('duel.locked', { n: missing }) : t('duel.play'))}</div>
     </div>`;
 }
-function duelName(i) { return (!i && getCollectorName()) || t('duel.player', { n: i + 1 }); }
+function duelName(i) { return i && duel?.foe != null ? ARENA[duel.foe].name : (!i && getCollectorName()) || t('duel.player', { n: i + 1 }); }
 
-function openDuelPick() {
-  duelPick = { teams: [[]] };
+// ── Arena: eight trainers played by the computer, each one unlocks the next ──
+// Cards from the set 151: [number, name, German name, HP, type, weakness, ...[attack, German attack, damage, cost]]
+const ARENA = [
+  { name: 'Finn', icon: 'bug', skill: 0.15, cards: [
+    ['010', 'Caterpie', 'Raupy', 50, 'Grass', 'Fire', ['Leaf Munch', 'Laubmampfer', 10, 1]],
+    ['014', 'Kakuna', 'Kokuna', 80, 'Grass', 'Fire', ['Zzzt', 'Piiieks', 20, 2]],
+    ['012', 'Butterfree', 'Smettbo', 130, 'Grass', 'Fire', ['Whirlwind', 'Wirbelwind', 60, 1]],
+  ] },
+  { name: 'Nele', icon: 'droplet', skill: 0.4, cards: [
+    ['007', 'Squirtle', 'Schiggy', 60, 'Water', 'Lightning', ['Skull Bash', 'Schädelwumme', 20, 2]],
+    ['055', 'Golduck', 'Entoron', 110, 'Water', 'Lightning', ['Super Splash', 'Superplatscher', 120, 3]],
+    ['130', 'Gyarados', 'Garados', 190, 'Water', 'Lightning', ['Hyper Beam', 'Hyperstrahl', 200, 4]],
+  ] },
+  { name: 'Ole', icon: 'mountain', skill: 0.2, cards: [
+    ['074', 'Geodude', 'Kleinstein', 80, 'Fighting', 'Grass', ['Knuckle Punch', 'Knöchelhieb', 20, 2]],
+    ['095', 'Onix', 'Onix', 120, 'Fighting', 'Grass', ['Thumpalanche', 'Gerölllawine', 80, 2], ['Heavy Impact', 'Schwerer Einschlag', 100, 4]],
+    ['076', 'Golem ex', 'Geowaz-ex', 330, 'Fighting', 'Grass', ['Dynamic Roll', 'Dynamische Rolle', 50, 1], ['Rock Blaster', 'Gesteinsblaster', 180, 3]],
+  ] },
+  { name: 'Jette', icon: 'bolt', skill: 0.55, cards: [
+    ['025', 'Pikachu', 'Pikachu', 60, 'Lightning', 'Fighting', ['Pika Punch', 'Pikahieb', 50, 3]],
+    ['125', 'Electabuzz', 'Elektek', 90, 'Lightning', 'Fighting', ['Electro Combo', 'Elektrokombo', 10, 1], ['Light Punch', 'Leichter Hieb', 30, 2]],
+    ['145', 'Zapdos ex', 'Zapdos-ex', 200, 'Lightning', 'Lightning', ['Multishot Lightning', 'Multischussblitz', 120, 3]],
+  ] },
+  { name: 'Emil', icon: 'flask', skill: 0.45, cards: [
+    ['023', 'Ekans', 'Rettan', 70, 'Darkness', 'Fighting', ['Acid Spray', 'Säurespeier', 30, 2]],
+    ['089', 'Muk', 'Sleimok', 150, 'Darkness', 'Fighting', ['Sticky Jail', 'Klebriges Gefängnis', 30, 1], ['Sludge Bomb', 'Matschbombe', 180, 4]],
+    ['024', 'Arbok ex', 'Arbok-ex', 270, 'Darkness', 'Fighting', ['Bind Down', 'Anbinden', 70, 2], ['Menacing Fangs', 'Bedrohliche Fänge', 150, 3]],
+  ] },
+  { name: 'Theo', icon: 'flame', skill: 0.9, cards: [
+    ['059', 'Arcanine', 'Arkani', 150, 'Fire', 'Water', ['Torrid Torrent', 'Heiße Flut', 30, 1], ['Dynamite Fang', 'Dynamitfänge', 240, 4]],
+    ['136', 'Flareon', 'Flamara', 130, 'Fire', 'Water', ['Destructive Flame', 'Verzehrende Flamme', 30, 1], ['Fighting Blaze', 'Feuerfäuste', 90, 3]],
+    ['006', 'Charizard ex', 'Glurak-ex', 330, 'Fire', 'Water', ['Brave Wing', 'Tapfere Flügel', 60, 1], ['Explosive Vortex', 'Explosiver Wirbel', 330, 4]],
+  ] },
+  { name: 'Alma', icon: 'ghost', skill: 0.55, cards: [
+    ['094', 'Gengar', 'Gengar', 130, 'Psychic', 'Darkness', ['Poltergeist', 'Poltergeist', 50, 1], ['Hollow Dive', 'Heimsuchendes Tauchen', 110, 2]],
+    ['097', 'Hypno', 'Hypno', 110, 'Psychic', 'Darkness', ['Super Psy Bolt', 'Super-Psischlag', 110, 3]],
+    ['065', 'Alakazam ex', 'Simsala-ex', 310, 'Psychic', 'Darkness', ['Mind Jack', 'Gedankenstoß', 90, 2], ['Dimensional Hand', 'Dimensionshand', 120, 2]],
+  ] },
+  { name: 'Vega', icon: 'crown', skill: 0.85, cards: [
+    ['149', 'Dragonite', 'Dragoran', 180, 'Dragon', '', ['Dragon Pulse', 'Drachenpuls', 180, 2]],
+    ['150', 'Mewtwo', 'Mewtu', 130, 'Psychic', 'Darkness', ['Reflective Barrier', 'Reflektive Barriere', 20, 2], ['Psyslash', 'Psy-Schlitzer', 130, 3]],
+    ['003', 'Venusaur ex', 'Bisaflor-ex', 340, 'Grass', 'Fire', ['Dangerous Toxwhip', 'Gefährliche Giftranke', 150, 3]],
+  ] },
+];
+// Trainers beaten so far, always in order
+function arenaWins() { return Math.min(ARENA.length, Number(localStorage.getItem('pokevault_arena')) || 0); }
+function arenaTeam(foe) {
+  return ARENA[foe].cards.map(([no, name, nameDe, hp, type, weak, ...atks]) => ({
+    name, nameDe, image: `https://assets.tcgdex.net/en/sv/sv03.5/${no}/high.webp`,
+    duel: { hp, types: [type], weak: [weak], atks: atks.map(([n, de, dmg, cost]) => ({ n, de, dmg, cost })) },
+  }));
+}
+function openDuelHome() {
+  const wins = arenaWins(), missing = 6 - duelPool().length;
+  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('duel.title'))}</div>
+    <button class="btn-confirm quiz-go" style="margin-top:10px" onclick="openDuelPick()" ${missing > 0 ? 'disabled' : ''}>${esc(missing > 0 ? t('duel.twoLocked', { n: missing }) : t('duel.two'))}</button>
+    <div class="pick-title">${esc(t('duel.arena'))}</div>
+    <p class="level-sub" style="margin-bottom:10px">${esc(wins === ARENA.length ? t('duel.champion') : t('duel.medals', { n: wins, m: ARENA.length }))}</p>
+    <div class="look-list">${ARENA.map((a, i) => `<button class="look-opt" ${i > wins ? 'disabled' : ''} aria-pressed="${i === wins}" onclick="openDuelPick(${i})">
+      <span class="look-dot arena-dot" data-type="${a.cards[0][4]}"><i class="ti ti-${i > wins ? 'lock' : a.icon}" aria-hidden="true"></i></span>
+      <span>${esc(a.name)}${i < wins ? `<small><i class="ti ti-medal" aria-hidden="true"></i> ${esc(t('duel.beaten'))}</small>` : ''}</span></button>`).join('')}</div>`);
+  $('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+// foe: index in ARENA, left out for two players
+function openDuelPick(foe) {
+  duelPick = { teams: [[]], foe };
   $('modalBg').classList.add('open');
   document.body.style.overflow = 'hidden';
   renderDuelPick();
 }
 function renderDuelPick() {
   const { teams } = duelPick;
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('duel.pick', { name: duelName(teams.length - 1) }))}</div>
+  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(duelPick.foe != null ? t('duel.challenge', { name: ARENA[duelPick.foe].name }) : t('duel.pick', { name: duelName(teams.length - 1) }))}</div>
     <p class="level-sub" style="margin-bottom:14px">${esc(t('duel.pickSub'))}</p>
     <div class="duel-grid">${duelPool().filter(c => teams.length === 1 || !teams[0].includes(c)).map(c =>
       `<button class="duel-pick" data-uid="${esc(c.uid)}" onclick="pickDuelCard('${esc(c.uid)}')" aria-label="${esc(quizName(c))}"><img src="${esc(thumbUrl(c.image))}" alt="" loading="lazy"><b></b></button>`).join('')}</div>
     <div class="duel-foot"><button class="btn-close-modal" id="duelRandom" onclick="randomDuelTeam(this)"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> ${esc(t('duel.random'))}</button>
-      <button class="btn-confirm quiz-go" id="duelDone" onclick="finishDuelTeam()">${esc(t(teams.length === 1 ? 'duel.next' : 'duel.start'))}</button></div>`);
+      <button class="btn-confirm quiz-go" id="duelDone" onclick="finishDuelTeam()">${esc(t(teams.length === 1 && duelPick.foe == null ? 'duel.next' : 'duel.start'))}</button></div>`);
   $('modalBg').scrollTop = 0;
   markDuelTeam();
 }
@@ -4830,21 +4901,22 @@ async function randomDuelTeam(btn) {
   markDuelTeam();
 }
 function finishDuelTeam() {
-  const { teams } = duelPick;
+  const { teams, foe } = duelPick;
   if (teams.at(-1).length < 3) return;
-  if (teams.length === 1) { teams.push([]); renderDuelPick(); return; }
+  if (foe != null) teams.push(arenaTeam(foe));
+  else if (teams.length === 1) { teams.push([]); renderDuelPick(); return; }
   $('duelDone').disabled = true;
-  battleWipe(async () => { closeModalDirect(); startDuel(teams, Math.random() < 0.5 ? 0 : 1); });
+  battleWipe(async () => { closeModalDirect(); startDuel(teams, Math.random() < 0.5 ? 0 : 1, foe); });
 }
 
-function startDuel(teams, first) {
+function startDuel(teams, first, foe) {
   $('duel')?.remove();
   document.body.style.overflow = 'hidden';
-  duel = { teams, first, turn: first, busy: true, players: teams.map(team => ({ team: team.map(c => ({ c, hp: c.duel.hp })), at: 0, energy: 0 })) };
+  duel = { teams, foe, turn: first, busy: true, players: teams.map(team => ({ team: team.map(c => ({ c, hp: c.duel.hp })), at: 0, energy: 0 })) };
   const el = document.createElement('div');
-  el.id = 'duel'; el.className = 'duel';
+  el.id = 'duel'; el.className = foe == null ? 'duel' : 'duel solo';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t('duel.title'));
-  el.innerHTML = `<section class="duel-half far" id="duelHalf1"></section><section class="duel-half" id="duelHalf0"></section>
+  el.innerHTML = `<section class="duel-half ${foe == null ? 'far' : 'bot'}" id="duelHalf1"></section><section class="duel-half" id="duelHalf0"></section>
     <button class="duel-x" onclick="openDuelMenu()" aria-label="${esc(t('duel.quit'))}"><i class="ti ti-x" aria-hidden="true"></i></button>`;
   document.body.appendChild(el);
   drawDuel(t('duel.first', { name: duelName(first) }));
@@ -4855,13 +4927,16 @@ function closeDuel() {
   duel = null;
   $('duel')?.remove();
   document.body.style.overflow = '';
+  syncLevel(true);   // medals give XP
 }
-function openDuelMenu(winner) {
+function openDuelMenu(winner, medal) {
   if ($('duelMenu')) return;
+  const solo = duel.foe != null;
   const btn = (fn, label, main) => `<button class="${main ? 'btn-confirm quiz-go' : 'btn-close-modal'}" onclick="${fn}">${esc(t(label))}</button>`;
   $('duel').insertAdjacentHTML('beforeend', `<div class="duel-menu" id="duelMenu"><div>${winner == null
     ? `<h2>${esc(t('duel.stopQ'))}</h2>` + btn("$('duelMenu').remove()", 'duel.resume', 1)
-    : `<h2>${esc(t('duel.win', { name: duelName(winner) }))}</h2>` + btn(`startDuel(duel.teams, ${1 - winner})`, 'duel.rematch', 1) + btn('closeDuel(); openDuelPick()', 'duel.newCards')}
+    : `<h2>${esc(solo && !winner ? t('duel.won') : t('duel.win', { name: duelName(winner) }))}</h2>` + (medal ? `<p><i class="ti ti-medal" aria-hidden="true"></i> <strong>${esc(t('duel.medal', { n: XP.arena }))}</strong></p>` : '')
+      + (solo && !winner ? btn('closeDuel(); openDuelHome()', 'duel.more', 1) : btn(`startDuel(duel.teams, ${1 - winner}, duel.foe)`, 'duel.rematch', 1) + btn(`closeDuel(); openDuelPick(${duel.foe})`, 'duel.newCards'))}
     ${btn('closeDuel()', 'duel.quit')}</div></div>`);
 }
 
@@ -4873,12 +4948,12 @@ const duelBolts = n => '<i class="ti ti-bolt-filled" aria-hidden="true"></i>'.re
 function drawDuel(says) { [0, 1].forEach(i => drawDuelHalf(i, Array.isArray(says) ? says[i] : says)); }
 function drawDuelHalf(i, say) {
   const p = duel.players[i], me = duelActive(i), foe = duelActive(1 - i), s = me.c.duel;
-  const mine = duel.turn === i && !duel.busy, choose = duel.choose === i;
+  const bot = duel.foe != null && i === 1, mine = !bot && duel.turn === i && !duel.busy, choose = duel.choose === i;
   const half = $('duelHalf' + i);
   half.dataset.type = s.types[0] || '';
   half.classList.toggle('on', duel.turn === i || choose);
   const pct = me.hp / s.hp;
-  half.innerHTML = `<div class="duel-say" role="status">${esc(say)}</div>
+  half.innerHTML = `<div class="duel-say" ${bot ? '' : 'role="status"'}>${esc(bot ? duelName(1) : say)}</div>
     <div class="duel-main">
       <div class="duel-card" id="duelCard${i}"><img src="${esc(me.c.image)}" alt="" style="background-image:url('${esc(thumbUrl(me.c.image))}')" onerror="this.onerror=null;this.src='${esc(thumbUrl(me.c.image))}'"></div>
       <div class="duel-info">
@@ -4889,11 +4964,11 @@ function drawDuelHalf(i, say) {
           <img src="${esc(thumbUrl(x.c.image))}" alt=""><span>${x.hp ? `${x.hp} ${esc(t('duel.hp'))}` + (choose ? '' : `<br><i class="ti ti-refresh" aria-hidden="true"></i> 1 ${duelBolts(1)}`) : esc(t('duel.out'))}</span></button>`).join('')}</div>
       </div>
     </div>
-    <div class="duel-acts">${s.atks.map((a, k) => {
+    ${bot ? '' : `<div class="duel-acts">${s.atks.map((a, k) => {
       const hit = duelDamage(s, foe.c.duel, a);
       return `<button class="duel-act ${hit.weak ? 'super' : ''}" onclick="duelAttack(${i},${k})" ${mine && a.cost <= p.energy ? '' : 'disabled'} ${s.atks.length === 1 ? 'style="grid-column:1/-1"' : ''}><span>${esc(duelAtkName(a))}<small aria-label="${a.cost}">${duelBolts(a.cost)}</small></span><strong>${hit.dmg}</strong></button>`;
     }).join('')}
-      <button class="duel-act charge" onclick="duelCharge(${i})" ${mine ? '' : 'disabled'}>${esc(t('duel.charge'))} +1 ${duelBolts(1)}</button></div>`;
+      <button class="duel-act charge" onclick="duelCharge(${i})" ${mine ? '' : 'disabled'}>${esc(t('duel.charge'))} +1 ${duelBolts(1)}</button></div>`}`;
 }
 function duelBarClass(pct) { return pct > 0.5 ? '' : pct > 0.2 ? 'mid' : 'low'; }
 function duelTurnTexts() { return [0, 1].map(i => duel.turn === i ? t('duel.turn') : t('duel.wait', { name: duelName(duel.turn) })); }
@@ -4902,6 +4977,33 @@ function nextDuelTurn(i) {
   duel.turn = i; duel.busy = false; duel.choose = null;
   duel.players[i].energy = Math.min(DUEL_MAX_ENERGY, duel.players[i].energy + 1);
   drawDuel(duelTurnTexts());
+  if (i === 1 && duel.foe != null) playDuelBot();
+}
+const duelStrong = (x, foe) => x.hp > 0 && x.c.duel.types.some(ty => foe.c.duel.weak.includes(ty));
+// Computer's move for player p: { swap }, { atk } or { charge }. Skill 0 to 1 = how often it thinks
+// instead of doing something random. Pure function, tests/duel.js plays whole arenas with it.
+function duelBotMove(p, foe, skill) {
+  const me = p.team[p.at].c.duel, it = foe.team[foe.at], can = me.atks.map((a, i) => ({ i, cost: a.cost, dmg: duelDamage(me, it.c.duel, a).dmg }));
+  const ready = can.filter(a => a.cost <= p.energy);
+  if (Math.random() >= skill) {
+    const k = Math.floor(Math.random() * (ready.length + 1));
+    return ready[k] ? { atk: ready[k].i } : { charge: true };
+  }
+  const kill = ready.filter(a => a.dmg >= it.hp).sort((a, b) => a.cost - b.cost)[0];
+  if (kill) return { atk: kill.i };
+  const swap = p.team.findIndex(x => duelStrong(x, it));
+  if (p.energy > 1 && swap >= 0 && !duelStrong(p.team[p.at], it)) return { swap };
+  const best = can.sort((a, b) => b.dmg / b.cost - a.dmg / a.cost)[0];
+  return best.cost <= p.energy ? { atk: best.i } : { charge: true };
+}
+async function playDuelBot() {
+  const d = duel;
+  await sleep(1000);
+  if (duel !== d) return;
+  const move = duelBotMove(d.players[1], d.players[0], ARENA[d.foe].skill);
+  if (move.charge) duelCharge(1);
+  else if (move.atk != null) duelAttack(1, move.atk);
+  else { swapDuelCard(1, move.swap); playDuelBot(); }
 }
 async function duelCharge(i) {
   const d = duel;
@@ -4931,9 +5033,10 @@ async function duelAttack(i, k) {
   drawDuel(t('duel.attack', { card: quizName(me.c), atk: duelAtkName(a) }));
   await sleep(600);
   if (duel !== d) return;
-  // "Up" points at the opponent in both halves, because the far one is turned around
+  // "Up" points at the opponent, also in the far half, which is turned around. The arena half is upright.
+  const up = d.foe != null && i === 1 ? -1 : 1;
   const { dmg, weak } = duelDamage(me.c.duel, foe.c.duel, a), card = $('duelCard' + j);
-  anim($('duelCard' + i), [{ transform: 'none' }, { transform: 'translateY(16px) scale(.94)', offset: 0.35 }, { transform: 'translateY(-90px) scale(1.12)', offset: 0.6 }, { transform: 'none' }], 480);
+  anim($('duelCard' + i), [{ transform: 'none' }, { transform: 'translateY(' + 16 * up + 'px) scale(.94)', offset: 0.35 }, { transform: 'translateY(' + -90 * up + 'px) scale(1.12)', offset: 0.6 }, { transform: 'none' }], 480);
   await sleep(280);
   if (duel !== d) return;
   playSound('hit');
@@ -4952,20 +5055,23 @@ async function duelAttack(i, k) {
   if (foe.hp) { nextDuelTurn(j); return; }
 
   playSound('faint');
-  document.querySelectorAll('.duel-say').forEach(el => { el.textContent = t('duel.ko', { card: quizName(foe.c) }); });
+  document.querySelectorAll('.duel-half:not(.bot) .duel-say').forEach(el => { el.textContent = t('duel.ko', { card: quizName(foe.c) }); });
   await anim(card, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(70px) rotate(12deg)', opacity: 0 }], 700, { easing: 'ease-in' });
   await sleep(700);
   if (duel !== d) return;
   const left = duelAlive(j);
   if (!left.length) {
     drawDuel([0, 1].map(n => t(n === i ? 'duel.won' : 'duel.lost')));
-    playSound('level');
-    fireConfetti();
+    const lost = d.foe != null && i === 1, medal = d.foe != null && i === 0 && d.foe === arenaWins();
+    if (medal) localStorage.setItem('pokevault_arena', d.foe + 1);
+    playSound(lost ? 'escape' : 'level');
+    if (!lost) fireConfetti();
     await sleep(1800);
-    if (duel === d) { $('duelMenu')?.remove(); openDuelMenu(i); }
-  } else if (left.length === 1) {
+    if (duel === d) { $('duelMenu')?.remove(); openDuelMenu(i, medal); }
+  } else if (left.length === 1 || (d.foe != null && j === 1)) {
     d.choose = j;
-    swapDuelCard(j, d.players[j].team.indexOf(left[0]));
+    const smart = d.foe != null && j === 1 && Math.random() < ARENA[d.foe].skill && left.find(x => duelStrong(x, me));
+    swapDuelCard(j, d.players[j].team.indexOf(smart || left[0]));
   } else {
     d.choose = j; d.turn = j;
     drawDuel([0, 1].map(n => n === j ? t('duel.choose') : t('duel.wait', { name: duelName(j) })));
