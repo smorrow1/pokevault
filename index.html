@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v28 — Trainer-Level, Karten-Quiz, 3D-Karten -->
+<!-- PokéVault v29 — Deutsche Namen im Karten-Quiz -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -814,7 +814,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v28';
+const APP_VERSION = 'v29';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -3641,6 +3641,23 @@ function shuffle(list) {
 function quizPool() {
   return [...new Map(shuffle(collection.filter(c => c.image && c.name)).map(c => [c.name, c])).values()];
 }
+// Cards are stored with their English name (details come from the EN endpoint for prices).
+function quizName(c) { return (LANG === 'de' && c.nameDe) || c.name; }
+// Look up the German name once and keep it on the card; on failure the English name stays.
+async function loadGermanName(c) {
+  if (LANG !== 'de' || c.nameDe) return;
+  const get = path => fetchWithTimeout('https://api.tcgdex.net/v2/' + path, {}, 4000)
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+  const id = c.cardId || c.id;   // cards with a changed edition only have `id`
+  let de = id && await get('de/cards/' + encodeURIComponent(id));
+  if (!de?.name) {
+    // This print never came out in German: use another print with the same English name
+    const same = await get('en/cards?name=eq:' + encodeURIComponent(c.name));
+    const prints = Array.isArray(same) ? same.slice(-3) : [];
+    de = (await Promise.all(prints.map(p => get('de/cards/' + encodeURIComponent(p.id))))).find(d => d?.name);
+  }
+  if (de?.name) c.nameDe = de.name;
+}
 function quizStars(ms) { return ms < 4000 ? 3 : ms < 8000 ? 2 : 1; }
 
 function renderQuizBanner() {
@@ -3658,7 +3675,7 @@ function renderQuizBanner() {
 function startQuiz() {
   const pool = shuffle(quizPool());
   if (pool.length < 4) return;
-  quiz = { names: pool.map(c => c.name), queue: pool, rounds: Math.min(QUIZ_ROUNDS, pool.length), played: 0, stars: 0 };
+  quiz = { cards: [...pool], queue: pool, rounds: Math.min(QUIZ_ROUNDS, pool.length), played: 0, stars: 0 };
   document.getElementById('modalBg').classList.add('open');
   document.body.style.overflow = 'hidden';
   nextQuizCard();
@@ -3686,7 +3703,11 @@ async function nextQuizCard() {
     else setQuizHtml(`<div class="quiz-end"><p>${esc(t('quiz.loadErr'))}</p></div>`);
     return;
   }
-  q.options = shuffle([q.card.name, ...shuffle(q.names.filter(n => n !== q.card.name)).slice(0, 3)]);
+  const shown = [q.card, ...shuffle(q.cards.filter(c => c !== q.card)).slice(0, 3)];
+  await Promise.all(shown.map(loadGermanName));
+  save();
+  if (quiz !== q) return;
+  q.options = shuffle([...new Set(shown.map(quizName))]);
   setQuizHtml(`<div class="quiz-head">${esc(t('quiz.head', { i: q.played + 1, n: q.rounds, s: q.stars }))}</div>
     <div class="quiz-art" id="quizArt"></div>
     <div class="quiz-q" id="modalCardName" aria-live="polite">${esc(t('quiz.q'))}</div>
@@ -3699,13 +3720,13 @@ async function nextQuizCard() {
 }
 
 function answerQuiz(i) {
-  const right = quiz.options[i] === quiz.card.name;
+  const right = quiz.options[i] === quizName(quiz.card);
   const stars = right ? quizStars(performance.now() - quiz.shownAt) : 0;
   quiz.played++;
   quiz.stars += stars;
   document.querySelectorAll('.quiz-opt').forEach((b, k) => {
     b.disabled = true;
-    if (quiz.options[k] === quiz.card.name) b.classList.add('right');
+    if (quiz.options[k] === quizName(quiz.card)) b.classList.add('right');
     else if (k === i) b.classList.add('wrong');
   });
   document.getElementById('quizArt').classList.add('done');
