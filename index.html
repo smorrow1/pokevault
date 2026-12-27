@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v26 — Neuer Look: Blau/Gelb, Typ-Farben, Holo-Karten, Medaillen, Scan zuerst -->
+<!-- PokéVault v27 — Neues Logo (Homescreen + Topbar), Backup sichert auch Spielstand -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -10,7 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2457FF">
 <title>PokéVault</title>
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232457FF'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23FFD43B' stroke-width='10'/%3E%3Ccircle cx='90' cy='90' r='16' fill='none' stroke='%23FFD43B' stroke-width='10'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 :root{
@@ -68,7 +69,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .lang-choice{display:flex;gap:8px}
 .lang-opt{flex:1;padding:10px;font-size:14px;font-weight:600;border:1px solid var(--c-bd2);border-radius:9px;background:var(--c-surface);color:var(--c-text);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .lang-opt.on{background:var(--c-mint);border-color:var(--c-mint-bd);color:var(--c-brand-dd)}
-.pokeball{width:36px;height:36px;border-radius:50%;border:2px solid var(--c-on-brand-2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--c-yellow);border-color:var(--c-ink);color:var(--c-ink)}
+.logo{width:46px;height:46px;flex-shrink:0;margin:-5px -2px -5px -6px}
 .topbar-title{font-size:23px;font-weight:900;letter-spacing:-0.01em;line-height:1.1}
 .topbar-sub{font-size:11px;color:var(--c-on-brand-2);margin-top:1px}
 .app-version{opacity:0.7;font-weight:600;letter-spacing:0.02em}
@@ -510,7 +511,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
   <header class="topbar" role="banner">
     <div class="topbar-left">
-      <div class="pokeball" aria-hidden="true"><i class="ti ti-pokeball"></i></div>
+      <svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="12 14 156 156"><g transform="rotate(-17 90 150)"><rect x="50" y="36" width="80" height="112" rx="12" fill="#FF4F5E" stroke="#111A36" stroke-width="6"/></g><g transform="rotate(12 90 130)"><rect x="50" y="36" width="80" height="112" rx="12" fill="#FFD43B" stroke="#111A36" stroke-width="6"/><polygon points="90.0,61.0 98.5,80.3 119.5,82.4 103.8,96.5 108.2,117.1 90.0,106.5 71.8,117.1 76.2,96.5 60.5,82.4 81.5,80.3" fill="#111A36" stroke="#111A36" stroke-width="5" stroke-linejoin="round"/></g></svg>
       <div>
         <div class="topbar-title">PokéVault</div>
         <div class="topbar-sub"><span id="topbarSub">Deine Karten-Sammlung</span> <span class="app-version" id="appVersion"></span></div>
@@ -768,7 +769,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v26';
+const APP_VERSION = 'v27';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1065,6 +1066,10 @@ function save() {
 // ═══════════════════════════════════════════════════════
 // BACKUP — export / import so a cleared cache never loses data
 // ═══════════════════════════════════════════════════════
+// Play state that travels with a backup. The API key is left out on purpose
+// (backup files get shared around).
+const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName'];
+
 function exportCollection() {
   if (!collection.length) { showToast(t('toast.collEmpty')); return; }
   const payload = {
@@ -1072,7 +1077,8 @@ function exportCollection() {
     version: 1,
     exportedAt: new Date().toISOString(),
     cardCount: collection.length,
-    cards: collection
+    cards: collection,
+    state: Object.fromEntries(BACKUP_STATE_KEYS.map(k => [k, localStorage.getItem(k)]))
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1098,6 +1104,14 @@ function importCollection(event) {
       const data = JSON.parse(e.target.result);
       const imported = Array.isArray(data) ? data : data.cards;
       if (!Array.isArray(imported)) throw new Error(t('err.badFormat'));
+
+      // Fresh install only: restore play state, never overwrite existing progress
+      if (!collection.length && data.state) {
+        for (const k of BACKUP_STATE_KEYS) {
+          if (typeof data.state[k] === 'string') localStorage.setItem(k, data.state[k]);
+        }
+        updateTopbarGreeting();
+      }
 
       // Merge: skip cards already present (by uid), keep everything else
       const existingUids = new Set(collection.map(c => c.uid));

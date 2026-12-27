@@ -21,7 +21,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
    **Einzige bewusste Ausnahme:** `sw.js` (Service Worker) liegt als eigene Datei vor, weil
    ein SW technisch nicht inline registriert werden kann (Scope). Wenn das Projekt stark
    wächst, wäre ein Wechsel zu Vite + Vanilla-JS-Modulen der nächste Schritt, aber erst
-   wenn es wirklich nötig ist.
+   wenn es wirklich nötig ist. Zweite Ausnahme: `apple-touch-icon.png` (180×180, deckend) ist das
+   Homescreen-Icon, weil iOS dafür eine PNG-Datei braucht. Dasselbe Logo liegt als Inline-SVG in der Topbar.
 2. **Mobile-first, iOS-first.** Primär getestet auf iPhone (Vater: iPhone 17 Pro, Sohn:
    iPhone 12). Touch-Targets großzügig, kindgerecht.
 3. **Kein Overengineering.** Lieber pragmatische, robuste Lösungen als "schlaue" fragile.
@@ -155,7 +156,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   z.B. „Karte mit B", „>130 KP", „Feuer-Pokémon".
 - **Detail-Modal** pro Karte mit allen Preisdaten (Cardmarket EUR + TCGplayer USD).
 - **Set-Detail mit Cache + Prefetch** (`pokevault_setCache`) → öffnet meist ohne Spinner.
-- **Backup**: Export/Import als JSON, Backup-Erinnerung.
+- **Backup**: Export/Import als JSON, Backup-Erinnerung. Enthält seit v27 auch Erfolge, Challenges und
+  Sammler-Name (`BACKUP_STATE_KEYS`; Restore nur bei leerer Sammlung). Der API-Key ist bewusst NICHT drin.
 - **PWA**: Apple-Meta inline, "Zum Home-Bildschirm"-Hinweis, **Service Worker** (`sw.js`)
   für echtes Offline (Sammlung sichtbar) + schnelleren Wiederstart.
 - **Sichtbarer Versions-Tag** in der Topbar (`APP_VERSION`).
