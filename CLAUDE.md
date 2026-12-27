@@ -189,6 +189,10 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Trainer-Karte + Designs** (`openLevelInfo()`, Tipp auf die Level-Karte): kippbare Karte mit Name, Rang,
   Lieblingskarte, Erfolgen und Quiz-Rekord. Darunter die Designs, freigeschaltet über `LOOKS[].level`
   (höchstes je erreichtes Level zählt).
+- **Partner-Karte** (`#partner`, über der Level-Karte): die Lieblingskarte (`favCard()`) begrüßt je nach Uhrzeit
+  (`dayTime()`), freut sich über Karten von heute (die neueste steht klein daneben) und sagt bei jedem Tipp etwas
+  anderes (`partnerLines()`). Alles aus Uhrzeit und `addedAt` abgeleitet, kein eigener Schlüssel. Nie auf Pausen
+  hinweisen („lange nicht gesehen"): kein Druck.
 - **Fang-Szene** beim Scannen (Wurf, Ball wackelt, Klick, Fanfare, oder die Karte springt wieder raus), **Textfenster**,
   **XP-Balken** nach dem Hinzufügen, **Blenden-Übergang** ins Quiz (`battleWipe()`).
 - **Sounds** beim Auslösen, Treffer, Hinzufügen, im Quiz und bei Feiern, abschaltbar in den Einstellungen.
