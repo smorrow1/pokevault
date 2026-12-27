@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v32 — Fang-Animation, Textfenster, EP-Balken, Quiz-Übergang, neue Sounds -->
+<!-- PokéVault v33 — Sammelalben zum Blättern, Wunschliste -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -467,16 +467,37 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .setstat{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:4px}
 .setstat.have{background:var(--c-mint);color:var(--c-brand-d)}
 .setstat.missing{background:#FAEEDA;color:#7A4800}
-.setdetail-legend{font-size:11px;color:var(--c-n-999);line-height:1.5;margin-bottom:12px}
-.setdetail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.setdetail-card{aspect-ratio:5/7;border-radius:6px;overflow:hidden;position:relative;background:var(--c-ph)}
-.setdetail-card.have img{width:100%;height:100%;object-fit:cover;display:block}
-.setdetail-card.have.noimg{background:var(--c-mint)}
-.setdetail-num{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.6);color:#fff;font-size:9px;text-align:center;padding:1px 0}
-.setdetail-card.missing{background:var(--c-bg);border:1px dashed var(--c-n-ccc);display:flex;align-items:center;justify-content:center}
-.setdetail-missing-inner{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--c-n-bbb)}
-.setdetail-missing-inner i{font-size:20px}
-.setdetail-missing-inner span{font-size:9px;font-weight:600}
+.setdetail-legend{font-size:12px;color:var(--c-n-888);line-height:1.5;margin-bottom:12px}
+/* Album: .album scrolls natively over empty snap stops, the sticky stage keeps all leaves in view
+   and turnAlbum() only rotates them. Pinning via CSS avoids jitter on iOS. */
+.album{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:10px 0 14px}
+.album::-webkit-scrollbar{display:none}
+.album-track{position:relative;width:calc(100% * var(--n))}
+.album-stop{position:absolute;top:0;height:100%;width:calc(100% / var(--n));scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.album-stage{position:sticky;left:0;width:calc(100% / var(--n));display:grid;padding:0 12px}
+.album-leaf{grid-area:1/1;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 12px 12px 30px;border:1px solid var(--c-bd2);border-radius:6px 16px 16px 6px;box-shadow:0 5px 14px rgba(5,10,40,0.25);transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:radial-gradient(circle at 14px 50%,var(--c-n-bbb) 5px,transparent 5.5px) 0 0/100% 33.34%,linear-gradient(90deg,var(--c-track) 28px,var(--c-surface-2) 28px)}
+.album-leaf.show{display:grid}
+.album-card{aspect-ratio:5/7;border:none;padding:4px;border-radius:7px;overflow:hidden;position:relative;background:var(--c-ph);color:var(--c-n-444);font-family:inherit;font-size:11px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.album-card.empty{background:var(--c-track);opacity:0.5}
+.album-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.album-num{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.6);color:#fff;font-size:10px;padding:2px 0}
+.album-card.missing{background:#1B2340;color:#C9D3F0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.album-card.missing img{filter:grayscale(1);opacity:0.3}
+.album-card.missing:active{transform:scale(0.95)}
+.album-card.wished{box-shadow:0 0 0 3px var(--c-gold)}
+.album-card.wished img{opacity:0.6}
+.album-star{display:none;position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#FFD43B;color:#111A36;font-size:16px;align-items:center;justify-content:center}
+.album-card.wished .album-star{display:flex}
+.album-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px;font-weight:800}
+.album-nav button{width:52px;height:44px;border:none;border-radius:14px;background:var(--c-mint);color:var(--c-brand-dd);font-size:22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.album-nav button:disabled{opacity:0.35}
+/* Wishlist */
+.wish-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 14px;border:none;border-radius:999px;background:var(--c-mint);color:var(--c-brand-dd);font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wish-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--c-border)}
+.wish-row img,.wish-ph{width:50px;aspect-ratio:5/7;object-fit:cover;border-radius:5px;background:var(--c-ph);flex-shrink:0}
+.wish-info{flex:1;min-width:0;font-size:13px;color:var(--c-n-888);overflow-wrap:anywhere}
+.wish-info strong{display:block;font-size:16px;font-weight:800;color:var(--c-text)}
+.wish-row button{width:44px;height:44px;border:none;background:none;color:var(--c-n-888);font-size:20px;cursor:pointer;flex-shrink:0}
 /* Backup */
 .backup-section{padding:16px 14px 0}
 .backup-card{background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:12px;padding:14px}
@@ -844,9 +865,10 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
       <button class="quiz-banner" id="quizBanner" onclick="this.disabled = true; battleWipe(() => { this.disabled = false; return startQuiz(); })" style="display:none"></button>
 
       <!-- Set progress — the retention loop: "what do I still need?" -->
-      <section class="set-progress-section" id="setProgress" aria-label="Set-Fortschritt" style="display:none">
+      <section class="set-progress-section" id="setProgress" aria-label="Sammelalben" style="display:none">
         <div class="set-progress-header">
-          <h2 class="set-progress-title"><i class="ti ti-stack-2" aria-hidden="true"></i> <span data-i18n="section.setProgress">Set-Fortschritt</span></h2>
+          <h2 class="set-progress-title"><i class="ti ti-book" aria-hidden="true"></i> <span data-i18n="section.setProgress">Sammelalben</span></h2>
+          <button class="wish-btn" onclick="openWishlist()"><i class="ti ti-star" aria-hidden="true"></i> <span data-i18n="wish.title">Wunschliste</span> <span class="wish-n"></span></button>
         </div>
         <div class="set-progress-grid"></div>
       </section>
@@ -967,7 +989,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v32';
+const APP_VERSION = 'v33';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1015,7 +1037,7 @@ const STRINGS = {
     'quiz.loadErr': 'Die Kartenbilder konnten nicht geladen werden. Bist du online?',
     'topbar.subDefault': 'Deine Karten-Sammlung',
     'stats.cards': 'Karten', 'stats.total': 'Gesamtwert',
-    'section.play': 'Spielen', 'section.setProgress': 'Set-Fortschritt', 'section.achievements': 'Erfolge',
+    'section.play': 'Spielen', 'section.setProgress': 'Sammelalben', 'section.achievements': 'Erfolge',
     'scan.title': 'Karte scannen', 'scan.sub': 'Karte in den Rahmen halten, sie löst von selbst aus',
     'search.placeholder': 'Kartenname suchen, z.B. Mewtu…',
     'coll.title': 'Meine Sammlung', 'coll.searchPlaceholder': 'In Sammlung suchen…', 'coll.filter': 'Filter',
@@ -1047,10 +1069,14 @@ const STRINGS = {
     'ch.open': 'Scanne eine passende Karte!', 'ch.footOne': 'Noch 1 Tag · neue Challenge am Montag',
     'ch.footMany': 'Noch {n} Tage · neue Challenge am Montag',
     'ch.celebrate': 'Challenge gemeistert!', 'ch.celebrateDesc': 'Super gemacht! 🎉',
-    'set.complete': 'Komplett!', 'set.whichMissing': 'Welche fehlen? Tippen →',
+    'set.complete': 'Komplett!', 'set.whichMissing': 'Album öffnen →',
     'set.loading': 'Lade alle Karten des Sets…', 'set.loadErr': 'Konnte die Kartenliste nicht laden.',
     'set.collected': '{n} gesammelt', 'set.missing': '{n} fehlen', 'set.cardMissing': '{name} fehlt noch',
-    'set.legend': 'Tippe „Suchen" bei einer fehlenden Karte, um sie zu finden. Farbige Karten besitzt du bereits.',
+    'set.legend': 'Wische zum Blättern. Tippe auf eine Schattenkarte, um sie dir zu wünschen.',
+    'album.page': 'Seite {a} von {b}', 'album.prev': 'Zurückblättern', 'album.next': 'Weiterblättern',
+    'wish.title': 'Wunschliste', 'wish.of': 'Wunschliste von {name}', 'wish.added': '{name} ist auf der Wunschliste!', 'wish.removed': '{name} ist nicht mehr auf der Wunschliste',
+    'wish.empty': 'Noch keine Wünsche. Öffne ein Album und tippe auf eine Schattenkarte.', 'wish.sub': 'Karten, die du bekommst und einscannst, verschwinden hier von selbst.',
+    'wish.share': 'Liste verschicken', 'wish.copied': 'Liste kopiert!', 'wish.remove': '{name} von der Wunschliste nehmen', 'wish.no': 'Nr. {n}',
     'pick.title': 'Edition wählen', 'pick.countMore': '<strong>{n}</strong> von {total} Treffern für „{name}"',
     'pick.count': '<strong>{n}</strong> Treffer für „{name}" — tippe auf die richtige Edition:',
     'pick.filterPh': 'Nach Set filtern, z.B. Base, Jungle…', 'pick.noFilter': 'Kein Set passt zum Filter.',
@@ -1119,7 +1145,7 @@ const STRINGS = {
     'quiz.loadErr': 'Could not load the card pictures. Are you online?',
     'topbar.subDefault': 'Your card collection',
     'stats.cards': 'Cards', 'stats.total': 'Total value',
-    'section.play': 'Play', 'section.setProgress': 'Set progress', 'section.achievements': 'Achievements',
+    'section.play': 'Play', 'section.setProgress': 'Card albums', 'section.achievements': 'Achievements',
     'scan.title': 'Scan card', 'scan.sub': 'Hold the card in the frame, it captures by itself',
     'search.placeholder': 'Search card name, e.g. Mewtwo…',
     'coll.title': 'My collection', 'coll.searchPlaceholder': 'Search your collection…', 'coll.filter': 'Filter',
@@ -1151,10 +1177,14 @@ const STRINGS = {
     'ch.open': 'Scan a matching card!', 'ch.footOne': '1 day left · new challenge on Monday',
     'ch.footMany': '{n} days left · new challenge on Monday',
     'ch.celebrate': 'Challenge complete!', 'ch.celebrateDesc': 'Well done! 🎉',
-    'set.complete': 'Complete!', 'set.whichMissing': 'Which are missing? Tap →',
+    'set.complete': 'Complete!', 'set.whichMissing': 'Open album →',
     'set.loading': 'Loading all cards in the set…', 'set.loadErr': 'Could not load the card list.',
     'set.collected': '{n} collected', 'set.missing': '{n} missing', 'set.cardMissing': '{name} still missing',
-    'set.legend': 'Tap “Search” on a missing card to find it. Coloured cards you already own.',
+    'set.legend': 'Swipe to turn the page. Tap a shadow card to wish for it.',
+    'album.page': 'Page {a} of {b}', 'album.prev': 'Previous page', 'album.next': 'Next page',
+    'wish.title': 'Wishlist', 'wish.of': '{name}: wishlist', 'wish.added': '{name} is on the wishlist!', 'wish.removed': '{name} is off the wishlist',
+    'wish.empty': 'No wishes yet. Open an album and tap a shadow card.', 'wish.sub': 'Cards you get and scan disappear from here by themselves.',
+    'wish.share': 'Send list', 'wish.copied': 'List copied!', 'wish.remove': 'Take {name} off the wishlist', 'wish.no': 'No. {n}',
     'pick.title': 'Pick edition', 'pick.countMore': '<strong>{n}</strong> of {total} matches for “{name}”',
     'pick.count': '<strong>{n}</strong> matches for “{name}” — tap the right edition:',
     'pick.filterPh': 'Filter by set, e.g. Base, Jungle…', 'pick.noFilter': 'No set matches the filter.',
@@ -1305,7 +1335,7 @@ function save() {
 // ═══════════════════════════════════════════════════════
 // Play state that travels with a backup. The API key is left out on purpose
 // (backup files get shared around).
-const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound'];
+const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist'];
 
 function exportCollection() {
   if (!collection.length) { showToast(t('toast.collEmpty')); return; }
@@ -1853,6 +1883,7 @@ function renderSetProgress() {
   }).join('');
 
   wrap.querySelector('.set-progress-grid').innerHTML = cardsHtml;
+  updateWishCount();
   updatePlayHub();
 
   // Warm the set-detail cache in the background so tapping a set shows no spinner.
@@ -1884,7 +1915,7 @@ function saveSetCacheStore(store) {
 function getCachedSet(setId) {
   if (setCardsMem[setId]) return setCardsMem[setId];
   const e = loadSetCacheStore()[setId];
-  if (e && Array.isArray(e.cards) && (Date.now() - e.ts) < SET_CACHE_TTL) {
+  if (e && Array.isArray(e.cards) && 'nameDe' in e && (Date.now() - e.ts) < SET_CACHE_TTL) {
     setCardsMem[setId] = e.cards;
     return e.cards;
   }
@@ -1898,16 +1929,25 @@ function fetchSetCards(setId) {
   if (setFetchInflight[setId]) return setFetchInflight[setId];
 
   const p = (async () => {
-    const r = await fetchWithTimeout(`https://api.tcgdex.net/v2/en/sets/${setId}`, {}, 8000);
+    const get = lang => fetchWithTimeout(`https://api.tcgdex.net/v2/${lang}/sets/${setId}`, {}, 8000);
+    // German names are a bonus: 404 = set has none ({}), network trouble = null
+    const deReq = get('de').then(r => r.ok ? r.json() : r.status === 404 ? {} : null).catch(() => null);
+    const r = await get('en');
     if (!r.ok) throw new Error('set fetch failed');
     const data = await r.json();
-    const cards = (Array.isArray(data.cards) ? data.cards : [])
-      .map(c => ({ localId: c.localId, name: c.name, image: c.image || null }));
+    const de = await deReq;
+    const deCards = Object.fromEntries((de?.cards || []).map(c => [c.localId, c]));
+    const cards = (Array.isArray(data.cards) ? data.cards : []).map(c => ({
+      localId: c.localId, name: c.name, nameDe: deCards[c.localId]?.name,
+      image: c.image || deCards[c.localId]?.image || null
+    }));
     if (!cards.length) throw new Error('empty set');
     setCardsMem[setId] = cards;
-    const store = loadSetCacheStore();
-    store[setId] = { ts: Date.now(), cards };
-    saveSetCacheStore(store);
+    if (de) {   // otherwise try again next session
+      const store = loadSetCacheStore();
+      store[setId] = { ts: Date.now(), cards, nameDe: de.name || null };
+      saveSetCacheStore(store);
+    }
     return cards;
   })();
 
@@ -1956,7 +1996,7 @@ async function openSetDetail(setId) {
   // Fast path: cache hit → render immediately, no spinner
   const cached = getCachedSet(setId);
   if (cached) {
-    renderSetDetailModal(modal, setName, setSerie, ownedNumbers, cached);
+    renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, cached);
     return;
   }
 
@@ -1974,7 +2014,7 @@ async function openSetDetail(setId) {
 
   try {
     const allCards = await fetchSetCards(setId);
-    renderSetDetailModal(modal, setName, setSerie, ownedNumbers, allCards);
+    renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, allCards);
   } catch (e) {
     const box = modal.querySelector('div[style*="text-align:center"]');
     if (box) box.innerHTML =
@@ -1982,8 +2022,8 @@ async function openSetDetail(setId) {
   }
 }
 
-// Render the set-detail grid (owned in colour, missing greyed) into the modal
-function renderSetDetailModal(modal, setName, setSerie, ownedNumbers, cards) {
+// Render the set as an album: 9 pockets per page, missing cards as shadows
+function renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, cards) {
   // Sort by card number (numeric where possible) — copy first, never mutate the cache
   const allCards = [...cards].sort((a, b) => {
     const an = parseInt(a.localId, 10), bn = parseInt(b.localId, 10);
@@ -1994,23 +2034,17 @@ function renderSetDetailModal(modal, setName, setSerie, ownedNumbers, cards) {
   const ownedCount = allCards.filter(c => ownedNumbers.has(String(c.localId).replace(/^0+/, ''))).length;
   const missingCount = allCards.length - ownedCount;
 
-  const gridHtml = allCards.map(c => {
-    const num = String(c.localId).replace(/^0+/, '');
-    const have = ownedNumbers.has(num);
-    const imgUrl = c.image ? c.image + '/low.webp' : null;
-    if (have && imgUrl) {
-      return `<div class="setdetail-card have">
-        <img src="${esc(imgUrl)}" alt="${esc(c.name)}" loading="lazy" onerror="this.parentElement.classList.add('noimg')">
-        <div class="setdetail-num">#${esc(c.localId)}</div>
-      </div>`;
-    }
-    return `<div class="setdetail-card missing" title="${esc(t('set.cardMissing', { name: c.name }))}">
-      <div class="setdetail-missing-inner">
-        <i class="ti ti-help-circle" aria-hidden="true"></i>
-        <span>#${esc(c.localId)}</span>
-      </div>
-    </div>`;
-  }).join('');
+  const wished = new Set(loadWishes().map(w => wishKey(w.setId, w.localId)));
+  const pockets = allCards.map((c, i) => {
+    const inner = `${esc(quizName(c))}${c.image ? `<img src="${esc(c.image)}/low.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="album-num">#${esc(c.localId)}</span>`;
+    if (ownedNumbers.has(String(c.localId).replace(/^0+/, ''))) return `<div class="album-card">${inner}</div>`;
+    const wish = wished.has(wishKey(setId, c.localId));
+    return `<button class="album-card missing ${wish ? 'wished' : ''}" data-i="${i}" aria-pressed="${wish}" aria-label="${esc(t('set.cardMissing', { name: quizName(c) }))}, ${esc(t('wish.title'))}">${inner}<span class="album-star"><i class="ti ti-star" aria-hidden="true"></i></span></button>`;
+  });
+  while (pockets.length % 9) pockets.push('<div class="album-card empty"></div>');
+  const n = pockets.length / 9;
+  const range = [...Array(n).keys()];
+  const firstOwned = allCards.findIndex(c => ownedNumbers.has(String(c.localId).replace(/^0+/, '')));
 
   modal.innerHTML = `
     <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
@@ -2022,10 +2056,124 @@ function renderSetDetailModal(modal, setName, setSerie, ownedNumbers, cards) {
         <span class="setstat missing"><i class="ti ti-help-circle" aria-hidden="true"></i> ${esc(t('set.missing', { n: missingCount }))}</span>
       </div>
     </div>
+    <div class="album" style="--n:${n}"><div class="album-track">
+      ${range.map(i => `<i class="album-stop" style="left:${i * 100 / n}%"></i>`).join('')}
+      <div class="album-stage">${range.map(i => `<div class="album-leaf" style="z-index:${n - i}">${pockets.slice(i * 9, i * 9 + 9).join('')}</div>`).join('')}</div>
+    </div></div>
+    <div class="album-nav">
+      <button aria-label="${esc(t('album.prev'))}"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+      <span aria-live="polite"></span>
+      <button aria-label="${esc(t('album.next'))}"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+    </div>
     <div class="setdetail-legend">${esc(t('set.legend'))}</div>
-    <div class="setdetail-grid">${gridHtml}</div>
-    <button class="btn-close-modal" style="margin-top:14px" onclick="closeModalDirect()">${esc(t('set.close'))}</button>
+    <button class="wish-btn" style="width:100%" onclick="openWishlist()"><i class="ti ti-star" aria-hidden="true"></i> ${esc(t('wish.title'))} <span class="wish-n"></span></button>
+    <button class="btn-close-modal" style="margin-top:10px" onclick="closeModalDirect()">${esc(t('set.close'))}</button>
   `;
+  updateWishCount();
+
+  const album = modal.querySelector('.album');
+  const [prev, next] = modal.querySelectorAll('.album-nav button');
+  const go = d => album.scrollTo({ left: (Math.round(album.scrollLeft / album.clientWidth) + d) * album.clientWidth, behavior: 'smooth' });
+  prev.onclick = () => go(-1);
+  next.onclick = () => go(1);
+  album.onscroll = () => turnAlbum(album);
+  album.onclick = e => {
+    const el = e.target.closest('.missing');
+    if (el) toggleWish(el, setId, setName, allCards[el.dataset.i]);
+  };
+  album.scrollLeft = Math.floor(Math.max(0, firstOwned) / 9) * album.clientWidth;
+  turnAlbum(album);
+}
+
+// Page turn: the scroll position rotates the top leaf around the spine, the next one lies below
+function turnAlbum(album) {
+  const leaves = album.querySelectorAll('.album-leaf');
+  let pos = Math.min(leaves.length - 1, Math.max(0, album.scrollLeft / album.clientWidth));
+  const page = Math.round(pos);
+  if (Math.abs(pos - page) < 0.01 || matchMedia('(prefers-reduced-motion:reduce)').matches) pos = page;
+  const top = Math.floor(pos);
+  leaves.forEach((leaf, i) => {
+    leaf.classList.toggle('show', i === top || i === top + 1);   // the rest stays unloaded
+    leaf.inert = i !== page;
+    leaf.style.transform = i === top && pos > top ? `perspective(1800px) rotateY(${-90 * (pos - top)}deg)` : '';
+  });
+  const nav = album.nextElementSibling, label = t('album.page', { a: page + 1, b: leaves.length });
+  if (nav.children[1].textContent !== label) nav.children[1].textContent = label;
+  nav.children[0].disabled = page === 0;
+  nav.children[2].disabled = page === leaves.length - 1;
+}
+
+// ═══════════════════════════════════════════════════════
+// WISHLIST — missing cards picked in the album
+// ═══════════════════════════════════════════════════════
+function loadWishes() {
+  try { return JSON.parse(localStorage.getItem('pokevault_wishlist')) || []; }
+  catch (e) { return []; }
+}
+function saveWishes(list) {
+  try { localStorage.setItem('pokevault_wishlist', JSON.stringify(list)); }
+  catch (e) { showToast(t('err.saveFull')); return false; }
+  updateWishCount();
+  return true;
+}
+function wishKey(setId, num) { return setId + '-' + String(num || '').replace(/^0+/, ''); }
+
+// Owned cards are only hidden, not deleted: undoing or removing a card brings the wish back
+function openWishes() {
+  const owned = new Set(collection.map(c => wishKey(c.setId, c.cardNumber)));
+  return loadWishes().filter(w => !owned.has(wishKey(w.setId, w.localId)));
+}
+function updateWishCount() {
+  const n = openWishes().length;
+  document.querySelectorAll('.wish-n').forEach(el => { el.textContent = n ? `(${n})` : ''; });
+}
+
+function toggleWish(el, setId, set, card) {
+  const key = wishKey(setId, card.localId), list = loadWishes();
+  const rest = list.filter(w => wishKey(w.setId, w.localId) !== key);
+  const on = rest.length === list.length;
+  if (on) rest.push({ ...card, setId, set, setDe: loadSetCacheStore()[setId]?.nameDe });
+  if (!saveWishes(rest)) return;
+  el.classList.toggle('wished', on);
+  el.setAttribute('aria-pressed', on);
+  if (on) playSound('found');
+  showToast(t(on ? 'wish.added' : 'wish.removed', { name: quizName(card) }));
+}
+
+function wishWhere(w) { return `${(LANG === 'de' && w.setDe) || w.set}, ${t('wish.no', { n: w.localId })}`; }
+function wishHeading() {
+  const name = getCollectorName();
+  return name ? t('wish.of', { name }) : t('wish.title');
+}
+
+function openWishlist() {
+  const list = openWishes();
+  document.getElementById('modalContent').innerHTML = `
+    <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="set-detail-head"><div class="set-detail-title">${esc(wishHeading())}</div></div>
+    <div class="setdetail-legend">${esc(t(list.length ? 'wish.sub' : 'wish.empty'))}</div>
+    ${list.map(w => `<div class="wish-row">
+      ${w.image ? `<img src="${esc(w.image)}/low.webp" alt="" loading="lazy">` : '<span class="wish-ph"></span>'}
+      <div class="wish-info"><strong>${esc(quizName(w))}</strong>${esc(wishWhere(w))}</div>
+      <button data-key="${esc(wishKey(w.setId, w.localId))}" onclick="removeWish(this.dataset.key)" aria-label="${esc(t('wish.remove', { name: quizName(w) }))}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+    </div>`).join('')}
+    <div class="modal-actions">
+      ${list.length ? `<button class="btn-confirm" onclick="shareWishes()"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('wish.share'))}</button>` : ''}
+      <button class="btn-close-modal" onclick="closeModalDirect()">${esc(t('set.close'))}</button>
+    </div>`;
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function removeWish(key) {
+  if (saveWishes(loadWishes().filter(w => wishKey(w.setId, w.localId) !== key))) openWishlist();
+}
+async function shareWishes() {
+  const text = wishHeading() + '\n\n' + openWishes().map(w => `• ${quizName(w)} (${wishWhere(w)})`).join('\n');
+  try {
+    if (navigator.share) { await navigator.share({ text }); return; }
+    await navigator.clipboard.writeText(text);
+    showToast(t('wish.copied'));
+  } catch (e) { /* share sheet closed */ }
 }
 
 function renderCollection() {
