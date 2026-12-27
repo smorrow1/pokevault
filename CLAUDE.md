@@ -69,6 +69,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_level` — höchstes erreichtes Trainer-Level (nur damit ein Aufstieg genau einmal gefeiert wird)
 - `pokevault_quiz` — `{xp, best, day, today}`: Quiz-XP gesamt, Rekord in Sternen, heute schon verdiente XP
 - `pokevault_arena` — Anzahl besiegter Arena-Trainer (immer der Reihe nach)
+- `pokevault_secret` — Szene mit dem geheimen Gegner schon gesehen
 - `pokevault_cups` — Anzahl gewonnener Turniere
 - `pokevault_look` — gewähltes Design (`blau`|`rot`|`neon`|`pixel`|`gold`)
 - `pokevault_favCard` — `uid` der Lieblingskarte auf der Trainer-Karte (Default = teuerste Karte)
@@ -174,7 +175,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v39)
+## Features (Stand v40)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -220,7 +221,9 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Arena** (im Karten-Duell, allein, ab 3 Pokémon-Karten): zehn Trainer aus `ARENA`, `duel.foe` ist der Index (fehlt bei zwei
   Spielern). Spieler 1 im Code ist dann der Computer: `duelBotMove()` denkt mit Wahrscheinlichkeit `skill`, sonst Zufall.
   Trainerkarten stehen mit Kampfdaten im Code (Set 151), eigene Namen, keine Figuren aus den Spielen (Rayene und Sönke auf Wunsch des Besitzers). Neue Trainer oder andere
-  `skill`-Werte mit `node tests/duel.js` prüfen (Siegquote je Trainer). Jeder erste Sieg gibt 50 XP. Neue Trainer nur hinten anhängen, sonst stimmt `pokevault_arena` nicht mehr.
+  `skill`-Werte mit `node tests/duel.js` prüfen (Siegquote je Trainer). Jeder erste Sieg gibt 50 XP. `pokevault_arena` ist eine Anzahl: Reihenfolge nicht ändern.
+  Der letzte (`secret`) ist geheim: Er taucht erst auf, wenn alle anderen besiegt sind und `playSecret()` lief. Vorher nirgends erwähnen.
+  Er startet mit Kraft-Vorsprung (`energy`), weil große KP durch die Schadensregel allein nicht stärker machen.
   Die Pixel-Bilder (`TRAINER_ART`, Base64-PNG) sind selbst gezeichnet, keine Grafiken aus den Spielen übernehmen.
 - **Spezialattacken**: `duelFx()` liest den englischen Kartentext und erkennt Gift, Brand, Schlaf, Lähmung, Verwirrung, Heilung,
   Schutz und Münzwurf, alles andere zählt nicht. Regeln nur in `duelUpkeep()` und `duelHit()` (ohne DOM, laufen im Test mit).
