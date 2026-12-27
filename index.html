@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v38 — Karten-Duell zeigt ×2 bei Schwäche -->
+<!-- PokéVault v39 — Rayene und Sönke in der Arena -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -663,7 +663,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .arena-dot i{display:block;width:100%;height:100%;background:no-repeat -35px -4px/128px auto;image-rendering:pixelated}
 .look-opt:disabled .arena-dot{opacity:1;background:#9AA6C4}
 .look-opt:disabled .arena-dot i{filter:brightness(0);opacity:0.45}
-@media (max-width:380px){.look-opt:has(.arena-dot){gap:7px;padding:8px}.arena-dot+span small{font-size:11px;white-space:nowrap}}
+@media (max-width:380px){.look-opt:has(.arena-dot){gap:7px;padding:8px}.arena-dot+span small{font-size:11px}}
 .duel-trainer{position:absolute;z-index:1;inset:calc(42px + env(safe-area-inset-top)) 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-right:38%;background:radial-gradient(ellipse 25% 11% at 31% 92%,rgba(0,0,0,0.28) 98%,transparent),repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,0.16) 0 9deg,transparent 9deg 18deg),var(--ty)}
 .duel-trainer img{height:96%;margin-bottom:6px;image-rendering:pixelated}
 .duel-menu-art{height:133px;margin:-6px auto -4px;image-rendering:pixelated}
@@ -1095,7 +1095,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v38';
+const APP_VERSION = 'v39';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -4856,7 +4856,7 @@ function renderDuelBanner() {
 }
 function duelName(i) { return i && duel?.foe != null ? ARENA[duel.foe].name : (!i && getCollectorName()) || t('duel.player', { n: i + 1 }); }
 
-// ── Arena: eight trainers played by the computer, each one unlocks the next ──
+// ── Arena: ten trainers played by the computer, each one unlocks the next ──
 // `say`: greeting, trainer wins, trainer loses. Cards from the set 151: [number, name, German name, HP, type, weakness, ...[attack, German attack, damage, cost, effects]]
 const ARENA = [
   { name: 'Finn', skill: 0.15, cards: [
@@ -4901,12 +4901,24 @@ const ARENA = [
     ['065', 'Alakazam ex', 'Simsala-ex', 310, 'Psychic', 'Darkness', ['Mind Jack', 'Gedankenstoß', 90, 2], ['Dimensional Hand', 'Dimensionshand', 120, 2]],
   ], say: { de: ['Buh! Hast du dich erschreckt?', 'Meine Geister haben es gewusst...', 'Oh! Das hat nicht mal mein Geist geahnt.'],
     en: ['Boo! Did I scare you?', 'My ghosts knew it all along...', 'Oh! Even my ghost did not see that coming.'] } },
-  { name: 'Vega', skill: 0.75, cards: [
+  { name: 'Vega', skill: 0.55, cards: [
     ['149', 'Dragonite', 'Dragoran', 180, 'Dragon', '', ['Dragon Pulse', 'Drachenpuls', 180, 2]],
     ['150', 'Mewtwo', 'Mewtu', 130, 'Psychic', 'Darkness', ['Reflective Barrier', 'Reflektive Barriere', 20, 2], ['Psyslash', 'Psy-Schlitzer', 130, 3]],
     ['003', 'Venusaur ex', 'Bisaflor-ex', 340, 'Grass', 'Fire', ['Dangerous Toxwhip', 'Gefährliche Giftranke', 150, 3, { st: 'confuse' }]],
-  ], say: { de: ['Du hast es bis zu mir geschafft. Zeig, was du kannst!', 'Ein großer Kampf! Trainiere weiter.', 'Unglaublich! Du bist der neue Champion!'],
-    en: ['You made it to me. Show me what you can do!', 'A great battle! Keep training.', 'Incredible! You are the new champion!'] } },
+  ], say: { de: ['Du hast es bis zu mir geschafft. Zeig, was du kannst!', 'Ein großer Kampf! Trainiere weiter.', 'Unglaublich! Aber jetzt warten noch zwei auf dich.'],
+    en: ['You made it to me. Show me what you can do!', 'A great battle! Keep training.', 'Incredible! But two more are waiting for you.'] } },
+  { name: 'Rayene', skill: 0.8, cards: [
+    ['022', 'Fearow', 'Ibitak', 90, 'Colorless', 'Lightning', ['Speed Dive', 'Tempohechtsprung', 50, 1]],
+    ['018', 'Pidgeot', 'Tauboss', 130, 'Colorless', 'Lightning', ['Flap', 'Flattern', 40, 1], ['Fly', 'Fliegen', 150, 3, { coin: [1, 'miss'] }]],
+    ['149', 'Dragonite', 'Dragoran', 180, 'Dragon', '', ['Dragon Pulse', 'Drachenpuls', 180, 2]],
+  ], say: { de: ['Mich hast du nicht erwartet, oder? Los geht’s!', 'Tja, an mir kommt so schnell keiner vorbei!', 'Stark gespielt! Du hast es richtig drauf.'],
+    en: ['You did not expect me, did you? Let us go!', 'Well, nobody gets past me that easily!', 'Well played! You really know your cards.'] } },
+  { name: 'Sönke', skill: 0.72, cards: [
+    ['009', 'Blastoise ex', 'Turtok-ex', 330, 'Water', 'Lightning', ['Twin Cannons', 'Zwillingsdüsen', 140, 2]],
+    ['059', 'Arcanine', 'Arkani', 150, 'Fire', 'Water', ['Torrid Torrent', 'Heiße Flut', 30, 1], ['Dynamite Fang', 'Dynamitfänge', 240, 4]],
+    ['068', 'Machamp', 'Machomei', 180, 'Fighting', 'Psychic', ['Mountain Chopping', 'Bergspalter', 100, 2]],
+  ], say: { de: ['Da bist du ja endlich! Die Pizza gibt es erst nach dem Kampf.', 'Gewonnen! Jetzt aber schnell, die Pizza wird kalt.', 'Wahnsinn! Du bist der neue Champion. Pizza für alle!'],
+    en: ['There you are! No pizza until after the fight.', 'I win! Now hurry, the pizza is getting cold.', 'Amazing! You are the new champion. Pizza for everyone!'] } },
 ];
 // Own pixel figures, 64 x 83 (generator: trainer.py in the project files)
 const TRAINER_ART = {
@@ -4918,6 +4930,8 @@ const TRAINER_ART = {
   Theo: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAAAcFCzYMyqbKTUuGjPkb2E5Iy+tQC1hHC7yVR61fDj/sC64dlD2h1l2ZWX/x2T/wjqGVU5uKiCaaVpwTC+tnZv058pVNjxWIy7Nnnz///96JBCOOzsWEx/gagDJe2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADrf582AAAAMHRSTlMA/////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAZxxISAAADUUlEQVR42p2YjZKqMAyFDRQolV0FUXTX3X3/t7wn6Y/oeKEhM1pKez7SNG3F3W7ViHabLMqoaTYRKMjoIwKUGPr4EN9RCoBI6QiErJSiJcgbPaCFE9C3bctuNPohQAn98SilAkBx7C0rWw9o8wHUcPiIAaw9HuVbEwIet5iIBcAMhlIuoX3Siw+wbC8wCBG8ABRxpAQIpc6BRDiyqI2myiROnCDypVzr9MGmqfEU7TxCKvqu8yUI+XpkUsvPnr6/OxiKaeJcVBBa//Cu+w6fftIks2wi063r6rru/DcAulnwgK+fXwB+f776ftLtB28BpNsRp9utS8YA5X409TNAD5u0GxKRB/wxoKENhwP1INwhv+P5zaaToe8Rxy9EsN96NkF6v9836zkQHL6NetkBCVMBAG2IIVWVdRQAzlYl6fWHgzMCGJ2aAL0AxtsNMRgPzhaliuAdAKAX/d4xgZQOONaZvjcAMUAxCNZXpYXMGZjo5RYp9BgzCAabSW2CPjsMABQFehc2AuA/3yq0gNK+ArIIPALuW1obALYKgCIXIA+zl8vlbGpEkW8EQAbBO1CI/nI+mypargtzBwCwT/oMFyj2TYDiyXIAvqc9iwkA4UyAFUJyIBBsWYkzZ5sPSN5aeXCMhtUDgkL0HI1SsmMNgAR81pf2LHoAynW9EF7M+HBaoWXlwYu+FoLVZOLDfeQx1kKVplEPkMU0v0O73EyMgLCY4p38VJbeRmw7QOSfn2YbwDtgLQBllQ2guHLDDAqgNjG9MjIRm3eVMiACmFDyJpkHCHKewgjARcqsVYDlVVNEncVVHa6wsEa7DJAzEbs46z8lB+wMVfB5u0wgf6bOVNbOfEHb3tlFgPRBp6gaD4cxsXybWwRIn/3+8AYw+rZVwF4sqZybAaRpaQzsgHNvAbUZWbziAslviTmAf58FAAjSuAxAFyLR+1mU1/AI4Ea3DOAu7EdyQO4+hoNGEBYBtFsGhIcs6ZnwHwDNe70FhL9rOPKymUSAVMbUTCt/HQFgzOl0ioBQiYCM/4OITmzXqwecfM0o3vpYMAwzwDAMpytp9ANbAvhaNiEqvCThhlzATBEAw6BygUwyAVwf9UzAPhm9q2sI9Kaa+8I1e9N6qT7bP7CBRnL7XxmaAAAAAElFTkSuQmCC',
   Alma: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAAAqG0wcFC1LLoNdPJp6T8A9Jm6ohOiBbKCig8prYXiumbDs9/v03OR8X7L25+WmqsG1UZHCqOYzKElPw/daZ39sXHSQqsH/mcLY+PYjIC5PO3YlGzmtob06MUgWEx/CO46OOzv/b7XJe2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABupwzyAAAAMHRSTlMA//////////////////////////////////////////////8AAAAAAAAAAAAAAAAKg6a4AAADd0lEQVR42u3Y65qaMBAGYGdIooCC2vVc99T7v8fOTE64KySh7b/maZV1/V6HnGBdLP63f9xQWvypOL6SZoOIu12Z4OLUDFL8vCsEYp6F8/k8K19JW4HkiwAMaW6wO3/+SZ6A3e6zBKC8emjARIHwDXAEFpzAV6AykD8RngMGsaAC8wwo6AHzDDAlBZhjv9nQAG7sY3tcFQHGArG1R1NYwbEn4Hq9buSxbUmoTMEYmGPbb67rt3cC3t/WVwukBRkoAioG+k0A2kwA1+stDoDQA5kA5VkQAACGAP2YBiTPAgO0AlsRfkkBUFVJwOXX2y0IQELLwofNzwBYaD98nl9KA0D/IlABEy4vwJQgBTgg7kQ0FB6ocgB3Cn8L4KEUAHIAdw4QAICmwb6nPsDGEQlgu6Xw1gMUJ6CVfBOENECPAkgegASkMwEnTHcCTeIt/wdbfsNBQMl7InEObCyQZoH7eM6fd16glrGc7GKOny+X1ALAbifQ8G2FAHI9sqfCr2RsSjZf10p5wT7X1IjI2FMeAd+JAtQ17Qo5AL+bLoYm9p4BVWut6WXIASSvoA6CUaCU1kJg4gJnAc1X49oLhn/yhKHZPTkZQgHsiGCYo8mlmKA8LQ/MKKDiZxaMtkDFRSgj6xMzCrDA/nbbe0AIwzv8FMB5V3Jd76V1nVaDLaI9vk6tKPlcbQtgYEmtCyXIcsIMgAQwPr/suhLAjxa0xuWXw3OgOyV8fR2fC9SJIsho3RwwPAf44RqODyMTdrhvy68lUP6ntDGBdwOeMqbl3XQIhJG8XA6H0wnHK5B3GbkkDQAqYSV9CJfDy8vhhOMzSXqqNqa9+bwFpASbnxLQrASgdeAHQXrRlmDSAAkyCWu9HwK2BL5RSwIkGLsMYl4AzQBmAG49PAF4O8oBFijT+RugFe/6ORXUEei6ISDC6ZBXAAOdtADYEg7S0gXovaS1ZsIDCjGxFmIB2sYfj1TIjwv2oiAxHZosBleCb+MFyN8X7hMfjpTthcSFRfKIMaXcESIdqqSA8laGtJUk50ZQfpkG0ENKNRxr5BCHv53+kyFITXNnoG+akCv5DgKb/m6B/t6UfnchQB8ruM8C6D7J9gHfMM7Kk4CDgzl5vsWR52IB442mOygUYmweEAoYAEVCvDml27w5QBQwHpV/i8ZxPrI3urO+istYAL8Bt4xC2MpKOskAAAAASUVORK5CYII=',
   Vega: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAACOHzwcFCzy9PUmNW6opb3m7PhnYny1jUEdHUgmKmJFFDVrHEH/yz1ncZHgonT/2m6wYW6hcmZkRkrpvZVwVjUjIC6apsTmNloWEx86W9COOzvJe2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABvd/PIAAAAMHRSTlMA/////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAxQR1VAAADe0lEQVR42u2YyZajMAxFCzMI20BSZKih+/+/s58kMwbMUJtatBY5tsO7yJIsEt7e/tuGGdiP1FSWdJph0jSla0lpmpvz+utZgjEspOvjgU0UKR3dhuGbE/Sfnw8AJBSH9WwMqGtEoqRD2wCgvNZ1B4D+GADxg9NiHAMxyg8QACioQ6iciqOAAgi28saG6QEAVwCuF7vdLrD2JgvmACCoRQ67ycoxANQfHx8Q8ydc2A8IDnQ3v4Q95LsJwYH75fJ8Pi/6eQ7wTL++Afj+Sp8nPegBbXuDvNgHYL0A7qMQMGFvKUgVTQHtCQDqUAF/BYCSPAooqFXCH3aAZGlXEKSO5WpqW8j/tKpXgBDiXVYPkhi1wahbEYCJ98gRAHGY6gWgWTa7AAUhFTNAyPJJAKJo8jhAY7gOyI3No0Wt3ay3+72VIgjGgIYJNgIg7eilbZrGcgxloF0e5WQwsdatA8IDAY3UQvZo24cMgpXU2CZzbhWg+rquoc+yzHJblwGv6fJ104HQya1jQNmR2BhQlry9CKDs9QKAhgGNLScWB1g21oNQ16zHrmVRv4wCkAREnRWQ1QqoeerEIwucsyZWBdSo3jVTDygweByrY9KbQD8GYM515IJFAMQZ5wAQTQGkp5M29B7RlirEjxK40McgAJThNwD6OBfA3AM9TnFAo7k6DehyhRhI4hkgtgtg3j1pphjCZ0JPUK1R6QGVWQegjphg0XQe0+LdCcjRThzrXwjU6aMAEPBMcgrIxzGwEsZc9DFAAkJOVn9i2KGUOQ/6o8kncUDigdBr7egsgCCL3idbAEYwJLchHVkAOF7n75M1APQCYIa1nefZAAhfrrpgen3i9SxmbgBkRwC+UYBjv92LC7sAWehCAAQvDgK0c+Dseu0BBwGdnPOWpl0rGoJgNpLABHQOriYGMIJG+hUXRkngWtBqDoBUS+gAIAkAPx79IsBiFMcx3AYsEKYOzAHpzwFbe1jaQQzwQlhy4FcDXoIwC0EiR4hU5YfhugszBxIcYjQV8jrmIe0FVGLck7gpeG1PPPa8vgmoRvrQQ0J/C4RqOQgaAhXzq6Oma6p+3GD5m54xdcFU71Un52nQyMOg6Sf6d0f9qGZ7MN3N31Q/AfRt2YTXU3rxLI/V8FfK2N7gthtmZnjFtXAYRsO6NzOfLVy+1FuWAUde43T2Mnmxfz2/UlcU/XOqAAAAAElFTkSuQmCC',
+  Rayene: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAAAsKDscFCxtaW2GUT+OJEDwvJLNmmxrH0OwZXEgGTS4cDqrhHr/yz1qUFVFFjbYlVD59unmNlq1jUH0z6qwqbFVMzT/2m46IhoWEx9KKhyOOzuKWhDomnhwVjXJe2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIkYVCAAAAMHRSTlMA/////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAZxxISAAAChElEQVR42u2Y7W6zMAyFGydAWwKlg7Huo3vv/y5f20n4aqU4QfsxaVZVEdTz6MQ4Tujh8NMBsE8NVQX5DFRzGNijr+vKZBKA1Bx5ADJQM8PkWYCQgswpTPLMLLK+7rqOcpBB4ASQ2COSCQjoOkxeQKSmIeiZUJOVDIAxLYYzkWrBGWiHsiwDYQmILw5voKRAE5SHAMClBa+vIAE4PZtAggMAXCkEAEMGbrcb6vGbCSgiucaIWiDAZIA8VBNAv2BoIUApVbpvJNAcwOmlAHV9/0DAx/tVtW5FMaBpxA4mgLXtCvCiJYBhzkEAHMBNIWoBSD8s9GtA/DEgYBzvdxL/I8D9PnoAP0UshDigGS1a+KQPGhjrxkyFcJUA8PejtSj/tKQ3pmqCg4FmEANUTGh9oN40vpaHYbBW9BgBRu1CjbRDzYDSgmQtAOgAUMBpgaC3NgowDqB8ADPZAaXExvuBN6BmArjdRQignoMEpZYWuJb1mSLuAJYTUEprusOVqB0uoufUzQSfTLIlAoDP/dKBu+XzAnG9Woe/oXP182wEgGd6FIoBz/WLXOzS+6mATP8UJAE44aoOeQyLqowDQsmsahkEgHmWjwCHiLQC8FOHpwDRxh4E28chPl7AtvhSAY5Ai17tIJyp955XkQA4AOmxeX+/zdGnESy33u++77++eh/npFOa9fpcABHWKbikvvfAxYe/OCaflU+noiiOR5gu/gC/H1DsByQSUHYiFcogFxBUeUn4A/wEoEgGcBvygOk6RU/7NDY07m60zaU1NdaEU7Y/4l2SANM5Y32drF8fFCAFoPYAFmeD9VFFSoB5Q4LtSAZopoDtKJEAjyPx/4j+DeNxtIn/QAAvt3BsZnQAAAAASUVORK5CYII=',
+  Sönke: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAAAbFSw3OVMlJTofIDB1eH9pZ26xj4329e5lW2D5zbD52ruEVEOun5vZsEggHDjGzNr268o9a+DLnXArJ0ZnVVTYMyqnjHewqbG1dD+4Zi6aYjLpyY4WEx8/dLj/2UqoRDxaWlnyt5oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARX+CqAAAAMHRSTlMA/////////////////////////////////////////////wAAAAAAAAAAAAAAAAA3bSoeAAACeklEQVR42u2Y23abMBBFfUSRDNiR05rUlyZx8v8f2RlJCEEcGClPzep5YDHA2Ywug4DN5r++uxBUbP8VVIaIdtIOhf5zUAGB/Luo83mXTcBuphJAE1UEQNN1bVCDAIB4ZLFL/K1pPABbr9MJEkA7agRoJwGAE7her2TmrWkCQP900usA8j+w/NaYIkBVVQ9+mwJeXwUA8hNg+/xCd3953hLAEXIAJgDaDwBRE2BM1z1QDxKAt4UA1nvoxACQDyNA8+DiRW7kTiROomsvbhZdwhh4gEtAAuBmtO3tdjPRv8HppGl8jBYBmOAVr4bzd8ZoCJ+KUz8f4RKbHFroRT8f+eqxfrlnjASAulZAALggbZbIXytlrQPYuo4EcLPWnyfe7wDGAShwBFRvb8SoIPITgPO1AcAEsmIdMPiVPRKh0Q7gW4GaCZXCmt8DDsdj02h9PNTsJ/EpejyoRUC8/wzAB+qxMcsDGGTVABic4ZQ8AS/OQKWCyD8BKCEg9avDsAzNARB1AAF+BMkBkwQKAFN/GUAlo/UBAKy3YBmwAVM+e5njSe6k6k8BmzuVjMep9vtqAXAv78cnVgpQeYCnrwL2c30dkNkH/Vy5gM71QefU953p43SA94/xUif+YfVu4ULoAwwZYBnwO6o3buEzUDPAYgkkACL4hcc5YL3dWovlEkpl/LrDuzaR/LtleBXRemT4Ksl72yYAl1VaYkUARsS9fx+QRSBXvC8KAdFU1IbvCsggpINQCkg8KAIkFTiNhADwF/NQ2oALcgDOHwFNGskA/voEkPcvZXQMgMy/MTNHNiBJYA6QfuhgYpjH64BtFO7FGQTcj/N/gS014C+f0DfuYtjOtAAAAABJRU5ErkJggg==',
 };
 const trainerArt = foe => `data:image/png;base64,${TRAINER_ART[ARENA[foe].name]}`;
 // Trainers beaten so far, always in order
