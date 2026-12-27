@@ -58,6 +58,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_challengeStart` — Anker-Timestamp (Montag) der Wochen-Challenges
 - `pokevault_challengesDone` — `{absoluteWeek: ts}` erledigte Challenges
 - `pokevault_setCache` — gecachte TCGdex-Set-Kartenlisten (TTL 7 Tage, getrimmt)
+- `pokevault_wishlist` — Wunschliste: Array `{setId, set, setDe, localId, name, nameDe, image}`
 - `pokevault_autoCapture` — Auto-Auslöser an/aus (`'0'` = aus)
 - `pokevault_playHubCollapsed` — „Spielen"-Bereich ein-/ausgeklappt
 - `pokevault_lastBackup` — Timestamp des letzten Backups
@@ -166,7 +167,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v33)
+## Features (Stand v34)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -178,8 +179,11 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Sammlung**: Suche, Mehrfach-Filter (Seltenheit/Wert/Set, einklappbares Panel mit
   Badge), Sortierung, **3 Ansichten** (Kacheln / kompakte Liste / nach Set gruppiert),
   **Alphabet-Sprungleiste** (bei Namens-Sortierung + >20 Karten).
-- **Set-Fortschritt**: horizontale Karten "X/Y", anklickbar → Detail zeigt welche Karten
-  man HAT (farbig) vs. FEHLEN (ausgegraut mit "?"). Lädt volle Set-Liste von TCGdex.
+- **Sammelalben** (Set-Karten „X/Y" in „Spielen", `openSetDetail()`): jedes Set ist ein Album mit 9 Fächern pro Seite,
+  fehlende Karten als Schatten. Geblättert wird per nativem Scrollen: leere `.album-stop` als Snap-Punkte, `.album-stage`
+  ist `sticky`, `turnAlbum()` dreht nur das oberste Blatt. Blätter nicht per JS verschieben (ruckelt auf iOS).
+- **Wunschliste**: Tipp auf eine Schattenkarte. `openWishes()` blendet vorhandene Karten nur aus, gelöscht wird nichts,
+  so bleibt „Rückgängig" richtig. Verschicken als Text über das Teilen-Menü, Karten- und Set-Namen auf Deutsch.
 - **„Spielen"-Bereich**: ein gemeinsamer, einklappbarer Block, der Challenge der Woche +
   Set-Fortschritt + Erfolge bündelt (hält die Startseite aufgeräumt).
 - **Achievements**: 18 Abzeichen mit **Fortschrittsbalken**, antippbarer Detail-Ansicht,
@@ -255,7 +259,6 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 
 ## Mögliche nächste Schritte (vom Nutzer/Strategie genannt, NICHT umgesetzt)
 
-- **Wunschliste** für fehlende Karten (direkt aus der Set-Detail-Ansicht heraus).
 - **Preishistorie** über Zeit (bräuchte eigenes Backend mit Speicherung).
 - Tägliche Scan-Streak (falls Achievements gut ankommen).
 - **Cardmarket-API direkt** statt TCGdex (genauere/vollständigere Preise, braucht aber
