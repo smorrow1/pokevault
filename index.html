@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v39 — Rayene und Sönke in der Arena -->
+<!-- PokéVault v40 — Geheimer Endgegner in der Arena -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -225,6 +225,14 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .evo-ring{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;margin:-60%;border:10px solid #FFE27A;border-radius:50%;opacity:0}
 .evo-spark{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#FFE27A;opacity:0}
 .evo-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.secret-dark{position:absolute;inset:0;background:#05060C;opacity:0}
+.secret-cast{position:absolute;left:50%;top:42%;width:min(92vw,440px);transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(5,1fr);gap:14px 4px}
+.secret-cast img,.secret-fig img{width:100%;image-rendering:pixelated}
+.secret-fig{position:absolute;left:50%;top:44%;width:min(78vw,44vh);aspect-ratio:64/83;transform:translate(-50%,-50%)}
+.secret-fig img{position:absolute;inset:0;opacity:0}
+.secret-boy{clip-path:inset(0 39.06% 0 0);filter:brightness(0) drop-shadow(0 0 5px #8FA8FF)}
+.secret-boy.seen{filter:none}
+.secret-cat{clip-path:inset(0 0 0 60.94%)}
 .evo-skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,0.18);color:#fff;font-size:20px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #videoWrap.busy .cam-cardback,#videoWrap.busy .cam-hint,#videoWrap.busy #video,#videoWrap.busy .cam-status{display:none}
 #videoWrap.busy .btn-shutter,#videoWrap.busy .cam-auto-toggle{visibility:hidden}
@@ -1095,7 +1103,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v39';
+const APP_VERSION = 'v40';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1145,6 +1153,7 @@ const STRINGS = {
     'quiz.next': 'Weiter', 'quiz.result': 'Ergebnis', 'quiz.score': '{s} von {m}', 'quiz.stars': 'Sterne', 'quiz.record': 'Neuer Rekord!',
     'quiz.xp': '+{n} XP', 'quiz.cap': 'Quiz-XP für heute sind voll. Morgen gibt es neue!', 'quiz.again': 'Nochmal spielen',
     'quiz.loadErr': 'Die Kartenbilder konnten nicht geladen werden. Bist du online?',
+    'secret.title': 'Geheimer Gegner', 'secret.won': 'Alle zehn Trainer sind besiegt! Die ganze Arena jubelt dir zu!', 'secret.dark': 'Moment mal … Wer hat das Licht ausgemacht?', 'secret.cat': 'Miau! Eine Katze? Wem gehört die denn?', 'secret.who': '???: „Sie gehört zu mir. Wir haben dir die ganze Zeit zugesehen.“', 'secret.is': 'Es ist {name}, der geheime Champion! Er fordert dich heraus!',
     'duel.title': 'Karten-Duell', 'duel.play': 'Zu zweit oder allein in der Arena', 'duel.two': 'Zu zweit spielen', 'duel.twoLocked': 'Zu zweit: noch {n} Karten sammeln', 'duel.arena': 'Arena: allein gegen Trainer', 'duel.medals': '{n} von {m} Orden', 'duel.beaten': 'Orden gewonnen', 'duel.challenge': 'Fordere {name} heraus!', 'duel.medal': 'Orden gewonnen! +{n} XP', 'duel.champion': 'Du hast die ganze Arena besiegt!', 'duel.more': 'Weiter', 'duel.locked2': 'Gesperrt', 'duel.cup': 'Turnier starten', 'duel.cupPick': 'Turnier: Wähle 3 Karten', 'duel.cupWon': 'Turniersieg!', 'duel.cupNew': 'Neues Turnier', 'duel.cupQuit': 'Turnier beenden', 'duel.cupStopQ': 'Turnier beenden?', 'duel.cupNext': 'Als Nächstes: {round} gegen {name}. Deine Karten sind wieder fit!',
     'duel.round0': 'Viertelfinale', 'duel.round1': 'Halbfinale', 'duel.round2': 'Finale', 'lvl.arena': 'Orden in der Arena',
     'duel.st.poison': 'Gift', 'duel.st.burn': 'Verbrannt', 'duel.st.sleep': 'Schläft', 'duel.st.stun': 'Gelähmt', 'duel.st.confuse': 'Verwirrt', 'duel.st.heal': 'Heilung', 'duel.st.guard': 'Schutz', 'duel.st.coin': 'Münzwurf', 'duel.legend': 'Spezialattacken',
@@ -1271,6 +1280,7 @@ const STRINGS = {
     'quiz.next': 'Next', 'quiz.result': 'Result', 'quiz.score': '{s} of {m}', 'quiz.stars': 'stars', 'quiz.record': 'New record!',
     'quiz.xp': '+{n} XP', 'quiz.cap': 'No more quiz XP today. Come back tomorrow!', 'quiz.again': 'Play again',
     'quiz.loadErr': 'Could not load the card pictures. Are you online?',
+    'secret.title': 'Secret opponent', 'secret.won': 'You beat all ten trainers! The whole arena cheers for you!', 'secret.dark': 'Wait a moment … Who turned off the lights?', 'secret.cat': 'Meow! A cat? Whose cat is that?', 'secret.who': '???: “She is with me. We have been watching you all along.”', 'secret.is': 'It is {name}, the secret champion! He challenges you!',
     'duel.title': 'Card duel', 'duel.play': 'With a friend or solo in the arena', 'duel.two': 'Two players', 'duel.twoLocked': 'Two players: collect {n} more cards', 'duel.arena': 'Arena: solo against trainers', 'duel.medals': '{n} of {m} medals', 'duel.beaten': 'Medal won', 'duel.challenge': 'Challenge {name}!', 'duel.medal': 'You won a medal! +{n} XP', 'duel.champion': 'You beat the whole arena!', 'duel.more': 'Continue', 'duel.locked2': 'Locked', 'duel.cup': 'Start a tournament', 'duel.cupPick': 'Tournament: pick 3 cards', 'duel.cupWon': 'You win the cup!', 'duel.cupNew': 'New tournament', 'duel.cupQuit': 'Leave tournament', 'duel.cupStopQ': 'Leave the tournament?', 'duel.cupNext': 'Next: {round} against {name}. Your cards are fit again!',
     'duel.round0': 'Quarterfinal', 'duel.round1': 'Semifinal', 'duel.round2': 'Final', 'lvl.arena': 'Medal in the arena',
     'duel.st.poison': 'Poison', 'duel.st.burn': 'Burned', 'duel.st.sleep': 'Asleep', 'duel.st.stun': 'Paralyzed', 'duel.st.confuse': 'Confused', 'duel.st.heal': 'Healing', 'duel.st.guard': 'Shield', 'duel.st.coin': 'Coin flip', 'duel.legend': 'Special attacks',
@@ -1477,7 +1487,7 @@ function save() {
 // ═══════════════════════════════════════════════════════
 // Play state that travels with a backup. The API key is left out on purpose
 // (backup files get shared around).
-const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist', 'pokevault_arena', 'pokevault_cups'];
+const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz', 'pokevault_look', 'pokevault_favCard', 'pokevault_sound', 'pokevault_wishlist', 'pokevault_arena', 'pokevault_secret', 'pokevault_cups'];
 
 function exportCollection() {
   if (!collection.length) { showToast(t('toast.collEmpty')); return; }
@@ -4087,6 +4097,7 @@ function runNextCelebration() {
   if ($('videoWrap').style.display === 'flex') { setTimeout(runNextCelebration, 1000); return; }   // not over the camera
   celebrationActive = true;
   const c = celebrationQueue.shift();
+  if (c.secret) { playSecret().catch(() => {}).then(runNextCelebration); return; }
   if (c.evo) { c.evo.then(playEvolution).catch(() => {}).then(runNextCelebration); return; }
   if (navigator.vibrate) navigator.vibrate([30, 50, 30, 50, 60]);
   playSound('level');
@@ -4320,19 +4331,25 @@ async function watchEvolution(btn, uid) {
 
 const EVO_MS = 3000;   // length of the 'evolve' music
 async function playEvolution({ cards, pics }) {
+  await playScene(t('evo.title'), cards.at(-1).types?.[0], `<div class="evo-stage"><div class="evo-ring"></div>${'<div class="evo-spark"></div>'.repeat(16)}<div>${cards.map(() =>
+      '<div class="evo-card"><i class="ti ti-pokeball" aria-hidden="true"></i><div class="evo-glow"></div></div>').join('')}</div></div>`, el => {
+    const slots = [...el.querySelectorAll('.evo-card')];
+    slots.forEach((s, i) => { if (pics[i]) s.firstElementChild.replaceWith(pics[i]); });
+    return runEvolution(el, slots, cards.map(quizName));
+  });
+}
+// Full-screen scene with a skip button. run(el) has to stop when el is no longer connected.
+async function playScene(label, type, html, run) {
   const el = document.createElement('div');
   el.className = 'evo';
-  el.dataset.type = cards.at(-1).types?.[0] || '';
+  el.dataset.type = type || '';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
-  el.setAttribute('aria-label', t('evo.title'));
+  el.setAttribute('aria-label', label);
   el.innerHTML = `<div class="evo-rays"></div>
-    <div class="evo-stage"><div class="evo-ring"></div>${'<div class="evo-spark"></div>'.repeat(16)}<div>${cards.map(() =>
-      '<div class="evo-card"><i class="ti ti-pokeball" aria-hidden="true"></i><div class="evo-glow"></div></div>').join('')}</div></div>
+    ${html}
     <div class="evo-flash"></div>
     <button class="evo-skip" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>`;
-  const slots = [...el.querySelectorAll('.evo-card')];
-  slots.forEach((s, i) => { if (pics[i]) s.firstElementChild.replaceWith(pics[i]); });
   const overflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
   document.body.appendChild(el);
@@ -4340,9 +4357,9 @@ async function playEvolution({ cards, pics }) {
   skip.focus();
   const skipped = new Promise(r => { skip.onclick = () => { sfx.pause(); r(); }; });
   try {
-    await Promise.race([runEvolution(el, slots, cards.map(quizName)), skipped]);
+    await Promise.race([run(el), skipped]);
   } finally {
-    el.remove();   // also tells runEvolution() to stop
+    el.remove();   // also tells run() to stop
     hideSay();
     document.body.style.overflow = overflow;
   }
@@ -4857,6 +4874,7 @@ function renderDuelBanner() {
 function duelName(i) { return i && duel?.foe != null ? ARENA[duel.foe].name : (!i && getCollectorName()) || t('duel.player', { n: i + 1 }); }
 
 // ── Arena: ten trainers played by the computer, each one unlocks the next ──
+// `secret`: last one, stays out of sight until all others are beaten and playSecret() has introduced it.
 // `say`: greeting, trainer wins, trainer loses. Cards from the set 151: [number, name, German name, HP, type, weakness, ...[attack, German attack, damage, cost, effects]]
 const ARENA = [
   { name: 'Finn', skill: 0.15, cards: [
@@ -4919,6 +4937,12 @@ const ARENA = [
     ['068', 'Machamp', 'Machomei', 180, 'Fighting', 'Psychic', ['Mountain Chopping', 'Bergspalter', 100, 2]],
   ], say: { de: ['Da bist du ja endlich! Die Pizza gibt es erst nach dem Kampf.', 'Gewonnen! Jetzt aber schnell, die Pizza wird kalt.', 'Wahnsinn! Du bist der neue Champion. Pizza für alle!'],
     en: ['There you are! No pizza until after the fight.', 'I win! Now hurry, the pizza is getting cold.', 'Amazing! You are the new champion. Pizza for everyone!'] } },
+  { name: 'Oskorov', secret: true, skill: 0.95, cards: [
+    ['149', 'Dragonite', 'Dragoran', 180, 'Dragon', '', ['Dragon Pulse', 'Drachenpuls', 180, 2]],
+    ['150', 'Mewtwo', 'Mewtu', 130, 'Psychic', 'Darkness', ['Reflective Barrier', 'Reflektive Barriere', 20, 2], ['Psyslash', 'Psy-Schlitzer', 130, 3]],
+    ['068', 'Machamp', 'Machomei', 180, 'Fighting', 'Psychic', ['Mountain Chopping', 'Bergspalter', 100, 2]],
+  ], say: { de: ['Meine Katze sagt, du bist gut. Zeig es mir!', 'Miau! Das heißt: Versuch es gleich nochmal!', 'Unfassbar! Du hast den geheimen Champion besiegt!'],
+    en: ['My cat says you are good. Show me!', 'Meow! That means: try again!', 'Unbelievable! You beat the secret champion!'] } },
 ];
 // Own pixel figures, 64 x 83 (generator: trainer.py in the project files)
 const TRAINER_ART = {
@@ -4932,6 +4956,7 @@ const TRAINER_ART = {
   Vega: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAACOHzwcFCzy9PUmNW6opb3m7PhnYny1jUEdHUgmKmJFFDVrHEH/yz1ncZHgonT/2m6wYW6hcmZkRkrpvZVwVjUjIC6apsTmNloWEx86W9COOzvJe2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABvd/PIAAAAMHRSTlMA/////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAxQR1VAAADe0lEQVR42u2YyZajMAxFCzMI20BSZKih+/+/s58kMwbMUJtatBY5tsO7yJIsEt7e/tuGGdiP1FSWdJph0jSla0lpmpvz+utZgjEspOvjgU0UKR3dhuGbE/Sfnw8AJBSH9WwMqGtEoqRD2wCgvNZ1B4D+GADxg9NiHAMxyg8QACioQ6iciqOAAgi28saG6QEAVwCuF7vdLrD2JgvmACCoRQ67ycoxANQfHx8Q8ydc2A8IDnQ3v4Q95LsJwYH75fJ8Pi/6eQ7wTL++Afj+Sp8nPegBbXuDvNgHYL0A7qMQMGFvKUgVTQHtCQDqUAF/BYCSPAooqFXCH3aAZGlXEKSO5WpqW8j/tKpXgBDiXVYPkhi1wahbEYCJ98gRAHGY6gWgWTa7AAUhFTNAyPJJAKJo8jhAY7gOyI3No0Wt3ay3+72VIgjGgIYJNgIg7eilbZrGcgxloF0e5WQwsdatA8IDAY3UQvZo24cMgpXU2CZzbhWg+rquoc+yzHJblwGv6fJ104HQya1jQNmR2BhQlry9CKDs9QKAhgGNLScWB1g21oNQ16zHrmVRv4wCkAREnRWQ1QqoeerEIwucsyZWBdSo3jVTDygweByrY9KbQD8GYM515IJFAMQZ5wAQTQGkp5M29B7RlirEjxK40McgAJThNwD6OBfA3AM9TnFAo7k6DehyhRhI4hkgtgtg3j1pphjCZ0JPUK1R6QGVWQegjphg0XQe0+LdCcjRThzrXwjU6aMAEPBMcgrIxzGwEsZc9DFAAkJOVn9i2KGUOQ/6o8kncUDigdBr7egsgCCL3idbAEYwJLchHVkAOF7n75M1APQCYIa1nefZAAhfrrpgen3i9SxmbgBkRwC+UYBjv92LC7sAWehCAAQvDgK0c+Dseu0BBwGdnPOWpl0rGoJgNpLABHQOriYGMIJG+hUXRkngWtBqDoBUS+gAIAkAPx79IsBiFMcx3AYsEKYOzAHpzwFbe1jaQQzwQlhy4FcDXoIwC0EiR4hU5YfhugszBxIcYjQV8jrmIe0FVGLck7gpeG1PPPa8vgmoRvrQQ0J/C4RqOQgaAhXzq6Oma6p+3GD5m54xdcFU71Un52nQyMOg6Sf6d0f9qGZ7MN3N31Q/AfRt2YTXU3rxLI/V8FfK2N7gthtmZnjFtXAYRsO6NzOfLVy+1FuWAUde43T2Mnmxfz2/UlcU/XOqAAAAAElFTkSuQmCC',
   Rayene: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAAAsKDscFCxtaW2GUT+OJEDwvJLNmmxrH0OwZXEgGTS4cDqrhHr/yz1qUFVFFjbYlVD59unmNlq1jUH0z6qwqbFVMzT/2m46IhoWEx9KKhyOOzuKWhDomnhwVjXJe2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIkYVCAAAAMHRSTlMA/////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAZxxISAAAChElEQVR42u2Y7W6zMAyFGydAWwKlg7Huo3vv/y5f20n4aqU4QfsxaVZVEdTz6MQ4Tujh8NMBsE8NVQX5DFRzGNijr+vKZBKA1Bx5ADJQM8PkWYCQgswpTPLMLLK+7rqOcpBB4ASQ2COSCQjoOkxeQKSmIeiZUJOVDIAxLYYzkWrBGWiHsiwDYQmILw5voKRAE5SHAMClBa+vIAE4PZtAggMAXCkEAEMGbrcb6vGbCSgiucaIWiDAZIA8VBNAv2BoIUApVbpvJNAcwOmlAHV9/0DAx/tVtW5FMaBpxA4mgLXtCvCiJYBhzkEAHMBNIWoBSD8s9GtA/DEgYBzvdxL/I8D9PnoAP0UshDigGS1a+KQPGhjrxkyFcJUA8PejtSj/tKQ3pmqCg4FmEANUTGh9oN40vpaHYbBW9BgBRu1CjbRDzYDSgmQtAOgAUMBpgaC3NgowDqB8ADPZAaXExvuBN6BmArjdRQignoMEpZYWuJb1mSLuAJYTUEprusOVqB0uoufUzQSfTLIlAoDP/dKBu+XzAnG9Woe/oXP182wEgGd6FIoBz/WLXOzS+6mATP8UJAE44aoOeQyLqowDQsmsahkEgHmWjwCHiLQC8FOHpwDRxh4E28chPl7AtvhSAY5Ai17tIJyp955XkQA4AOmxeX+/zdGnESy33u++77++eh/npFOa9fpcABHWKbikvvfAxYe/OCaflU+noiiOR5gu/gC/H1DsByQSUHYiFcogFxBUeUn4A/wEoEgGcBvygOk6RU/7NDY07m60zaU1NdaEU7Y/4l2SANM5Y32drF8fFCAFoPYAFmeD9VFFSoB5Q4LtSAZopoDtKJEAjyPx/4j+DeNxtIn/QAAvt3BsZnQAAAAASUVORK5CYII=',
   Sönke: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAAAbFSw3OVMlJTofIDB1eH9pZ26xj4329e5lW2D5zbD52ruEVEOun5vZsEggHDjGzNr268o9a+DLnXArJ0ZnVVTYMyqnjHewqbG1dD+4Zi6aYjLpyY4WEx8/dLj/2UqoRDxaWlnyt5oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARX+CqAAAAMHRSTlMA/////////////////////////////////////////////wAAAAAAAAAAAAAAAAA3bSoeAAACeklEQVR42u2Y23abMBBFfUSRDNiR05rUlyZx8v8f2RlJCEEcGClPzep5YDHA2Ywug4DN5r++uxBUbP8VVIaIdtIOhf5zUAGB/Luo83mXTcBuphJAE1UEQNN1bVCDAIB4ZLFL/K1pPABbr9MJEkA7agRoJwGAE7her2TmrWkCQP900usA8j+w/NaYIkBVVQ9+mwJeXwUA8hNg+/xCd3953hLAEXIAJgDaDwBRE2BM1z1QDxKAt4UA1nvoxACQDyNA8+DiRW7kTiROomsvbhZdwhh4gEtAAuBmtO3tdjPRv8HppGl8jBYBmOAVr4bzd8ZoCJ+KUz8f4RKbHFroRT8f+eqxfrlnjASAulZAALggbZbIXytlrQPYuo4EcLPWnyfe7wDGAShwBFRvb8SoIPITgPO1AcAEsmIdMPiVPRKh0Q7gW4GaCZXCmt8DDsdj02h9PNTsJ/EpejyoRUC8/wzAB+qxMcsDGGTVABic4ZQ8AS/OQKWCyD8BKCEg9avDsAzNARB1AAF+BMkBkwQKAFN/GUAlo/UBAKy3YBmwAVM+e5njSe6k6k8BmzuVjMep9vtqAXAv78cnVgpQeYCnrwL2c30dkNkH/Vy5gM71QefU953p43SA94/xUif+YfVu4ULoAwwZYBnwO6o3buEzUDPAYgkkACL4hcc5YL3dWovlEkpl/LrDuzaR/LtleBXRemT4Ksl72yYAl1VaYkUARsS9fx+QRSBXvC8KAdFU1IbvCsggpINQCkg8KAIkFTiNhADwF/NQ2oALcgDOHwFNGskA/voEkPcvZXQMgMy/MTNHNiBJYA6QfuhgYpjH64BtFO7FGQTcj/N/gS014C+f0DfuYtjOtAAAAABJRU5ErkJggg==',
+  Oskorov: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAAAcFCz49u4famavk4ghTVxqZ3CxqbeMknpoU1OkdVGbeVnZrmL5z65ilosjJC6uspn73L7Ji07kxYhUYYxEQExuV2DrvIgbMUWOOzsWEx9DND9cf6gvLlOKalq302rliorjoWLypYplRkPJe2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABtJALGAAAAMHRSTlMA////////////////////////////////////////////////AAAAAAAAAAAAAAA8mtfdAAADFklEQVR42u3Y2XabMBAGYI8QyMjGhJbNcdomad//GTszWpBs5IPoRW8yJ1Hw8n8RAwIfHw5f9VVflSpwtTf+3dUuwsU1DSfYl9fn81nTT75A+bP2wPmUKXD+bPM7AZP1w78DeQIDGLKDxjEXOEWV3wOTG0c37ABGrKZxwx6ga7RuqPCPHLMBzLdUZvwPwNghIF7fMPz2Klopx0ygkxZoLCAzASm7rsUGIkCjBSATCHrAAmRMA69jn3wM/+CvlJ+AYcjbD8AuNFeMX+1/l7mNwEjTCCFMDrLzJnO9Xm3/OtnkC8G8oevyp0Ap92939ICOhAEWAbLSl35m4MeFbk6MZZwHl/LCgCQAC4Ld2ZS/oNDPNO25L0goIQOgfFGWBQlzQXkcyrHbCnCegWLGfEGPsMpxI2DyBuCyAAp5eQ/glt2AvHxhBeGEcosAQd4AohdFafKbAZt3+9DzM9vyBygvPl/0JOCStsC2Ho70Vtt3OwWewdYPW9Ch4A6cFfqN/XNLeBxnD7AQARAtubU8nrEBQOkQALmkQGtYvZZGgBECQNb24ydMKwC+gS7kvAYKfyj6MgRkXeORmWBaBXAnmgZ3IxL6oAXSCBPG1wFuQydj4REQ0wfm1wHJF585bEMM1ATo6SMB2CtwAIQnIdQ154Wm+g3JW8pcRrUAwuSZUApS1+RhCOPDEABC/GoFjyoJHODlZeACHqsqAloG2jadJ+B4PGLOb/hXFE///V0ItQtAQSnxU6ifLr+6Su+AYwCwYIqfBTy1NwBxE2j2orrVFX9yqB8FjD0BtDmKlbSAXAWOSQDPYAckp/AEALEA6Sm4FuDrcA9MIVDbGdwLwcG7P44RcKqf7kIC0Np38UTRBOBOYLPpT4SlBX4fVgDADL6BlxDYTSuA0FuAQZizBex5g9vDAghXFXUP1gDxAAgF4UsLUN3kA+DfFAF25YhIqCp1q+s0oGAJWEDRcuYlrQSvqFs6fwewwItZuIFW9ONXHFD5wpfV8siu/mU5q/U7NnzzBfeP3AWBmeT9HtYBiG/Kzz4uRF/fbPwu5y9xiz2VfwuiAwAAAABJRU5ErkJggg==',
 };
 const trainerArt = foe => `data:image/png;base64,${TRAINER_ART[ARENA[foe].name]}`;
 // Trainers beaten so far, always in order
@@ -4942,27 +4967,66 @@ function arenaTeam(foe) {
     duel: { hp, types: [type], weak: [weak], atks: atks.map(([n, de, dmg, cost, fx]) => ({ n, de, dmg, cost, ...fx })) },
   }));
 }
+const ARENA_OPEN = ARENA.filter(a => !a.secret).length;
+function secretSeen() { return arenaWins() > ARENA_OPEN || !!localStorage.getItem('pokevault_secret'); }
 function openDuelHome() {
-  const wins = arenaWins(), cups = duelCups(), missing = 6 - duelPool().length;
+  if (arenaWins() === ARENA_OPEN && !secretSeen()) {   // first the scene, after a level-up popup if there is one
+    if (!celebrationQueue.some(c => c.secret)) celebrationQueue.push({ secret: true });
+    if (!celebrationActive) runNextCelebration();
+    return;
+  }
+  const foes = ARENA.filter(a => !a.secret || (arenaWins() >= ARENA_OPEN && secretSeen())), wins = arenaWins(), cups = duelCups(), missing = 6 - duelPool().length;
   setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('duel.title'))}</div>
     <button class="btn-confirm quiz-go" style="margin-top:10px" onclick="openDuelPick()" ${missing > 0 ? 'disabled' : ''}>${esc(missing > 0 ? t('duel.twoLocked', { n: missing }) : t('duel.two'))}</button>
     <div class="pick-title">${esc(t('duel.arena'))}</div>
-    <p class="level-sub" style="margin-bottom:10px">${esc(wins === ARENA.length ? t('duel.champion') : t('duel.medals', { n: wins, m: ARENA.length }))}</p>
+    <p class="level-sub" style="margin-bottom:10px">${esc(wins === ARENA.length ? t('duel.champion') : t('duel.medals', { n: wins, m: foes.length }))}</p>
     <button class="btn-confirm quiz-go" style="margin-bottom:12px" onclick="openDuelCup()"><i class="ti ti-trophy" aria-hidden="true"></i> ${esc(t('duel.cup'))}${cups ? ` · ${cups} ${duelTrophy}` : ''}</button>
-    <div class="look-list">${ARENA.map((a, i) => `<button class="look-opt" ${i > wins ? 'disabled' : ''} aria-pressed="${i === wins}" onclick="openDuelPick(${i})">
-      <span class="look-dot arena-dot" data-type="${a.cards[0][4]}"><i style="background-image:url(${trainerArt(i)})"></i></span>
+    <div class="look-list">${foes.map((a, i) => `<button class="look-opt" ${i > wins ? 'disabled' : ''} aria-pressed="${i === wins}" onclick="openDuelPick(${i})">
+      <span class="look-dot arena-dot" data-type="${a.cards[0][4]}"><i style="background-image:url(${trainerArt(i)})${a.secret ? ';background-position:-15px -19px' : ''}"></i></span>
       <span>${esc(a.name)}${i < wins ? `<small><i class="ti ti-medal" aria-hidden="true"></i> ${esc(t('duel.beaten'))}</small>` : i > wins ? `<small><i class="ti ti-lock" aria-hidden="true"></i> ${esc(t('duel.locked2'))}</small>` : ''}</span></button>`).join('')}</div>
     <div class="pick-title">${esc(t('duel.legend'))}</div>
     <div class="duel-legend">${Object.keys(DUEL_ICONS).map(k => `<span>${duelIcon(k)} ${esc(t('duel.st.' + k))}</span>`).join('')}</div>`);
   $('modalBg').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
+// All trainers beaten: the lights go out, a cat walks in, then its owner challenges the player
+async function playSecret() {
+  localStorage.setItem('pokevault_secret', '1');
+  const foe = ARENA_OPEN, name = ARENA[foe].name, pic = part => `<img class="secret-${part}" src="${trainerArt(foe)}" alt="">`;
+  await playScene(t('secret.title'), 'Dragon', `<div class="secret-dark"></div><div class="secret-cast">${ARENA.slice(0, foe).map((a, i) => `<img src="${trainerArt(i)}" alt="">`).join('')}</div>
+    <div class="secret-fig">${pic('boy')}${pic('cat')}</div>`, async el => {
+    const q = c => el.querySelector(c), [boy, cat, cast, dark] = ['.secret-boy', '.secret-cat', '.secret-cast', '.secret-dark'].map(q);
+    const line = async (key, hold = 2600) => { await say(t(key, { name }), { hold }); return el.isConnected; };
+    playSound('level');
+    if (!calm.matches) {
+      fireConfetti();
+      [...cast.children].forEach((x, i) => anim(x, [{ transform: 'none' }, { transform: 'translateY(-14%)' }, { transform: 'none' }], 420, { delay: i * 90, iterations: 4, fill: 'none', easing: 'ease-out' }));
+    }
+    if (!await line('secret.won')) return;
+    playSound('escape');
+    anim(dark, [{ opacity: 0 }, { opacity: 0.85 }], 500);
+    await anim(cast, [{ opacity: 1 }, { opacity: 0 }], 700);
+    if (!await line('secret.dark')) return;
+    playSound('wobble');
+    anim(cat, [{ opacity: 1, transform: 'translateX(75%)' }, { opacity: 1, transform: 'none' }], 1400, { easing: 'steps(12)' });
+    if (!await line('secret.cat')) return;
+    anim(boy, [{ opacity: 0 }, { opacity: 1 }], 900);
+    if (!await line('secret.who', 3200)) return;
+    playSound('evolved');
+    boy.classList.add('seen');
+    anim(dark, [{ opacity: 0.85 }, { opacity: 0 }], 300);
+    if (!calm.matches) { anim(q('.evo-flash'), [{ opacity: 0.9 }, { opacity: 0 }], 600); fireConfetti(); }
+    if (!await line('secret.is', 4000)) return;
+    await anim(el, [{ opacity: 1 }, { opacity: 0 }], 250);
+  });
+  openDuelPick(foe);
+}
 // Cup: three trainers in a row with the same three cards, easier ones first. Only trainers the player
 // has met or meets next (at least three) can come up. The trophy count is the only reward, so no XP farming.
 function duelCups() { return Number(localStorage.getItem('pokevault_cups')) || 0; }
 const duelTrophy = '<i class="ti ti-trophy" aria-hidden="true"></i>';
 function openDuelCup() {
-  const foes = shuffle(ARENA.map((a, i) => i).slice(0, Math.max(3, arenaWins() + 1))).slice(0, 3).sort((a, b) => a - b);
+  const foes = shuffle(ARENA.map((a, i) => i).slice(0, Math.max(3, arenaWins() + (arenaWins() < ARENA_OPEN)))).slice(0, 3).sort((a, b) => a - b);
   openDuelPick(foes[0], { foes, round: 0 });
 }
 // foe: index in ARENA, left out for two players

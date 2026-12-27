@@ -129,4 +129,6 @@ assert(!sleeper.team[0].st, 'nobody sleeps twice in a row');
 const team = foe => foe.cards.map(([, , , hp, type, weak, ...atks]) => ({ hp, types: [type], weak: [weak], atks: atks.map(([, , dmg, cost, fx]) => ({ dmg, cost, ...fx })) }));
 const rates = ARENA.map(foe => rate(() => trio(pool), () => team(foe), [1, foe.skill]).won);
 console.log('arena, wins in %:', ARENA.map((a, i) => a.name + ' ' + rates[i]).join(', '));
-assert(rates[0] > 70 && rates.at(-1) > 15 && rates.at(-1) < 50, 'easy start, hard but beatable end');
+const open = rates.filter((r, i) => !ARENA[i].secret);
+assert(open[0] > 70 && open.at(-1) > 15 && open.at(-1) < 50, 'easy start, hard but beatable end');
+assert(ARENA.findIndex(a => a.secret) === ARENA.length - 1 && rates.at(-1) > 7 && rates.at(-1) < open.at(-1), 'the secret one is last and the hardest');
