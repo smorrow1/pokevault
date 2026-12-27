@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v27 — Neues Logo (Homescreen + Topbar), Backup sichert auch Spielstand -->
+<!-- PokéVault v28 — Trainer-Level, Karten-Quiz, 3D-Karten -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -82,6 +82,17 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .stat-label{font-size:13px;font-weight:700;color:var(--c-n-888);display:flex;align-items:center;gap:5px;margin-bottom:4px}
 .stat-val{font-size:28px;font-weight:900;line-height:1.1;color:var(--c-text)}
 .stat-val.green{color:var(--c-brand-d)}
+
+/* ── Trainer level ── */
+.level-card{display:flex;align-items:center;gap:12px;width:calc(100% - 28px);margin:12px 14px 0;padding:12px 14px;background:var(--c-surface);border:none;border-radius:18px;box-shadow:0 4px 0 var(--c-edge);color:var(--c-text);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.level-card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-edge)}
+.level-num{flex-shrink:0;width:52px;height:56px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#5A3A00;background:linear-gradient(150deg,#FFF0A8 0 34%,#FFD43B 34% 66%,#F0A800 66%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.level-info{flex:1;min-width:0}
+.level-title{font-size:17px;font-weight:900}
+.level-sub{font-size:12px;font-weight:600;color:var(--c-n-888);margin-top:4px}
+.level-rules{list-style:none;margin:14px 0 4px;text-align:left}
+.level-rules li{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-top:1px solid var(--c-border);font-size:15px}
+.level-rules strong{color:var(--c-brand-d);white-space:nowrap}
 
 /* ── Onboarding (first run) ── */
 .onboarding{position:relative;margin:14px 14px 0;background:linear-gradient(180deg,var(--c-mint),var(--c-surface));border:0.5px solid var(--c-mint-bd);border-radius:14px;padding:16px 16px 14px}
@@ -276,7 +287,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 /* Holo cards: rainbow frame + static foil sheen. No blend modes or endless
    animation here — a long grid of those stutters on the iPhone 12. */
 .coll-card.holo{border-color:transparent;background:linear-gradient(var(--c-surface),var(--c-surface)) padding-box,linear-gradient(135deg,#FF5F6D,#FFC93C 28%,#3DDC97 50%,#3AA8FF 72%,#B25CFF) border-box}
-.coll-grid:not(.list-view) .coll-card.holo::after,.modal-img-wrap.holo::after{content:'';position:absolute;pointer-events:none;background:linear-gradient(115deg,transparent 22%,rgba(255,120,200,0.28) 36%,rgba(255,240,130,0.34) 46%,rgba(110,255,220,0.32) 56%,rgba(120,150,255,0.28) 66%,transparent 80%)}
+.coll-grid:not(.list-view) .coll-card.holo::after,.card3d.holo::after{content:'';position:absolute;pointer-events:none;background:linear-gradient(115deg,transparent 22%,rgba(255,120,200,0.28) 36%,rgba(255,240,130,0.34) 46%,rgba(110,255,220,0.32) 56%,rgba(120,150,255,0.28) 66%,transparent 80%)}
 .coll-grid:not(.list-view) .coll-card.holo::after{top:7px;left:7px;right:7px;aspect-ratio:5/7;border-radius:10px}
 /* View toggle */
 .view-toggle{display:flex;gap:2px;background:var(--c-ph);border-radius:9px;padding:2px;flex-shrink:0}
@@ -322,8 +333,14 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .modal{background:var(--c-surface);border-radius:22px;padding:16px;max-width:440px;margin:0 auto;position:relative}
 .modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--c-bg);border:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--c-n-555);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3}
 .modal-img-wrap{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin:-16px -16px 12px;padding:22px 16px 0;border-radius:22px 22px 0 0;background:repeating-conic-gradient(from 0deg at 50% 172px,rgba(255,255,255,0.13) 0 9deg,transparent 9deg 18deg) 0 0/100% 250px no-repeat,linear-gradient(var(--ty),var(--ty)) 0 0/100% 250px no-repeat}
-.modal-img{width:210px;height:294px;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px rgba(5,10,40,0.4);flex-shrink:0;animation:cardIn 0.45s cubic-bezier(0.34,1.56,0.64,1)}
-.modal-img-wrap.holo::after{top:22px;left:50%;width:210px;height:294px;margin-left:-105px;border-radius:12px;background-size:300% 100%;background-repeat:no-repeat;animation:holoSweep 1.4s 0.3s ease-out both}
+.modal-img{width:210px;height:294px;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px rgba(5,10,40,0.4);flex-shrink:0;display:block;pointer-events:none}
+/* Drag the card to tilt it; vertical swipes still scroll the modal */
+.card3d{position:relative;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform 0.4s ease-out;animation:cardIn 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+.card3d.tilting{transition:none}
+.card3d::before{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;z-index:1;opacity:0;transition:opacity 0.3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,0.55),transparent 55%)}
+.card3d.tilting::before{opacity:1}
+.card3d.tilting.holo::after{animation:none;background-position:var(--gx,50%) 0}
+.card3d.holo::after{inset:0;border-radius:12px;background-size:300% 100%;background-repeat:no-repeat;animation:holoSweep 1.4s 0.3s ease-out both}
 @keyframes cardIn{from{transform:translateY(40px) rotate(-8deg) scale(0.8);opacity:0}}
 @keyframes holoSweep{from{background-position:120% 0}to{background-position:50% 0}}
 .modal-img-ph{width:210px;height:294px;background:var(--c-ph);border-radius:12px;border:0.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--c-n-ccc);flex-shrink:0}
@@ -432,6 +449,30 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .ch-status.open{background:rgba(255,255,255,0.18)}
 .ch-status.done{background:var(--c-surface);color:var(--c-brand-d)}
 .challenge-foot{font-size:11px;opacity:0.85;margin-top:11px;text-align:center;border-top:1px solid rgba(255,255,255,0.2);padding-top:9px}
+/* Card quiz */
+.quiz-banner{display:flex;align-items:center;gap:13px;width:calc(100% - 28px);margin:16px 14px 0;padding:14px 16px;background:linear-gradient(135deg,#5B2BD9,#2457FF);border:none;border-radius:20px;box-shadow:0 5px 0 #2A1A85;color:#fff;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.quiz-banner:active{transform:translateY(4px);box-shadow:0 1px 0 #2A1A85}
+.quiz-banner:disabled{opacity:0.75;cursor:default;transform:none;box-shadow:0 5px 0 #2A1A85}
+.quiz-banner .challenge-icon{transform:rotate(5deg)}
+.quiz-banner .challenge-desc{margin-bottom:0}
+.quiz-head{font-size:14px;font-weight:800;color:var(--c-n-666);padding-right:40px;min-height:24px;margin-bottom:12px}
+.quiz-q{font-size:21px;font-weight:900;margin:14px 0 10px;text-align:center}
+/* Shows only the artwork window of the card: the printed name sits above it */
+.quiz-art{position:relative;overflow:hidden;aspect-ratio:100/55;border-radius:16px;background:var(--c-ph)}
+.quiz-img{position:absolute;width:119%;aspect-ratio:5/7;max-width:none;left:-9.5%;top:-42%;object-fit:cover;transform-origin:50% 30%;animation:quizReveal 10s linear both}
+.quiz-art.done .quiz-img{animation:none}
+@keyframes quizReveal{from{filter:blur(16px);transform:scale(2.2)}to{filter:blur(0);transform:scale(1)}}
+@keyframes quizBlur{from{filter:blur(16px)}to{filter:blur(0)}}
+.quiz-opts{display:grid;gap:10px;margin-bottom:12px}
+.quiz-opt{min-height:50px;padding:10px 14px;font-size:17px;font-weight:800;font-family:inherit;color:var(--c-text);background:var(--c-surface-2);border:2px solid var(--c-bd2);border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.quiz-opt:disabled{opacity:0.5}
+.quiz-opt.right,.quiz-opt.wrong{color:#fff;opacity:1;border-color:transparent}
+.quiz-opt.right{background:#12804F}
+.quiz-opt.wrong{background:#C2283A}
+.quiz-end{text-align:center;padding:12px 0 18px}
+.quiz-score{font-size:46px;font-weight:900;color:var(--c-brand-d);line-height:1.2}
+.quiz-end p{font-size:15px;color:var(--c-n-666);line-height:1.5}
+.quiz-go{width:100%;min-height:50px}
 /* Achievements */
 .achievements-section{padding:16px 14px 0}
 .achievements-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -489,7 +530,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .confetti-piece{position:absolute;top:-20px;width:9px;height:9px;border-radius:2px;animation:confettiFall linear forwards}
 @keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg);opacity:0.9}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.modal-img,.modal-img-wrap.holo::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.card3d,.card3d.holo::after{animation:none}.quiz-img{animation-name:quizBlur}}
 /* ── Dark mode (folgt iOS-Systemeinstellung) ── */
 @media (prefers-color-scheme: dark){
 :root{
@@ -534,6 +575,8 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
       <div class="stat-val green" id="totalVal" aria-live="polite">€0.00</div>
     </div>
   </section>
+
+  <button class="level-card" id="levelCard" onclick="openLevelInfo()" style="display:none"></button>
 
   <!-- First-run onboarding — shown once while the collection is empty -->
   <section class="onboarding" id="onboardingCard" aria-label="Erste Schritte" style="display:none">
@@ -648,6 +691,8 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
       <!-- Weekly challenge — a fresh little quest each week -->
       <section class="challenge-section" id="weeklyChallenge" aria-label="Challenge der Woche" style="display:none"></section>
+
+      <button class="quiz-banner" id="quizBanner" onclick="startQuiz()" style="display:none"></button>
 
       <!-- Set progress — the retention loop: "what do I still need?" -->
       <section class="set-progress-section" id="setProgress" aria-label="Set-Fortschritt" style="display:none">
@@ -769,7 +814,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v27';
+const APP_VERSION = 'v28';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -800,6 +845,15 @@ let undoTimer = null;
 // ═══════════════════════════════════════════════════════
 const STRINGS = {
   de: {
+    'lvl.level': 'Level {n}', 'lvl.toGo': 'Noch {n} XP bis Level {l}', 'lvl.up': 'Level aufgestiegen!', 'lvl.upDesc': 'Du bist jetzt Level {n}!',
+    'lvl.how': 'So sammelst du XP:', 'lvl.card': 'Karte in der Sammlung', 'lvl.ach': 'Erfolg freigeschaltet', 'lvl.ch': 'Challenge der Woche geschafft',
+    'lvl.quiz': 'Stern im Quiz (höchstens {n} am Tag)',
+    'quiz.title': 'Karten-Quiz', 'quiz.play': 'Erkennst du deine Karten? Rekord: {n} Sterne', 'quiz.locked': 'Sammle noch {n} verschiedene Karten, dann geht es los!',
+    'quiz.head': 'Karte {i} von {n} · {s} Sterne', 'quiz.q': 'Welche Karte ist das?', 'quiz.fast': 'Je schneller, desto mehr Sterne!',
+    'quiz.right': 'Richtig! +{n} Sterne', 'quiz.right1': 'Richtig! +1 Stern', 'quiz.wrong': 'Leider falsch!',
+    'quiz.next': 'Weiter', 'quiz.result': 'Ergebnis', 'quiz.score': '{s} von {m}', 'quiz.stars': 'Sterne', 'quiz.record': 'Neuer Rekord!',
+    'quiz.xp': '+{n} XP', 'quiz.cap': 'Quiz-XP für heute sind voll. Morgen gibt es neue!', 'quiz.again': 'Nochmal spielen',
+    'quiz.loadErr': 'Die Kartenbilder konnten nicht geladen werden. Bist du online?',
     'topbar.subDefault': 'Deine Karten-Sammlung',
     'stats.cards': 'Karten', 'stats.total': 'Gesamtwert',
     'section.play': 'Spielen', 'section.setProgress': 'Set-Fortschritt', 'section.achievements': 'Erfolge',
@@ -886,6 +940,15 @@ const STRINGS = {
 
   },
   en: {
+    'lvl.level': 'Level {n}', 'lvl.toGo': '{n} XP to level {l}', 'lvl.up': 'Level up!', 'lvl.upDesc': 'You are now level {n}!',
+    'lvl.how': 'How to earn XP:', 'lvl.card': 'Card in your collection', 'lvl.ach': 'Achievement unlocked', 'lvl.ch': 'Weekly challenge completed',
+    'lvl.quiz': 'Star in the quiz (up to {n} a day)',
+    'quiz.title': 'Card quiz', 'quiz.play': 'Do you know your cards? Record: {n} stars', 'quiz.locked': 'Collect {n} more different cards to start!',
+    'quiz.head': 'Card {i} of {n} · {s} stars', 'quiz.q': 'Which card is this?', 'quiz.fast': 'The faster you are, the more stars!',
+    'quiz.right': 'Correct! +{n} stars', 'quiz.right1': 'Correct! +1 star', 'quiz.wrong': 'Not this time!',
+    'quiz.next': 'Next', 'quiz.result': 'Result', 'quiz.score': '{s} of {m}', 'quiz.stars': 'stars', 'quiz.record': 'New record!',
+    'quiz.xp': '+{n} XP', 'quiz.cap': 'No more quiz XP today. Come back tomorrow!', 'quiz.again': 'Play again',
+    'quiz.loadErr': 'Could not load the card pictures. Are you online?',
     'topbar.subDefault': 'Your card collection',
     'stats.cards': 'Cards', 'stats.total': 'Total value',
     'section.play': 'Play', 'section.setProgress': 'Set progress', 'section.achievements': 'Achievements',
@@ -1068,7 +1131,7 @@ function save() {
 // ═══════════════════════════════════════════════════════
 // Play state that travels with a backup. The API key is left out on purpose
 // (backup files get shared around).
-const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName'];
+const BACKUP_STATE_KEYS = ['pokevault_achievements', 'pokevault_achievementTimes', 'pokevault_challengeStart', 'pokevault_challengesDone', 'pokevault_collectorName', 'pokevault_level', 'pokevault_quiz'];
 
 function exportCollection() {
   if (!collection.length) { showToast(t('toast.collEmpty')); return; }
@@ -1131,6 +1194,7 @@ function importCollection(event) {
       // (silent — checkAchievements shows no popup; it just unlocks + re-renders)
       checkAchievements(); renderAchievements();
       renderWeeklyChallenge(); checkChallengeProgress(false);
+      syncLevel(false);
       showToast(added ? t('toast.imported', { n: added }) : t('toast.allPresent'));
     } catch (err) {
       showToast(t('toast.backupReadErr'));
@@ -1356,6 +1420,7 @@ function updateStats() {
   document.getElementById('totalVal').textContent = '€' + total.toFixed(2);
   document.getElementById('cardCount').textContent = collection.length;
   document.getElementById('collCount').textContent = collection.length + ' ' + t('coll.cardsSuffix');
+  renderLevel(); renderQuizBanner();
   updateBackupNote();
 }
 
@@ -1993,8 +2058,8 @@ function openModal(uid) {
 
   document.getElementById('modalContent').innerHTML = `
     <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
-    <div class="modal-img-wrap ${cardLook(c).holo}" ${cardLook(c).type}>
-      ${img}${ph}
+    <div class="modal-img-wrap" ${cardLook(c).type}>
+      <div class="card3d ${cardLook(c).holo}">${img}${ph}</div>
       <div class="modal-card-info">
         <div class="modal-name" id="modalCardName">${esc(c.name)}${num}</div>
         <div class="modal-meta"><i class="ti ti-cards" aria-hidden="true" style="font-size:12px"></i> ${serieSet}</div>
@@ -2011,14 +2076,34 @@ function openModal(uid) {
       <button class="btn-close-modal" onclick="closeModalDirect()">${esc(t('set.close'))}</button>
     </div>
   `;
+  initTilt(document.querySelector('#modalContent .card3d'));
   document.getElementById('modalBg').classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+// Tilt the card towards the finger and let the glare / holo foil follow it
+function initTilt(el) {
+  const move = e => {
+    const r = el.parentElement.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - r.left - el.offsetLeft) / el.offsetWidth));
+    const y = Math.min(1, Math.max(0, (e.clientY - r.top - el.offsetTop) / el.offsetHeight));
+    el.classList.add('tilting');
+    el.style.setProperty('--gx', x * 100 + '%');
+    el.style.setProperty('--gy', y * 100 + '%');
+    el.style.transform = `perspective(700px) rotateX(${(0.5 - y) * 32}deg) rotateY(${(x - 0.5) * 40}deg)`;
+  };
+  const end = () => { el.classList.remove('tilting'); el.style.transform = ''; };
+  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); move(e); });
+  el.addEventListener('pointermove', e => { if (el.classList.contains('tilting')) move(e); });
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
 }
 
 function closeModal(e) {
   if (e.target === document.getElementById('modalBg')) closeModalDirect();
 }
 function closeModalDirect() {
+  quiz = null;
   document.getElementById('modalBg').classList.remove('open');
   document.body.style.overflow = '';
 }
@@ -3465,6 +3550,190 @@ function fireConfetti() {
   setTimeout(() => container.remove(), 2600);
 }
 
+// ═══════════════════════════════════════════════════════
+// TRAINER LEVEL — XP is derived from existing progress, so it needs no storage
+// ═══════════════════════════════════════════════════════
+const XP = { card: 10, ach: 50, ch: 100 };
+const QUIZ_XP_PER_DAY = 30;
+// [from level, German, English]
+const LEVEL_TITLES = [
+  [30, 'Legende', 'Legend'], [20, 'Champion', 'Champion'], [16, 'Meister', 'Master'], [12, 'Trainer-Ass', 'Ace trainer'],
+  [8, 'Profi', 'Pro'], [5, 'Sammler', 'Collector'], [3, 'Entdecker', 'Explorer'], [1, 'Anfänger', 'Beginner'],
+];
+function levelTitle(level) {
+  const row = LEVEL_TITLES.find(r => level >= r[0]);
+  return LANG === 'en' ? row[2] : row[1];
+}
+// Total XP needed to reach a level: 0, 50, 150, 300, 500 …
+function levelXp(level) { return 25 * level * (level - 1); }
+function getLevel() {
+  const xp = collection.length * XP.card + getUnlockedAchievements().length * XP.ach
+    + Object.keys(getChallengesDone()).length * XP.ch + getQuiz().xp;
+  let level = 1;
+  while (xp >= levelXp(level + 1)) level++;
+  const from = levelXp(level), next = levelXp(level + 1);
+  return { level, toGo: next - xp, pct: Math.round((xp - from) / (next - from) * 100) };
+}
+function levelBarHtml(l) {
+  return `<div class="ach-bar-track big" style="margin-top:6px"><div class="ach-bar-fill" style="width:${l.pct}%"></div></div>
+    <div class="level-sub">${esc(t('lvl.toGo', { n: l.toGo, l: l.level + 1 }))}</div>`;
+}
+function renderLevel() {
+  const el = document.getElementById('levelCard');
+  el.style.display = collection.length ? 'flex' : 'none';
+  const l = getLevel();
+  el.innerHTML = `<div class="level-num" aria-hidden="true">${l.level}</div>
+    <div class="level-info">
+      <div class="level-title">${esc(t('lvl.level', { n: l.level }))} · ${esc(levelTitle(l.level))}</div>
+      ${levelBarHtml(l)}
+    </div>`;
+}
+// Remember the highest level seen, so deleting + re-adding a card can't re-celebrate
+function syncLevel(celebrate) {
+  renderLevel();
+  const { level } = getLevel();
+  if (level <= (Number(localStorage.getItem('pokevault_level')) || 0)) return;
+  localStorage.setItem('pokevault_level', String(level));
+  if (celebrate) showCelebration('ti-trophy', t('lvl.up'), levelTitle(level), t('lvl.upDesc', { n: level }));
+}
+function openLevelInfo() {
+  const l = getLevel();
+  const row = (label, xp) => `<li><span>${esc(label)}</span><strong>+${xp} XP</strong></li>`;
+  document.getElementById('modalContent').innerHTML = `
+    <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="ach-detail">
+      <div class="level-num" style="margin:0 auto 10px;zoom:1.6" aria-hidden="true">${l.level}</div>
+      <div class="ach-detail-title" id="modalCardName">${esc(t('lvl.level', { n: l.level }))} · ${esc(levelTitle(l.level))}</div>
+      ${levelBarHtml(l)}
+      <ul class="level-rules" aria-label="${esc(t('lvl.how'))}">
+        ${row(t('lvl.card'), XP.card)}${row(t('lvl.ach'), XP.ach)}${row(t('lvl.ch'), XP.ch)}${row(t('lvl.quiz', { n: QUIZ_XP_PER_DAY }), 1)}
+      </ul>
+    </div>
+    <button class="btn-close-modal" style="margin-top:12px" onclick="closeModalDirect()">${esc(t('set.close'))}</button>`;
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// ═══════════════════════════════════════════════════════
+// CARD QUIZ — guess your own cards from the slowly sharpening artwork
+// ═══════════════════════════════════════════════════════
+const QUIZ_ROUNDS = 5;
+let quiz = null;   // running game; closing the modal sets it to null
+
+// { xp: total earned, best: record stars, day + today: XP already earned that day }
+function getQuiz() {
+  const empty = { xp: 0, best: 0, day: '', today: 0 };
+  try { return { ...empty, ...JSON.parse(localStorage.getItem('pokevault_quiz')) }; }
+  catch (e) { return empty; }
+}
+function saveQuiz(q) {
+  try { localStorage.setItem('pokevault_quiz', JSON.stringify(q)); } catch (e) {}
+}
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+// One random card per name, because the answers are names
+function quizPool() {
+  return [...new Map(shuffle(collection.filter(c => c.image && c.name)).map(c => [c.name, c])).values()];
+}
+function quizStars(ms) { return ms < 4000 ? 3 : ms < 8000 ? 2 : 1; }
+
+function renderQuizBanner() {
+  const el = document.getElementById('quizBanner');
+  el.style.display = collection.length ? 'flex' : 'none';
+  const missing = 4 - quizPool().length;
+  el.disabled = missing > 0;
+  el.innerHTML = `<div class="challenge-icon"><i class="ti ${missing > 0 ? 'ti-lock' : 'ti-zoom-question'}" aria-hidden="true"></i></div>
+    <div class="challenge-info">
+      <div class="challenge-title">${esc(t('quiz.title'))}</div>
+      <div class="challenge-desc">${esc(missing > 0 ? t('quiz.locked', { n: missing }) : t('quiz.play', { n: getQuiz().best }))}</div>
+    </div>`;
+}
+
+function startQuiz() {
+  const pool = shuffle(quizPool());
+  if (pool.length < 4) return;
+  quiz = { names: pool.map(c => c.name), queue: pool, rounds: Math.min(QUIZ_ROUNDS, pool.length), played: 0, stars: 0 };
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  nextQuizCard();
+}
+function setQuizHtml(html) {
+  document.getElementById('modalContent').innerHTML = `
+    <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>${html}`;
+}
+
+async function nextQuizCard() {
+  const q = quiz;
+  if (q.played === q.rounds) { finishQuiz(); return; }
+  setQuizHtml('<div style="padding:60px 0;text-align:center"><i class="spin ti ti-loader-2" aria-hidden="true"></i></div>');
+  // Skip cards whose picture can't be loaded (offline and never cached)
+  let img = null;
+  while (q.queue.length && !img) {
+    q.card = q.queue.shift();
+    const probe = new Image();
+    probe.src = q.card.image;
+    await probe.decode().then(() => { img = probe; }, () => {});
+    if (quiz !== q) return;   // closed or restarted while loading
+  }
+  if (!img) {
+    if (q.played) { q.rounds = q.played; finishQuiz(); }
+    else setQuizHtml(`<div class="quiz-end"><p>${esc(t('quiz.loadErr'))}</p></div>`);
+    return;
+  }
+  q.options = shuffle([q.card.name, ...shuffle(q.names.filter(n => n !== q.card.name)).slice(0, 3)]);
+  setQuizHtml(`<div class="quiz-head">${esc(t('quiz.head', { i: q.played + 1, n: q.rounds, s: q.stars }))}</div>
+    <div class="quiz-art" id="quizArt"></div>
+    <div class="quiz-q" id="modalCardName" aria-live="polite">${esc(t('quiz.q'))}</div>
+    <div class="quiz-opts">${q.options.map((n, i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${esc(n)}</button>`).join('')}</div>
+    <div id="quizFoot" style="min-height:50px;text-align:center" class="level-sub">${esc(t('quiz.fast'))}</div>`);
+  img.className = 'quiz-img';
+  img.alt = '';
+  document.getElementById('quizArt').appendChild(img);
+  q.shownAt = performance.now();
+}
+
+function answerQuiz(i) {
+  const right = quiz.options[i] === quiz.card.name;
+  const stars = right ? quizStars(performance.now() - quiz.shownAt) : 0;
+  quiz.played++;
+  quiz.stars += stars;
+  document.querySelectorAll('.quiz-opt').forEach((b, k) => {
+    b.disabled = true;
+    if (quiz.options[k] === quiz.card.name) b.classList.add('right');
+    else if (k === i) b.classList.add('wrong');
+  });
+  document.getElementById('quizArt').classList.add('done');
+  document.getElementById('modalCardName').textContent = !right ? t('quiz.wrong') : stars === 1 ? t('quiz.right1') : t('quiz.right', { n: stars });
+  document.getElementById('quizFoot').innerHTML = `<button class="btn-confirm quiz-go" onclick="nextQuizCard()">${esc(t(quiz.played === quiz.rounds ? 'quiz.result' : 'quiz.next'))}</button>`;
+}
+
+function finishQuiz() {
+  const { stars, rounds } = quiz;
+  const q = getQuiz();
+  const day = new Date().toDateString();
+  if (q.day !== day) { q.day = day; q.today = 0; }
+  const gained = Math.min(stars, QUIZ_XP_PER_DAY - q.today);
+  const record = stars > q.best;
+  q.today += gained; q.xp += gained; q.best = Math.max(q.best, stars);
+  saveQuiz(q);
+  renderQuizBanner();
+  setQuizHtml(`<div class="quiz-end">
+      <div class="quiz-score" id="modalCardName">${esc(t('quiz.score', { s: stars, m: rounds * 3 }))}</div>
+      <p><strong>${esc(t('quiz.stars'))}</strong>${record ? ' · ' + esc(t('quiz.record')) : ''}</p>
+      <p>${esc(gained || !stars ? t('quiz.xp', { n: gained }) : t('quiz.cap'))}</p>
+    </div>
+    <button class="btn-confirm quiz-go" onclick="startQuiz()">${esc(t('quiz.again'))}</button>
+    <button class="btn-close-modal" style="margin-top:12px" onclick="closeModalDirect()">${esc(t('set.close'))}</button>`);
+  if (record) fireConfetti();
+  syncLevel(true);
+}
+
 function addCard() {
   if (!pendingCard) return;
   const wasEmpty = collection.length === 0;
@@ -3521,6 +3790,7 @@ function addCard() {
   } else if (!challengeDone) {
     showToast(msg);
   }
+  syncLevel(true);
 }
 
 // ═══════════════════════════════════════════════════════
@@ -3613,6 +3883,7 @@ renderAchievements();
 // Weekly challenge: render + silently back-fill completion (no popup on load)
 renderWeeklyChallenge();
 checkChallengeProgress(false);
+syncLevel(false);
 // Restore the "Spielen" hub collapsed state
 if (localStorage.getItem('pokevault_playHubCollapsed') === '1') {
   const hub = document.getElementById('playHub');
