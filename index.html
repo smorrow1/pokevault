@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v25 — i18n Schritt 2: alle dynamischen Strings (Picker/Result/Detail/Toasts/Scan) DE/EN -->
+<!-- PokéVault v26 — Neuer Look: Blau/Gelb, Typ-Farben, Holo-Karten, Medaillen, Scan zuerst -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -8,30 +8,42 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PokéVault">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#1D9E75">
+<meta name="theme-color" content="#2457FF">
 <title>PokéVault</title>
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231D9E75'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23E1F5EE' stroke-width='10'/%3E%3Ccircle cx='90' cy='90' r='16' fill='none' stroke='%23E1F5EE' stroke-width='10'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232457FF'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23FFD43B' stroke-width='10'/%3E%3Ccircle cx='90' cy='90' r='16' fill='none' stroke='%23FFD43B' stroke-width='10'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 :root{
   color-scheme:light dark;
-  --c-on-brand:#E1F5EE; --c-on-brand-2:#9FE1CB;
-  --c-surface:#fff; --c-surface-2:#f9f9f7; --c-ph:#f1f1ed; --c-bd2:#ddd; --c-track:#eee;
-  --c-n-ccc:#ccc; --c-n-bbb:#bbb; --c-n-aaa:#aaa; --c-n-999:#999; --c-n-888:#888; --c-n-666:#666; --c-n-555:#555; --c-n-444:#444;
-  --c-gold-tint:#FFFBF0; --c-brand-tint:#F0FAF6;
-  --c-brand:#1D9E75;
-  --c-brand-d:#0F6E56;
-  --c-brand-dd:#085041;
-  --c-bg:#f4f4f2;
-  --c-border:#e0e0d8;
-  --c-text:#1a1a18;
-  --c-mint:#E1F5EE;
-  --c-mint-bd:#9FE1CB;
-  --c-gold:#F0B429;
+  --c-on-brand:#fff; --c-on-brand-2:#C9DBFF;
+  --c-surface:#fff; --c-surface-2:#F5F8FF; --c-ph:#E6ECFA; --c-bd2:#CBD6EE; --c-track:#DFE7F7;
+  --c-n-ccc:#B9C3D9; --c-n-bbb:#8E9AB5; --c-n-aaa:#74809C; --c-n-999:#6C7893; --c-n-888:#5F6B87; --c-n-666:#4C5772; --c-n-555:#414B64; --c-n-444:#333C54;
+  --c-gold-tint:#FFF6D2; --c-brand-tint:#EDF3FF;
+  --c-brand:#2457FF;
+  --c-brand-d:#1A43D1;
+  --c-brand-dd:#122F96;
+  --c-bg:#EAF1FF;
+  --c-border:#D3DEF5;
+  --c-text:#111A36;
+  --c-mint:#E0EAFF;
+  --c-mint-bd:#A9C2FF;
+  --c-gold:#F5AE00;
+  --c-yellow:#FFD43B; --c-yellow-d:#D99A00; --c-ink:#111A36;
+  --c-press:#173BB5; --c-edge:#C3D0EC;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--c-text);-webkit-font-smoothing:antialiased}
+html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--c-text);-webkit-font-smoothing:antialiased}
 .app{max-width:480px;margin:0 auto;padding-bottom:120px;background:var(--c-bg)}
+
+/* ── Game-style buttons: solid lower edge that sinks when pressed ── */
+.btn-add,.btn-confirm,.btn-capture,.onboarding-cta{box-shadow:0 4px 0 var(--c-press)}
+.btn-add:active,.btn-confirm:active,.btn-capture:active,.onboarding-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-press)}
+/* ── Element colours — data-type comes from card.types[0]; --ty falls back to brand ── */
+[data-type]{--ty:#2457FF}
+[data-type="Fire"]{--ty:#E8451C} [data-type="Water"]{--ty:#1487E0} [data-type="Grass"]{--ty:#2E9E3E}
+[data-type="Lightning"]{--ty:#F2B705} [data-type="Psychic"]{--ty:#C03BB5} [data-type="Fighting"]{--ty:#B4532A}
+[data-type="Darkness"]{--ty:#4B3F8F} [data-type="Metal"]{--ty:#76869B} [data-type="Dragon"]{--ty:#A8841C}
+[data-type="Fairy"]{--ty:#E85C9C} [data-type="Colorless"]{--ty:#9A958A}
 
 /* ── Topbar ── */
 .topbar{background:var(--c-brand);color:var(--c-on-brand);padding:16px 16px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
@@ -56,38 +68,37 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .lang-choice{display:flex;gap:8px}
 .lang-opt{flex:1;padding:10px;font-size:14px;font-weight:600;border:1px solid var(--c-bd2);border-radius:9px;background:var(--c-surface);color:var(--c-text);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .lang-opt.on{background:var(--c-mint);border-color:var(--c-mint-bd);color:var(--c-brand-dd)}
-.pokeball{width:36px;height:36px;border-radius:50%;border:2px solid var(--c-on-brand-2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.topbar-title{font-size:20px;font-weight:600}
+.pokeball{width:36px;height:36px;border-radius:50%;border:2px solid var(--c-on-brand-2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--c-yellow);border-color:var(--c-ink);color:var(--c-ink)}
+.topbar-title{font-size:23px;font-weight:900;letter-spacing:-0.01em;line-height:1.1}
 .topbar-sub{font-size:11px;color:var(--c-on-brand-2);margin-top:1px}
 .app-version{opacity:0.7;font-weight:600;letter-spacing:0.02em}
 .topbar-val .amount{font-size:22px;font-weight:600;text-align:right}
 .topbar-val .label{font-size:11px;color:var(--c-on-brand-2);text-align:right}
 
 /* ── Stats ── */
-.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 14px 0}
-.stat-card{background:var(--c-surface);border-radius:8px;padding:12px 14px;border:0.5px solid var(--c-border)}
-.stat-label{font-size:12px;color:var(--c-n-888);display:flex;align-items:center;gap:5px;margin-bottom:4px}
-.stat-val{font-size:22px;font-weight:600;color:var(--c-text)}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 14px 20px;border-radius:0 0 26px 26px;background:repeating-conic-gradient(from 0deg at 50% 130%,rgba(255,255,255,0.09) 0 7deg,transparent 7deg 14deg) var(--c-brand)}
+.stat-card{background:var(--c-surface);border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 var(--c-press)}
+.stat-label{font-size:13px;font-weight:700;color:var(--c-n-888);display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.stat-val{font-size:28px;font-weight:900;line-height:1.1;color:var(--c-text)}
 .stat-val.green{color:var(--c-brand-d)}
 
 /* ── Onboarding (first run) ── */
 .onboarding{position:relative;margin:14px 14px 0;background:linear-gradient(180deg,var(--c-mint),var(--c-surface));border:0.5px solid var(--c-mint-bd);border-radius:14px;padding:16px 16px 14px}
-.onboarding-close{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.7);border:0.5px solid var(--c-mint-bd);display:flex;align-items:center;justify-content:center;color:var(--c-brand-d);cursor:pointer;font-size:14px;-webkit-tap-highlight-color:transparent}
+.onboarding-close{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--c-surface);border:0.5px solid var(--c-mint-bd);display:flex;align-items:center;justify-content:center;color:var(--c-brand-d);cursor:pointer;font-size:14px;-webkit-tap-highlight-color:transparent}
 .onboarding-title{font-size:17px;font-weight:700;color:var(--c-brand-dd);display:flex;align-items:center;gap:7px;margin-bottom:6px}
 .onboarding-lead{font-size:13px;color:var(--c-brand-d);margin-bottom:10px;font-weight:600}
 .onboarding-steps{list-style:none;display:flex;flex-direction:column;gap:9px;margin:0 0 13px}
 .onboarding-steps li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:var(--c-text)}
 .ob-num{flex-shrink:0;width:28px;height:28px;border-radius:8px;background:var(--c-brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
-.onboarding-cta{width:100%;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
-.onboarding-cta:active{background:var(--c-brand-d)}
+.onboarding-cta{width:100%;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
 
 /* ── Scan ── */
 .scan-section{padding:14px}
-.scan-trigger{border:1.5px dashed var(--c-mint-bd);border-radius:12px;background:var(--c-mint);padding:22px 16px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background 0.15s}
-.scan-trigger:active{background:#c5edde}
-.scan-trigger .icon{font-size:36px;color:var(--c-brand-d);margin-bottom:8px}
-.scan-trigger h2{font-size:16px;font-weight:600;color:var(--c-brand-dd);margin-bottom:4px}
-.scan-trigger p{font-size:13px;color:var(--c-brand-d)}
+.scan-trigger{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;border-radius:22px;background:repeating-conic-gradient(from 0deg at 14% 50%,rgba(255,255,255,0.3) 0 9deg,transparent 9deg 18deg) var(--c-yellow);box-shadow:0 6px 0 var(--c-yellow-d);padding:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 0.08s,box-shadow 0.08s}
+.scan-trigger:active{transform:translateY(5px);box-shadow:0 1px 0 var(--c-yellow-d)}
+.scan-trigger .icon{grid-row:1/3;width:64px;height:86px;border-radius:12px;background:var(--c-ink);color:var(--c-yellow);font-size:34px;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:5px 4px 0 var(--c-brand)}
+.scan-trigger h2{font-size:24px;font-weight:900;line-height:1.1;color:var(--c-ink);align-self:end;margin-bottom:4px}
+.scan-trigger p{font-size:13px;font-weight:600;line-height:1.35;color:var(--c-ink);align-self:start}
 /* Full-screen camera overlay — capture button is always reachable, no scrolling.
    Shown via JS by setting display:flex. */
 #videoWrap{display:none;position:fixed;inset:0;z-index:300;background:#000;flex-direction:column;overflow:hidden}
@@ -97,7 +108,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 /* Card guide frame — FIXED card aspect ratio (5:7), centred, device-independent.
    Sized by height so it keeps real card proportions regardless of screen ratio. */
 .cam-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:72%;aspect-ratio:5/7;max-width:82%;border:3px solid rgba(255,255,255,0.95);border-radius:14px;pointer-events:none;z-index:2}
-.cam-frame span{position:absolute;width:24px;height:24px;border:3px solid #5DE0B0;z-index:4}
+.cam-frame span{position:absolute;width:24px;height:24px;border:3px solid #FFD43B;z-index:4}
 .cam-corner-tl{top:-3px;left:-3px;border-right:none;border-bottom:none;border-radius:14px 0 0 0}
 .cam-corner-tr{top:-3px;right:-3px;border-left:none;border-bottom:none;border-radius:0 14px 0 0}
 .cam-corner-bl{bottom:-3px;left:-3px;border-right:none;border-top:none;border-radius:0 0 0 14px}
@@ -115,24 +126,23 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 /* Auto-capture toggle pill (top-left, tappable) */
 .cam-auto-toggle{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:8;background:rgba(0,0,0,0.55);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border:1px solid rgba(255,255,255,0.25);border-radius:999px;display:flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .cam-auto-toggle i{font-size:14px}
-.cam-auto-toggle.on{background:rgba(29,158,117,0.92);border-color:transparent}
+.cam-auto-toggle.on{background:rgba(36,87,255,0.92);border-color:transparent}
 .cam-auto-toggle.off{opacity:0.7}
 .cam-auto-toggle.off i{opacity:0.6}
 .cam-status.blurry{background:rgba(240,180,41,0.92);color:var(--c-text)}
 .cam-status i{font-size:14px}
 /* Tap-to-focus ring */
-.cam-focus-ring{position:absolute;width:70px;height:70px;border:2px solid #5DE0B0;border-radius:50%;transform:translate(-50%,-50%) scale(1.4);opacity:0;pointer-events:none;z-index:5;transition:none}
+.cam-focus-ring{position:absolute;width:70px;height:70px;border:2px solid #FFD43B;border-radius:50%;transform:translate(-50%,-50%) scale(1.4);opacity:0;pointer-events:none;z-index:5;transition:none}
 .cam-focus-ring.show{animation:focusPulse 0.6s ease-out}
 @keyframes focusPulse{0%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(0.9)}}
 .video-overlay{background:#111;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;flex-shrink:0}
 .btn-capture{flex:1;padding:15px;background:var(--c-brand);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.btn-capture:active{background:#178563}
 .btn-capture:disabled{opacity:0.6;cursor:not-allowed}
 .btn-cancel{padding:15px 18px;background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:12px;font-size:15px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 
 /* ── Processing ── */
 #processingMsg{display:none;text-align:center;padding:28px 16px}
-.spin{font-size:36px;color:var(--c-brand);display:block;margin-bottom:10px;animation:spin 1s linear infinite}
+.spin{font-size:36px;color:var(--c-brand-d);display:block;margin-bottom:10px;animation:spin 1s linear infinite}
 #processingMsg p{font-size:14px;color:var(--c-n-666);margin:0}
 #processingMsg .sub{font-size:12px;color:var(--c-n-aaa);margin-top:4px}
 
@@ -149,9 +159,9 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .confirm-fields{flex:1;display:flex;flex-direction:column;gap:8px}
 .field-label{font-size:11px;color:var(--c-n-888);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.03em}
 .confirm-wrap input{width:100%;padding:9px 12px;font-size:15px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
-.confirm-wrap input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(29,158,117,0.15)}
+.confirm-wrap input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
 .confirm-btns{display:flex;gap:8px;margin-top:12px}
-.btn-confirm{flex:1;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.btn-confirm{flex:1;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .btn-confirm:disabled{opacity:0.6;cursor:not-allowed}
 .btn-secondary{padding:12px 14px;background:var(--c-surface);color:var(--c-n-666);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 
@@ -161,7 +171,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .picker-wrap h3{font-size:15px;font-weight:600;color:var(--c-brand-dd);margin-bottom:4px;display:flex;align-items:center;gap:6px}
 .picker-sub{font-size:13px;color:var(--c-n-666);margin-bottom:12px;line-height:1.5}
 .picker-filter{width:100%;padding:10px 12px;font-size:14px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface-2);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit;margin-bottom:10px}
-.picker-filter:focus{border-color:var(--c-brand);background:var(--c-surface);box-shadow:0 0 0 2px rgba(29,158,117,0.15)}
+.picker-filter:focus{border-color:var(--c-brand);background:var(--c-surface);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
 .picker-empty-filter{font-size:13px;color:var(--c-n-aaa);text-align:center;padding:16px 0;margin:0}
 .picker-loadmore{width:100%;padding:11px;font-size:13px;font-weight:600;color:var(--c-brand-dd);background:var(--c-mint);border:0.5px solid var(--c-mint-bd);border-radius:8px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
 .picker-loadmore:disabled{opacity:0.6;cursor:not-allowed}
@@ -199,7 +209,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .price-block{background:var(--c-bg);border-radius:8px;padding:10px 12px;margin:10px 0}
 .price-block-title{font-size:11px;color:var(--c-n-888);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;display:flex;align-items:center;gap:4px}
 .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.price-item{background:var(--c-surface);border-radius:6px;padding:8px 10px;border:0.5px solid #e8e8e0}
+.price-item{background:var(--c-surface);border-radius:6px;padding:8px 10px;border:0.5px solid var(--c-border)}
 .price-item-label{font-size:11px;color:var(--c-n-aaa);margin-bottom:2px}
 .price-item-val{font-size:15px;font-weight:700;color:var(--c-brand-d)}
 .price-item-val.muted{color:var(--c-n-bbb);font-size:13px;font-weight:400}
@@ -208,7 +218,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .price-summary-val{font-size:20px;font-weight:700;color:var(--c-brand-d)}
 .price-summary-na{font-size:14px;color:var(--c-n-aaa)}
 .result-btns{display:flex;gap:8px;margin-top:12px}
-.btn-add{flex:1;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.btn-add{flex:1;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .btn-wrong{padding:12px 14px;background:var(--c-surface);color:var(--c-n-555);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .btn-result-secondary{width:100%;margin-top:8px;padding:11px;background:transparent;color:var(--c-n-888);border:none;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:5px}
 .btn-result-secondary:active{background:var(--c-bg)}
@@ -216,25 +226,25 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 /* ── Manual search ── */
 .manual-section{padding:0 14px 14px;display:flex;gap:8px}
 .manual-input{flex:1;padding:12px 14px;font-size:15px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
-.manual-input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(29,158,117,0.15)}
+.manual-input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
 .btn-search{padding:12px 14px;background:var(--c-mint);color:var(--c-brand-dd);border:0.5px solid var(--c-mint-bd);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;min-width:48px;display:flex;align-items:center;justify-content:center}
 .btn-search:disabled{opacity:0.5;cursor:not-allowed}
 
 /* ── Collection ── */
-.section-header{padding:8px 14px 6px;display:flex;justify-content:space-between;align-items:center}
-.section-title{font-size:16px;font-weight:600}
+.section-header{padding:26px 14px 8px;display:flex;justify-content:space-between;align-items:center}
+.section-title{font-size:21px;font-weight:900}
 .section-count{font-size:12px;color:var(--c-n-888)}
 /* Collection search */
 .coll-search-row{padding:0 14px 10px;position:relative}
 .coll-search-icon{position:absolute;left:26px;top:50%;transform:translateY(-50%);color:var(--c-n-aaa);font-size:16px;pointer-events:none;margin-top:-5px}
 .coll-search-input{width:100%;padding:10px 12px 10px 38px;font-size:14px;border:0.5px solid var(--c-bd2);border-radius:10px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
-.coll-search-input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(29,158,117,0.15)}
+.coll-search-input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
 /* Toolbar */
 .coll-toolbar{padding:0 14px 10px;display:flex;gap:8px;align-items:center}
 .toolbar-btn{display:flex;align-items:center;gap:6px;padding:9px 14px;font-size:13px;font-weight:600;border:0.5px solid var(--c-bd2);border-radius:10px;background:var(--c-surface);color:var(--c-n-444);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;flex-shrink:0}
 .toolbar-btn[aria-expanded="true"]{background:var(--c-mint);border-color:var(--c-mint-bd);color:var(--c-brand-dd)}
 .filter-count-badge{background:var(--c-brand);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.toolbar-sort{flex:1;padding:9px 32px 9px 12px;font-size:13px;border:0.5px solid var(--c-bd2);border-radius:10px;background:var(--c-surface);color:var(--c-text);font-family:inherit;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.toolbar-sort{flex:1;min-width:0;padding:9px 32px 9px 12px;font-size:13px;border:0.5px solid var(--c-bd2);border-radius:10px;background:var(--c-surface);color:var(--c-text);font-family:inherit;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
 /* Collapsible filter panel */
 .filter-panel{padding:12px 14px;margin:0 14px 12px;background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:12px}
 .filter-group{margin-bottom:12px}
@@ -244,35 +254,39 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .chip{font-size:12px;padding:6px 12px;border-radius:999px;border:0.5px solid var(--c-bd2);background:var(--c-surface);color:var(--c-n-666);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:all 0.12s}
 .chip.active{background:var(--c-mint);border-color:var(--c-mint-bd);color:var(--c-brand-dd);font-weight:600}
 .filter-reset{margin-top:12px;width:100%;padding:9px;font-size:13px;color:#A32D2D;background:#FCEBEB;border:0.5px solid #F0B0B0;border-radius:8px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
-.coll-grid{padding:0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.coll-card{background:var(--c-surface);border-radius:12px;border:0.5px solid var(--c-border);padding:10px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 0.1s}
+.coll-grid{padding:8px 14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.coll-card{background:var(--c-surface);border-radius:18px;border:3px solid var(--ty);box-shadow:0 4px 0 var(--c-edge);padding:7px 7px 10px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 0.1s}
 .coll-card:active{transform:scale(0.97)}
 /* Newest card gets a subtle gold glow + NEU badge */
-.coll-card.newest{border-color:var(--c-gold);box-shadow:0 0 0 2px rgba(240,180,41,0.25)}
-.coll-badge-new{position:absolute;top:-6px;left:8px;background:var(--c-gold);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;z-index:2;letter-spacing:0.03em;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
-.coll-thumb{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;margin-bottom:8px;background:var(--c-ph)}
-.coll-thumb-ph{width:100%;aspect-ratio:3/4;background:var(--c-ph);border-radius:6px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--c-n-ccc)}
-.coll-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
+.coll-card.newest{outline:3px solid var(--c-yellow)}
+.coll-badge-new{position:absolute;top:-10px;left:8px;background:var(--c-yellow);color:var(--c-ink);font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;z-index:4;transform:rotate(-4deg)}
+.coll-thumb{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--c-ph)}
+.coll-thumb-ph{width:100%;aspect-ratio:5/7;background:var(--c-ph);border-radius:10px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--c-n-ccc)}
+.coll-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
 .coll-set{font-size:11px;color:var(--c-n-888);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
 .coll-release{font-size:10px;color:var(--c-n-aaa);margin-bottom:5px}
-.coll-price{font-size:14px;font-weight:700;color:var(--c-brand-d)}
+.coll-price{font-size:16px;font-weight:900;color:var(--c-brand-d)}
 .coll-price.no-price{color:var(--c-n-bbb);font-weight:400;font-size:12px}
 .coll-del{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.95);border:0.5px solid var(--c-bd2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--c-n-888);-webkit-tap-highlight-color:transparent;z-index:3}
 .coll-del:active{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
 .empty-state{text-align:center;padding:48px 20px;color:var(--c-n-aaa);grid-column:1/-1}
 .empty-state i{font-size:48px;display:block;margin-bottom:12px;opacity:0.5}
 .empty-state p{font-size:14px;line-height:1.6}
+/* Holo cards: rainbow frame + static foil sheen. No blend modes or endless
+   animation here — a long grid of those stutters on the iPhone 12. */
+.coll-card.holo{border-color:transparent;background:linear-gradient(var(--c-surface),var(--c-surface)) padding-box,linear-gradient(135deg,#FF5F6D,#FFC93C 28%,#3DDC97 50%,#3AA8FF 72%,#B25CFF) border-box}
+.coll-grid:not(.list-view) .coll-card.holo::after,.modal-img-wrap.holo::after{content:'';position:absolute;pointer-events:none;background:linear-gradient(115deg,transparent 22%,rgba(255,120,200,0.28) 36%,rgba(255,240,130,0.34) 46%,rgba(110,255,220,0.32) 56%,rgba(120,150,255,0.28) 66%,transparent 80%)}
+.coll-grid:not(.list-view) .coll-card.holo::after{top:7px;left:7px;right:7px;aspect-ratio:5/7;border-radius:10px}
 /* View toggle */
 .view-toggle{display:flex;gap:2px;background:var(--c-ph);border-radius:9px;padding:2px;flex-shrink:0}
 .view-btn{width:34px;height:34px;border:none;background:transparent;border-radius:7px;color:var(--c-n-888);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;-webkit-tap-highlight-color:transparent}
-.view-btn.active{background:var(--c-surface);color:var(--c-brand);box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.view-btn.active{background:var(--c-surface);color:var(--c-brand-d);box-shadow:0 1px 2px rgba(0,0,0,0.08)}
 /* Collection body wraps grid + alphabet bar */
 .coll-body{position:relative}
 .coll-body.has-alpha .coll-grid{padding-right:28px}
 /* Compact list view */
 .coll-grid.list-view{display:flex;flex-direction:column;gap:6px;padding-right:28px}
-.coll-grid.list-view .coll-card{display:flex;align-items:center;gap:10px;padding:8px 10px}
-.coll-grid.list-view .coll-card.newest{box-shadow:0 0 0 1.5px rgba(240,180,41,0.3)}
+.coll-grid.list-view .coll-card{display:flex;align-items:center;gap:10px;padding:7px 8px;border-width:0 0 0 7px;border-radius:14px}
 .coll-grid.list-view .coll-thumb,.coll-grid.list-view .coll-thumb-ph{width:38px;height:53px;aspect-ratio:auto;margin-bottom:0;flex-shrink:0;font-size:18px}
 .coll-grid.list-view .list-info{flex:1;min-width:0}
 .coll-grid.list-view .coll-name{margin-bottom:1px}
@@ -280,7 +294,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .coll-grid.list-view .coll-release{display:none}
 .coll-grid.list-view .list-price{flex-shrink:0;text-align:right}
 .coll-grid.list-view .coll-price{font-size:13px}
-.coll-grid.list-view .coll-badge-new{position:static;margin-right:4px}
+.coll-grid.list-view .coll-badge-new{position:static;margin-right:6px;display:inline-block}
 .coll-grid.list-view .coll-del{position:static;margin-left:4px;width:30px;height:30px;background:transparent;border:none}
 /* Set-grouped view */
 .set-group{margin-bottom:6px}
@@ -293,25 +307,28 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .set-group-chevron{font-size:18px;color:var(--c-n-bbb);transition:transform 0.2s}
 .set-group.collapsed .set-group-chevron{transform:rotate(-90deg)}
 .set-group.collapsed .set-group-cards{display:none}
-.set-group-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.set-group-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-bottom:14px}
 /* Alphabet jump bar */
 .alpha-bar{position:absolute;right:2px;top:0;bottom:0;width:22px;display:none;flex-direction:column;justify-content:center;gap:0;z-index:5;padding:4px 0}
 .alpha-bar.show{display:flex}
-.alpha-bar button{flex:0 0 auto;border:none;background:transparent;color:var(--c-brand);font-size:10px;font-weight:700;line-height:1;padding:1px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;width:100%;text-align:center}
+.alpha-bar button{flex:0 0 auto;border:none;background:transparent;color:var(--c-brand-d);font-size:10px;font-weight:700;line-height:1;padding:1px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;width:100%;text-align:center}
 .alpha-bar button:active{color:var(--c-brand-dd);transform:scale(1.4)}
 .alpha-bar button:disabled{color:var(--c-n-ccc);cursor:default}
 
 /* ── Modal ── */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 14px 40px}
 .modal-bg.open{display:block}
-.modal{background:var(--c-surface);border-radius:16px;padding:16px;max-width:440px;margin:0 auto;position:relative}
-.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--c-bg);border:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--c-n-555);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.modal-img-wrap{display:flex;gap:14px;margin-bottom:12px}
-.modal-img{width:110px;height:154px;object-fit:cover;border-radius:8px;border:0.5px solid var(--c-border);flex-shrink:0}
-.modal-img-ph{width:110px;height:154px;background:var(--c-ph);border-radius:8px;border:0.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--c-n-ccc);flex-shrink:0}
-.modal-card-info{flex:1;min-width:0;padding-top:4px}
-.modal-name{font-size:18px;font-weight:700;margin-bottom:4px;line-height:1.3}
-.modal-meta{font-size:12px;color:var(--c-n-888);margin-bottom:2px;display:flex;align-items:center;gap:4px}
+.modal{background:var(--c-surface);border-radius:22px;padding:16px;max-width:440px;margin:0 auto;position:relative}
+.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--c-bg);border:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--c-n-555);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3}
+.modal-img-wrap{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin:-16px -16px 12px;padding:22px 16px 0;border-radius:22px 22px 0 0;background:repeating-conic-gradient(from 0deg at 50% 172px,rgba(255,255,255,0.13) 0 9deg,transparent 9deg 18deg) 0 0/100% 250px no-repeat,linear-gradient(var(--ty),var(--ty)) 0 0/100% 250px no-repeat}
+.modal-img{width:210px;height:294px;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px rgba(5,10,40,0.4);flex-shrink:0;animation:cardIn 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+.modal-img-wrap.holo::after{top:22px;left:50%;width:210px;height:294px;margin-left:-105px;border-radius:12px;background-size:300% 100%;background-repeat:no-repeat;animation:holoSweep 1.4s 0.3s ease-out both}
+@keyframes cardIn{from{transform:translateY(40px) rotate(-8deg) scale(0.8);opacity:0}}
+@keyframes holoSweep{from{background-position:120% 0}to{background-position:50% 0}}
+.modal-img-ph{width:210px;height:294px;background:var(--c-ph);border-radius:12px;border:0.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--c-n-ccc);flex-shrink:0}
+.modal-card-info{width:100%;min-width:0}
+.modal-name{font-size:26px;font-weight:900;margin-bottom:4px;line-height:1.3}
+.modal-meta{font-size:12px;color:var(--c-n-888);margin-bottom:2px;display:flex;align-items:center;justify-content:center;gap:4px}
 .modal-release{font-size:12px;color:var(--c-n-aaa);margin-bottom:8px}
 .modal-section-title{font-size:11px;font-weight:600;color:var(--c-n-888);text-transform:uppercase;letter-spacing:0.04em;margin:14px 0 8px}
 .modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
@@ -319,7 +336,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .btn-close-modal{padding:11px;background:var(--c-surface);color:var(--c-n-888);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%;text-align:center}
 
 /* ── Undo toast ── */
-#undoBar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--c-text);color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;pointer-events:auto;opacity:0;transition:opacity 0.2s;white-space:nowrap;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
+#undoBar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111A36;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;pointer-events:auto;opacity:0;transition:opacity 0.2s;white-space:nowrap;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
 #undoBar.show{opacity:1}
 #undoBar button{background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
 
@@ -338,20 +355,20 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 /* Set progress */
 .set-progress-section{padding:14px 14px 0}
 .set-progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.set-progress-title{font-size:16px;font-weight:600;display:flex;align-items:center;gap:6px}
-.set-progress-grid{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+.set-progress-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px}
+.set-progress-grid{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
 .set-progress-grid::-webkit-scrollbar{display:none}
-.set-card{background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:12px;padding:12px;min-width:200px;flex-shrink:0}
+.set-card{background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:12px 14px;min-width:200px;flex-shrink:0}
 .set-card.complete{border-color:var(--c-brand);background:linear-gradient(180deg,var(--c-brand-tint),var(--c-surface))}
 .set-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
-.set-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-name{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .set-complete-badge{font-size:11px;font-weight:600;color:var(--c-brand-d);display:flex;align-items:center;gap:3px;flex-shrink:0}
 .set-serie{font-size:11px;color:var(--c-n-aaa);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.set-bar-track{height:8px;background:var(--c-track);border-radius:999px;overflow:hidden;margin-bottom:6px}
-.set-bar-fill{height:100%;background:linear-gradient(90deg,var(--c-brand),#5DE0B0);border-radius:999px;transition:width 0.4s ease}
+.set-bar-track{height:12px;background:var(--c-track);border-radius:999px;overflow:hidden;margin-bottom:6px}
+.set-bar-fill{height:100%;background:linear-gradient(90deg,var(--c-brand),#22C1FF);border-radius:999px;transition:width 0.4s ease}
 .set-count{font-size:12px;color:var(--c-n-666);font-weight:500}
 .set-card-arrow{font-size:16px;color:var(--c-n-bbb);flex-shrink:0}
-.set-card-cta{font-size:11px;color:var(--c-brand);font-weight:600;margin-top:6px}
+.set-card-cta{font-size:11px;color:var(--c-brand-d);font-weight:600;margin-top:6px}
 /* Set detail modal */
 .set-detail-head{margin-bottom:12px;padding-right:36px}
 .set-detail-title{font-size:18px;font-weight:700;margin-bottom:2px}
@@ -374,7 +391,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .backup-section{padding:16px 14px 0}
 .backup-card{background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:12px;padding:14px}
 .backup-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
-.backup-head i{font-size:22px;color:var(--c-brand);flex-shrink:0;margin-top:1px}
+.backup-head i{font-size:22px;color:var(--c-brand-d);flex-shrink:0;margin-top:1px}
 .backup-title{font-size:14px;font-weight:600;margin-bottom:2px}
 .backup-sub{font-size:12px;color:var(--c-n-888);line-height:1.4}
 .backup-btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -386,10 +403,10 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 /* "Spielen" hub — single collapsible group for Challenge + Sets + Achievements */
 .play-hub{margin-top:6px}
 .play-hub-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.play-hub-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:7px}
+.play-hub-title{font-size:21px;font-weight:900;display:flex;align-items:center;gap:7px}
 .play-hub-right{display:flex;align-items:center;gap:8px;min-width:0}
 .play-hub-summary{font-size:11px;color:var(--c-n-888);display:none;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
-.play-hub-summary i{font-size:12px;color:var(--c-brand)}
+.play-hub-summary i{font-size:12px;color:var(--c-brand-d)}
 .play-hub-chevron{font-size:18px;color:var(--c-n-bbb);transition:transform 0.2s;flex-shrink:0}
 .play-hub.collapsed .play-hub-chevron{transform:rotate(-90deg)}
 .play-hub.collapsed .play-hub-summary{display:flex}
@@ -400,15 +417,15 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .play-hub-body .achievements-section{padding-top:14px}
 /* Weekly challenge */
 .challenge-section{padding:14px 14px 0}
-.challenge-card{background:linear-gradient(135deg,#2B6CB0,var(--c-brand));border-radius:14px;padding:14px;color:#fff;box-shadow:0 4px 14px rgba(29,158,117,0.25)}
-.challenge-card.done{background:linear-gradient(135deg,var(--c-brand),var(--c-brand-d))}
+.challenge-card{background:linear-gradient(135deg,#D9361E,#C21F63);border-radius:20px;padding:16px;color:#fff;box-shadow:0 5px 0 #8A1546}
+.challenge-card.done{background:linear-gradient(135deg,#12804F,#0B6B5B);box-shadow:0 5px 0 #084A3F}
 .challenge-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .challenge-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:flex;align-items:center;gap:5px;opacity:0.95}
 .challenge-counter{font-size:11px;font-weight:700;background:rgba(255,255,255,0.2);padding:3px 9px;border-radius:999px}
 .challenge-body{display:flex;align-items:center;gap:13px}
-.challenge-icon{font-size:30px;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.challenge-icon{font-size:36px;width:64px;height:64px;border-radius:18px;transform:rotate(-5deg);background:var(--c-yellow);color:var(--c-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .challenge-info{flex:1;min-width:0}
-.challenge-title{font-size:17px;font-weight:700;margin-bottom:2px}
+.challenge-title{font-size:21px;font-weight:900;line-height:1.15;margin-bottom:2px}
 .challenge-desc{font-size:12.5px;line-height:1.4;opacity:0.92;margin-bottom:7px}
 .ch-status{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px}
 .ch-status.open{background:rgba(255,255,255,0.18)}
@@ -417,38 +434,36 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 /* Achievements */
 .achievements-section{padding:16px 14px 0}
 .achievements-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.achievements-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--c-n-444)}
+.achievements-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--c-text)}
 .achievements-count{font-size:13px;color:var(--c-n-888);font-weight:600;background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:999px;padding:3px 10px}
-.achievements-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.ach-badge{background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:12px;padding:10px 6px 8px;text-align:center;transition:transform 0.1s;cursor:pointer;font-family:inherit;width:100%;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center}
+.achievements-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
+.ach-badge{background:none;border:none;padding:0 2px;text-align:center;transition:transform 0.1s;cursor:pointer;font-family:inherit;width:100%;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center}
 .ach-badge:active{transform:scale(0.95)}
-.ach-badge.unlocked{border-color:var(--c-gold);background:linear-gradient(180deg,var(--c-gold-tint),var(--c-surface))}
-.ach-badge.locked{opacity:0.7}
-.ach-badge-icon{font-size:24px;margin-bottom:4px}
-.ach-badge.unlocked .ach-badge-icon{color:var(--c-gold)}
-.ach-badge.locked .ach-badge-icon{color:var(--c-n-bbb)}
-.ach-badge.secret .ach-badge-icon{color:var(--c-n-ccc)}
-.ach-badge-title{font-size:10px;font-weight:600;color:var(--c-n-555);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.ach-badge.locked .ach-badge-title{color:var(--c-n-999)}
+.ach-badge-icon{font-size:28px;margin-bottom:6px;width:58px;height:62px;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.ach-badge.unlocked .ach-badge-icon{color:#5A3A00;background:linear-gradient(150deg,#FFF0A8 0 34%,#FFD43B 34% 66%,#F0A800 66%)}
+.ach-badge.locked .ach-badge-icon{color:var(--c-n-bbb);background:var(--c-track)}
+.ach-badge.secret .ach-badge-icon{color:var(--c-n-aaa)}
+.ach-badge-title{font-size:11px;font-weight:800;color:var(--c-text);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ach-badge.locked .ach-badge-title{color:var(--c-n-888)}
 /* Mini progress bar inside a locked badge */
 .ach-bar-track{height:5px;background:var(--c-track);border-radius:999px;overflow:hidden;width:100%;margin-top:6px}
-.ach-bar-fill{height:100%;background:linear-gradient(90deg,var(--c-brand),#5DE0B0);border-radius:999px;transition:width 0.4s ease}
+.ach-bar-fill{height:100%;background:linear-gradient(90deg,var(--c-brand),#22C1FF);border-radius:999px;transition:width 0.4s ease}
 .ach-bar-track.big{height:9px;margin-top:12px}
-.ach-badge-prog{font-size:9px;color:var(--c-brand-d);font-weight:600;margin-top:3px}
+.ach-badge-prog{font-size:10px;color:var(--c-brand-d);font-weight:700;margin-top:3px}
 /* "Nächster Erfolg" nudge */
 .next-achievement{margin-bottom:12px}
-.next-ach{display:flex;align-items:center;gap:12px;width:100%;background:linear-gradient(180deg,var(--c-brand-tint),var(--c-surface));border:0.5px solid var(--c-mint-bd);border-radius:12px;padding:12px;cursor:pointer;font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.next-ach{display:flex;align-items:center;gap:12px;width:100%;background:var(--c-surface);border:none;border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:12px;cursor:pointer;font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
 .next-ach:active{transform:scale(0.99)}
-.next-ach-icon{font-size:26px;color:var(--c-brand);flex-shrink:0;width:42px;height:42px;border-radius:50%;background:var(--c-mint);display:flex;align-items:center;justify-content:center}
+.next-ach-icon{font-size:26px;color:var(--c-brand-d);flex-shrink:0;width:42px;height:42px;border-radius:50%;background:var(--c-mint);display:flex;align-items:center;justify-content:center}
 .next-ach-body{flex:1;min-width:0}
-.next-ach-label{font-size:10px;font-weight:700;color:var(--c-brand);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1px}
+.next-ach-label{font-size:10px;font-weight:700;color:var(--c-brand-d);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1px}
 .next-ach-title{font-size:13px;font-weight:600;color:var(--c-text);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .next-ach-rem{color:var(--c-brand-d);font-weight:700}
 .next-ach-prog{font-size:13px;font-weight:700;color:var(--c-brand-d);flex-shrink:0}
 /* Achievement detail modal */
 .ach-detail{text-align:center;padding:8px 4px 0}
 .ach-detail-icon{font-size:52px;width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
-.ach-detail-icon.unlocked{color:var(--c-gold);background:linear-gradient(180deg,var(--c-gold-tint),#FDF3D6);border:2px solid var(--c-gold)}
+.ach-detail-icon.unlocked{color:var(--c-gold);background:var(--c-gold-tint);border:2px solid var(--c-gold)}
 .ach-detail-icon.locked{color:var(--c-n-bbb);background:var(--c-bg);border:2px solid var(--c-border)}
 .ach-detail-title{font-size:20px;font-weight:700;margin-bottom:8px}
 .ach-detail-desc{font-size:14px;color:var(--c-n-666);line-height:1.5;margin-bottom:4px}
@@ -456,14 +471,14 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .ach-detail-status.done{color:var(--c-brand-d)}
 .ach-detail-date{font-size:12px;color:var(--c-n-aaa);margin-top:6px}
 .ach-detail-prog{font-size:13px;font-weight:700;color:var(--c-brand-d);margin-top:8px}
-.ach-detail-rem{font-size:13px;color:#7A4800;font-weight:600;margin-top:8px}
+.ach-detail-rem{font-size:13px;color:var(--c-n-444);font-weight:600;margin-top:8px}
 /* Achievement unlock popup */
 #achievementPop{position:fixed;top:0;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;z-index:10000;pointer-events:none;padding:20px}
 #achievementPop.show{display:flex;animation:achFade 0.3s ease}
-.ach-pop-inner{background:var(--c-surface);border-radius:20px;padding:28px 32px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.25);border:2px solid var(--c-gold);max-width:300px;animation:achPop 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+.ach-pop-inner{background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,212,59,0.22) 0 9deg,transparent 9deg 18deg) var(--c-surface);border-radius:26px;padding:28px 32px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.25);border:4px solid var(--c-yellow);max-width:300px;animation:achPop 0.4s cubic-bezier(0.34,1.56,0.64,1)}
 .ach-pop-icon{font-size:56px;color:var(--c-gold);margin-bottom:8px;animation:achSpin 0.6s ease}
-.ach-pop-label{font-size:12px;font-weight:700;color:var(--c-gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
-.ach-pop-title{font-size:22px;font-weight:700;color:var(--c-text);margin-bottom:4px}
+.ach-pop-label{font-size:13px;font-weight:800;color:var(--c-brand-d);margin-bottom:6px}
+.ach-pop-title{font-size:27px;font-weight:900;color:var(--c-text);margin-bottom:4px}
 .ach-pop-desc{font-size:13px;color:var(--c-n-888);line-height:1.4}
 @keyframes achFade{from{opacity:0}to{opacity:1}}
 @keyframes achPop{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}
@@ -473,16 +488,18 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 .confetti-piece{position:absolute;top:-20px;width:9px;height:9px;border-radius:2px;animation:confettiFall linear forwards}
 @keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg);opacity:0.9}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.modal-img,.modal-img-wrap.holo::after{animation:none}}
 /* ── Dark mode (folgt iOS-Systemeinstellung) ── */
 @media (prefers-color-scheme: dark){
 :root{
-  --c-bg:#15171a; --c-surface:#1e2126; --c-surface-2:#24282e; --c-ph:#2b3037;
-  --c-border:#30353c; --c-bd2:#3a404a; --c-track:#343a42; --c-text:#eceef1;
-  --c-n-444:#d3d6da; --c-n-555:#c7cacf; --c-n-666:#b8bcc2; --c-n-888:#9aa0a7;
-  --c-n-999:#8d9399; --c-n-aaa:#7f858c; --c-n-bbb:#727880; --c-n-ccc:#5c626b;
-  --c-brand-d:#46c89b; --c-brand-dd:#74e3bd;
-  --c-mint:#163029; --c-mint-bd:#21503f;
-  --c-gold-tint:#2b2616; --c-brand-tint:#15241f;
+  --c-bg:#0B1230; --c-surface:#17204A; --c-surface-2:#1D2858; --c-ph:#243066;
+  --c-border:#2B3873; --c-bd2:#3A4A8C; --c-track:#2C3970; --c-text:#F0F4FF;
+  --c-n-444:#D8E0F8; --c-n-555:#CBD5F2; --c-n-666:#BAC6E8; --c-n-888:#A3B1DA;
+  --c-n-999:#98A7D2; --c-n-aaa:#8E9DCB; --c-n-bbb:#8090C0; --c-n-ccc:#5E6DA3;
+  --c-brand-d:#8FB1FF; --c-brand-dd:#BDD1FF;
+  --c-mint:#22306B; --c-mint-bd:#3F56A8;
+  --c-gold-tint:#3A3218; --c-brand-tint:#1C2858;
+  --c-edge:#070C22;
 }
 }
 
@@ -530,50 +547,11 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
     <button class="onboarding-cta" onclick="dismissOnboarding()"><i class="ti ti-arrow-down" aria-hidden="true"></i> <span data-i18n="ob.cta">Los geht's!</span></button>
   </section>
 
-  <!-- "Spielen" hub — groups Challenge + Set progress + Achievements under one
-       collapsible header so the home screen stays tidy. -->
-  <section class="play-hub" id="playHub" style="display:none">
-    <div class="play-hub-header" onclick="togglePlayHub()" role="button" tabindex="0" aria-label="Spielen-Bereich ein-/ausklappen" onkeydown="if(event.key==='Enter'||event.key===' ')togglePlayHub()">
-      <h2 class="play-hub-title"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i> <span data-i18n="section.play">Spielen</span></h2>
-      <div class="play-hub-right">
-        <span class="play-hub-summary" id="playHubSummary" aria-hidden="true"></span>
-        <i class="ti ti-chevron-down play-hub-chevron" aria-hidden="true"></i>
-      </div>
-    </div>
-    <div class="play-hub-body" id="playHubBody">
-
-      <!-- Weekly challenge — a fresh little quest each week -->
-      <section class="challenge-section" id="weeklyChallenge" aria-label="Challenge der Woche" style="display:none"></section>
-
-      <!-- Set progress — the retention loop: "what do I still need?" -->
-      <section class="set-progress-section" id="setProgress" aria-label="Set-Fortschritt" style="display:none">
-        <div class="set-progress-header">
-          <h2 class="set-progress-title"><i class="ti ti-stack-2" aria-hidden="true"></i> <span data-i18n="section.setProgress">Set-Fortschritt</span></h2>
-        </div>
-        <div class="set-progress-grid"></div>
-      </section>
-
-      <!-- Achievements — collectible badges -->
-      <section class="achievements-section" id="achievementsSection" aria-label="Erfolge" style="display:none">
-        <div class="achievements-header">
-          <h2 class="achievements-title"><i class="ti ti-award" aria-hidden="true"></i> <span data-i18n="section.achievements">Erfolge</span></h2>
-          <span class="achievements-count" id="achievementsCount">0 / 0</span>
-        </div>
-        <div class="next-achievement" id="nextAchievement" style="display:none"></div>
-        <div class="achievements-grid" id="achievementsGrid"></div>
-      </section>
-
-    </div>
-  </section>
-
-  <!-- API-Key & Backup leben jetzt im Einstellungen-Modal (Zahnrad oben). -->
-  <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importCollection(event)"/>
-
   <!-- Scan -->
   <section class="scan-section" aria-label="Karte scannen oder suchen">
     <div class="scan-trigger" id="scanTrigger" onclick="startScan()" role="button" tabindex="0" aria-label="Kamera öffnen um eine Karte zu scannen" onkeydown="if(event.key==='Enter'||event.key===' ')startScan()">
       <div class="icon" aria-hidden="true"><i class="ti ti-camera"></i></div>
-      <h2 data-i18n="scan.title" style="font-size:16px;font-weight:600;color:var(--c-brand-dd);margin-bottom:4px">Karte scannen</h2>
+      <h2 data-i18n="scan.title">Karte scannen</h2>
       <p data-i18n="scan.sub">Kamera öffnen → fotografieren → Edition wählen</p>
     </div>
 
@@ -654,6 +632,45 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
       <i class="ti ti-search" aria-hidden="true"></i>
     </button>
   </div>
+
+  <!-- "Spielen" hub — groups Challenge + Set progress + Achievements under one
+       collapsible header so the home screen stays tidy. -->
+  <section class="play-hub" id="playHub" style="display:none">
+    <div class="play-hub-header" onclick="togglePlayHub()" role="button" tabindex="0" aria-label="Spielen-Bereich ein-/ausklappen" onkeydown="if(event.key==='Enter'||event.key===' ')togglePlayHub()">
+      <h2 class="play-hub-title"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i> <span data-i18n="section.play">Spielen</span></h2>
+      <div class="play-hub-right">
+        <span class="play-hub-summary" id="playHubSummary" aria-hidden="true"></span>
+        <i class="ti ti-chevron-down play-hub-chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="play-hub-body" id="playHubBody">
+
+      <!-- Weekly challenge — a fresh little quest each week -->
+      <section class="challenge-section" id="weeklyChallenge" aria-label="Challenge der Woche" style="display:none"></section>
+
+      <!-- Set progress — the retention loop: "what do I still need?" -->
+      <section class="set-progress-section" id="setProgress" aria-label="Set-Fortschritt" style="display:none">
+        <div class="set-progress-header">
+          <h2 class="set-progress-title"><i class="ti ti-stack-2" aria-hidden="true"></i> <span data-i18n="section.setProgress">Set-Fortschritt</span></h2>
+        </div>
+        <div class="set-progress-grid"></div>
+      </section>
+
+      <!-- Achievements — collectible badges -->
+      <section class="achievements-section" id="achievementsSection" aria-label="Erfolge" style="display:none">
+        <div class="achievements-header">
+          <h2 class="achievements-title"><i class="ti ti-award" aria-hidden="true"></i> <span data-i18n="section.achievements">Erfolge</span></h2>
+          <span class="achievements-count" id="achievementsCount">0 / 0</span>
+        </div>
+        <div class="next-achievement" id="nextAchievement" style="display:none"></div>
+        <div class="achievements-grid" id="achievementsGrid"></div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- API-Key & Backup leben jetzt im Einstellungen-Modal (Zahnrad oben). -->
+  <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importCollection(event)"/>
 
   <!-- Collection -->
   <section aria-label="Meine Sammlung">
@@ -751,7 +768,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:-apple-system,Blin
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v25';
+const APP_VERSION = 'v26';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1235,6 +1252,11 @@ function esc(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// Element colour + holo foil for a card tile (older scans have no types → brand blue)
+const HOLO_RE = /holo|double|ultra|secret|hyper|illustration|special|radiant|amazing|shiny/i;
+function cardLook(c) {
+  return { type: `data-type="${esc(c.types?.[0] || '')}"`, holo: HOLO_RE.test(c.rarity || '') ? 'holo' : '' };
+}
 function fmtPrice(v) {
   if (v == null) return null;
   return '€' + parseFloat(v).toFixed(2);
@@ -1645,7 +1667,7 @@ async function openSetDetail(setId) {
       ${setSerie ? `<div class="set-detail-serie">${esc(setSerie)}</div>` : ''}
     </div>
     <div style="text-align:center;padding:40px 16px;color:var(--c-n-888)">
-      <i class="ti ti-loader-2" style="font-size:32px;animation:spin 1s linear infinite;display:block;margin-bottom:10px;color:#1D9E75"></i>
+      <i class="ti ti-loader-2" style="font-size:32px;animation:spin 1s linear infinite;display:block;margin-bottom:10px;color:var(--c-brand-d)"></i>
       ${esc(t('set.loading'))}
     </div>`;
 
@@ -1770,7 +1792,7 @@ function cardGridHtml(c, isNewest) {
     ? `<div class="coll-release"><i class="ti ti-calendar" style="font-size:10px;vertical-align:-1px" aria-hidden="true"></i> ${esc(c.releaseDate)}</div>`
     : '';
   const newBadge = isNewest ? `<span class="coll-badge-new">${esc(t('coll.new'))}</span>` : '';
-  return `<article class="coll-card ${isNewest ? 'newest' : ''}" onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
+  return `<article class="coll-card ${isNewest ? 'newest' : ''} ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
     ${newBadge}
     ${img}${ph}
     <div class="coll-name">${esc(c.name)}</div>
@@ -1792,7 +1814,7 @@ function cardListHtml(c, isNewest) {
     ? `<div class="coll-price">${fmtPrice(c.price)}</div>`
     : `<div class="coll-price no-price">—</div>`;
   const newBadge = isNewest ? `<span class="coll-badge-new">${esc(t('coll.new'))}</span>` : '';
-  return `<article class="coll-card ${isNewest ? 'newest' : ''}" onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
+  return `<article class="coll-card ${isNewest ? 'newest' : ''} ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
     ${img}${ph}
     <div class="list-info">
       <div class="coll-name">${newBadge}${esc(c.name)}</div>
@@ -1828,7 +1850,7 @@ function renderSetGroups(grid, cards, newestUid) {
     return `<div class="set-group ${collapsed}" data-set="${esc(g.id)}">
       <div class="set-group-header" onclick="toggleSetGroup('${esc(g.id)}')">
         <div class="set-group-title">
-          <i class="ti ti-folder" aria-hidden="true" style="color:#1D9E75"></i>
+          <i class="ti ti-folder" aria-hidden="true"></i>
           <span class="name">${esc(g.name)}</span>
         </div>
         <div class="set-group-meta">
@@ -1957,7 +1979,7 @@ function openModal(uid) {
 
   document.getElementById('modalContent').innerHTML = `
     <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
-    <div class="modal-img-wrap">
+    <div class="modal-img-wrap ${cardLook(c).holo}" ${cardLook(c).type}>
       ${img}${ph}
       <div class="modal-card-info">
         <div class="modal-name" id="modalCardName">${esc(c.name)}${num}</div>
@@ -3413,7 +3435,7 @@ function updatePlayHub() {
 
 // Lightweight confetti — no library, pure DOM
 function fireConfetti() {
-  const colors = ['#1D9E75', '#F0B429', '#E24B4A', '#5DE0B0', '#7F77DD'];
+  const colors = ['#2457FF', '#FFD43B', '#FF4F5E', '#3DDC97', '#B25CFF'];
   const container = document.createElement('div');
   container.className = 'confetti-container';
   for (let i = 0; i < 40; i++) {
@@ -3524,7 +3546,7 @@ function maybeShowInstallHint() {
   bar.id = 'installHint';
   bar.innerHTML = `
     <div style="display:flex;align-items:center;gap:10px">
-      <i class="ti ti-device-mobile-share" style="font-size:22px;color:#1D9E75;flex-shrink:0"></i>
+      <i class="ti ti-device-mobile-share" style="font-size:22px;color:#2457FF;flex-shrink:0"></i>
       <div style="flex:1;font-size:13px;line-height:1.4;color:#1a1a18">
         <strong>Als App installieren:</strong> Tippe auf <i class="ti ti-share" style="vertical-align:-2px"></i> und dann „Zum Home-Bildschirm".
       </div>

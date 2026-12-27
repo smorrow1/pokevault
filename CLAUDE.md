@@ -67,15 +67,21 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_lang` — UI-Sprache `de`|`en` (Default = Gerätesprache)
 
 ### CSS / Theming
+- **Look (seit v26):** Blau/Gelb im Sammelkarten-Spiel-Stil. Schrift `ui-rounded` (auf iOS SF Rounded,
+  kein Download), Buttons mit fester Unterkante (`--c-press`/`--c-edge`), Strahlen-Muster per
+  `repeating-conic-gradient`. Kartenrahmen in **Typ-Farbe** (`data-type` → `--ty`, aus `types[0]`;
+  ältere Scans ohne `types` bekommen Blau), **Holo-Rahmen** über `cardLook()`/`HOLO_RE`. In Listen
+  KEINE Endlos-Animationen oder Blend-Modes (iPhone 12). Scan + Suche stehen über „Spielen".
 - **Design-Tokens** liegen in `:root`: Marke (`--c-brand`, `--c-brand-d/-dd`), Flächen
   (`--c-surface`, `--c-surface-2`, `--c-ph`), Text (`--c-text`, `--c-n-444…ccc` Grautöne),
   Rahmen (`--c-border`, `--c-bd2`, `--c-track`), Akzente (`--c-mint`, `--c-mint-bd`, `--c-gold`,
   `--c-gold-tint`, `--c-brand-tint`) und **`--c-on-brand`/`--c-on-brand-2`** (helle Schrift auf
-  der grünen Topbar — bleiben in BEIDEN Modi hell!). Neue Kernfarben über Tokens.
+  der blauen Topbar — bleiben in BEIDEN Modi hell!). Neue Kernfarben über Tokens.
 - **Dark Mode**: `@media (prefers-color-scheme: dark)` überschreibt die Tokens (folgt der
   iOS-Systemeinstellung, kein manueller Schalter). **Regeln, nicht regressieren:**
-  - `--c-mint`/`--c-mint-bd` sind **Flächen/Border** (werden dunkel) — für helle Schrift auf
-    Grün **`--c-on-brand`** nutzen, sonst wird die Topbar-Schrift im Dark Mode unsichtbar.
+  - `--c-mint`/`--c-mint-bd` (historischer Name, seit v26 hellblau) sind **Flächen/Border** (werden
+    dunkel) — für helle Schrift auf Blau **`--c-on-brand`** nutzen, sonst wird die Topbar-Schrift im Dark Mode unsichtbar.
+  - `--c-brand` nicht als **Textfarbe** nutzen (zu dunkel im Dark Mode) → `--c-brand-d`.
   - `#fff` als **Fläche** → `var(--c-surface)`; `#fff` als **Schrift auf Farbe** bleibt `#fff`.
   - **Achtung:** Tokens NUR im `<style>`-Block und in `style="…"`-Attributen verwenden —
     NICHT in JS-Farb-Arrays (Konfetti) oder in `<head>`-Meta / SVG-Data-URIs (dort kein `var()`).
@@ -128,7 +134,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v17)
+## Features (Stand v26)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
