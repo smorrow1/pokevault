@@ -113,7 +113,8 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   hp,           // Zahl oder null (für KP-Challenges; nur bei neueren Scans gesetzt)
   types,        // Array, z.B. ["Fire"] (TCGdex EN; für Typ-Challenges)
   addedAt,      // Timestamp
-  nameDe        // optional: deutscher Name, vom Karten-Quiz nachgeladen (`name` ist englisch)
+  nameDe        // optional: deutscher Name, vom Karten-Quiz nachgeladen (`name` ist englisch),
+  duel          // optional: { hp, types, weak, atks } fürs Karten-Duell; hp 0 = kann nicht kämpfen
 }
 ```
 
@@ -205,6 +206,11 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Karten-Quiz** (Banner in „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
   werdenden Bild erkennen. `.quiz-img` zeigt nur das Artwork-Fenster, der Name darüber bleibt abgeschnitten.
   XP pro Tag gedeckelt (`QUIZ_XP_PER_DAY`), gespielt werden darf beliebig oft.
+- **Karten-Duell** (Banner in „Spielen", ab 6 Pokémon-Karten): zwei Spieler, das iPhone liegt zwischen ihnen, darum steht
+  die obere Hälfte auf dem Kopf (`.duel-half.far`). Je 3 Karten, 1 Kraft pro Zug, Angriffe kosten so viel Kraft wie auf der Karte.
+  Schaden nur über `duelDamage()`: Anteil der gegnerischen KP statt aufgedruckter Zahl, damit kleine Karten Chancen haben.
+  Nach Änderungen daran `node tests/duel.js`. Kampfdaten liegen als `duel` auf der Karte (offline spielbar), Kartentexte
+  (Münzwurf, Gift, Heilung) zählen nicht. Nach jedem `await` prüfen, ob `duel` noch dasselbe Spiel ist.
 - **3D-Karte** im Detail-Modal: `initTilt()` kippt `.card3d` zum Finger. `touch-action:pan-y` nicht entfernen,
   sonst lässt sich das Modal auf der Karte nicht mehr scrollen.
 - **Wochen-Challenges**: jede Woche eine neue Aufgabe (12er-Zyklus, Scan-to-complete),
