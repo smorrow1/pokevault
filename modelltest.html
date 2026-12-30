@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PokéVault Modelltest</title>
+<style>
+body{font:16px/1.45 ui-rounded,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#111A36;background:#EAF1FF}
+h1{font-size:26px}label{display:block;font-weight:700;margin:16px 0 6px}
+input{font-size:16px;width:100%;box-sizing:border-box;padding:10px;border:1px solid #A9C2FF;border-radius:10px;background:#fff}
+button{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#2457FF;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}#go{margin:18px 0;width:100%}
+.p{display:grid;grid-template-columns:110px 1fr;gap:14px;background:#fff;border-radius:14px;padding:12px;margin:12px 0}
+.p img{width:110px;border-radius:8px}.r{border-top:1px solid #D3DEF5;padding:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.r:first-child{border:0}.r small{display:block;color:#5F6B87}.ok{background:#12804F}.no{background:#C2283A}.r button{padding:8px 12px;min-width:92px}
+#sum{white-space:pre-wrap;background:#fff;border-radius:14px;padding:14px}
+</style></head><body>
+<h1>Karten-Scan: Sonnet 4.6 gegen Sonnet 5.6</h1>
+<p>Wähle Fotos von echten Karten aus. Jedes Foto geht an beide Modelle. Kontrolliere danach mit den Knöpfen, ob Name und Nummer stimmen.</p>
+<label for="key">Anthropic API-Key (bleibt nur in dieser Seite, wird nicht gespeichert)</label>
+<input id="key" type="password" autocomplete="off" placeholder="sk-ant-…">
+<label for="files">Kartenfotos (10 bis 20, je eine Karte, möglichst formatfüllend)</label>
+<input id="files" type="file" accept="image/*" multiple>
+<button id="go">Test starten</button>
+<div id="list"></div>
+<div id="sum" hidden></div>
+<p><button id="copy" hidden>Ergebnis kopieren</button></p>
+<script>
+const PROMPT = "You are reading a Pokémon trading card photo. Look carefully at ALL printed text.\n\nReturn ONLY valid JSON — no markdown, no explanation:\n{\n  \"name\": \"exact card name as printed on card top (e.g. 'Mewtu', 'Glurak', 'Pikachu ex'). Empty string if unsure.\",\n  \"number\": \"card number exactly as printed, usually bottom-left or bottom-right corner (e.g. '025/165' or '136/264'). Empty string if not clearly visible.\",\n  \"set\": \"set name printed at the very bottom of the card. Empty string if not visible.\",\n  \"language\": \"de if card text is German, en otherwise\",\n  \"confident\": true or false — set true ONLY if you can clearly read both name AND number\n}\n\nCritical rules:\n- name must be ONLY the card title at the top: the Pokémon name incl. suffix like ex, V or VMAX, or the title of a Trainer/Energy card — never move or ability names\n- number format is usually digits/digits, sometimes with letters (e.g. 'TG05/TG30', 'SWSH123') — look carefully at bottom corners\n- If the image is blurry, dark, or not a Pokémon card: set name and number to empty strings and confident to false\n- Return ONLY the JSON object";
+// 4.6 exactly as in the app. 5.6 always thinks, and thinking counts towards max_tokens, so 300 would cut answers off.
+const MODELS = [
+  { id: 'claude-sonnet-4-6', name: 'Sonnet 4.6', extra: { max_tokens: 300 }, price: [3, 15] },
+  { id: 'claude-sonnet-5-6', name: 'Sonnet 5.6', extra: { max_tokens: 2000, output_config: { effort: 'low' } }, price: [2, 10] },
+];
+const APP_TIMEOUT = 15000;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const rows = [];
+
+// Same size and shape as the app's photo: 5:7, 1024 px high, JPEG 0.85
+async function photo(file) {
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+  await img.decode();
+  const w = Math.min(img.naturalWidth, img.naturalHeight * 5 / 7), h = w * 7 / 5 > img.naturalHeight ? img.naturalHeight : w * 7 / 5;
+  const k = Math.min(1, 1024 / h), c = document.createElement('canvas');
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(img, (img.naturalWidth - w) / 2, (img.naturalHeight - h) / 2, w, h, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+async function ask(m, url) {
+  const t0 = performance.now(), r = { model: m.name, name: '', number: '', confident: false, ok: false, cost: 0 };
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': $('key').value.trim(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: m.id, ...m.extra, messages: [{ role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: url.split(',')[1] } }, { type: 'text', text: PROMPT }] }] }),
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error?.message || 'Status ' + res.status);
+    r.cost = (d.usage.input_tokens * m.price[0] + d.usage.output_tokens * m.price[1]) / 1e6;
+    if (d.stop_reason !== 'end_turn') throw new Error('Abgebrochen: ' + d.stop_reason);
+    const j = JSON.parse(d.content.filter(b => b.type === 'text').map(b => b.text).join('').replace(/```json\n?|```/g, '').trim());
+    Object.assign(r, { name: j.name || '', number: j.number || '', confident: !!j.confident });
+  } catch (e) { r.error = e.message; }
+  r.ms = Math.round(performance.now() - t0);
+  if (r.name && r.number) r.ok = await known(r).catch(() => false);
+  return r;
+}
+// First guess only: does a card with this name and number exist? The person has the last word.
+async function known(r) {
+  const n = s => s.replace(/^0+(?=.)/, '').toLowerCase(), num = n(r.number.split('/')[0].trim());
+  for (const lang of ['de', 'en']) {
+    const list = await (await fetch(`https://api.tcgdex.net/v2/${lang}/cards?name=${encodeURIComponent(r.name)}`)).json();
+    if (list.some(c => n(c.localId) === num)) return true;
+  }
+  return false;
+}
+function summary() {
+  const out = [`Fotos: ${rows.length}`];
+  MODELS.forEach((m, i) => {
+    const a = rows.map(r => r[i]), ms = a.map(x => x.ms).sort((x, y) => x - y);
+    out.push(`${m.name}: ${a.filter(x => x.ok).length} richtig, davon ${a.filter(x => x.ok && x.confident).length} sofort übernommen, `
+      + `${a.filter(x => !x.ok && x.confident).length} falsch und trotzdem sicher, ${a.filter(x => x.error).length} Fehler, `
+      + `Zeit Mitte ${(ms[ms.length >> 1] / 1000).toFixed(1)} s, längste ${(ms.at(-1) / 1000).toFixed(1)} s, über 15 s: ${ms.filter(x => x > APP_TIMEOUT).length}, Kosten $${a.reduce((s, x) => s + x.cost, 0).toFixed(3)}`);
+  });
+  rows.forEach((r, k) => out.push(`${k + 1}. ` + r.map(x => `${x.model}: ${x.error ? 'Fehler ' + x.error : `${x.name || '?'} ${x.number || '?'}${x.confident ? '' : ' (unsicher)'}`} ${x.ok ? 'richtig' : 'falsch'}`).join(' | ')));
+  $('sum').textContent = out.join('\n');
+  $('sum').hidden = $('copy').hidden = false;
+}
+function mark(b, x) { b.textContent = x.ok ? 'richtig' : 'falsch'; b.className = x.ok ? 'ok' : 'no'; }
+$('go').onclick = async () => {
+  const files = [...$('files').files];
+  if (!$('key').value.trim() || !files.length) { alert('Bitte Key eintragen und Fotos auswählen.'); return; }
+  $('go').disabled = true; rows.length = 0; $('list').innerHTML = '';
+  for (const [i, f] of files.entries()) {
+    $('go').textContent = `Foto ${i + 1} von ${files.length} …`;
+    let url;
+    try { url = await photo(f); } catch (e) { $('list').insertAdjacentHTML('beforeend', `<div class="p"><b>${esc(f.name)}</b><span>Foto nicht lesbar, wird nicht gezählt. HEIC-Fotos gehen nur in Safari.</span></div>`); continue; }
+    const res = await Promise.all(MODELS.map(m => ask(m, url)));
+    rows.push(res);
+    const box = document.createElement('div'); box.className = 'p';
+    box.innerHTML = `<img src="${url}" alt=""><div>${res.map(x => `<div class="r"><span><b>${esc(x.error ? 'Fehler' : (x.name || 'nichts erkannt') + ' ' + x.number)}</b><small>${esc(x.model)} · ${(x.ms / 1000).toFixed(1)} s${x.error ? ' · ' + esc(x.error) : x.confident ? '' : ' · unsicher'}</small></span><button></button></div>`).join('')}</div>`;
+    box.querySelectorAll('button').forEach((b, k) => { mark(b, res[k]); b.onclick = () => { res[k].ok = !res[k].ok; mark(b, res[k]); summary(); }; });
+    $('list').append(box);
+    summary();
+  }
+  $('go').disabled = false; $('go').textContent = 'Nochmal testen';
+};
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('sum').textContent); $('copy').textContent = 'Kopiert'; }
+  catch (e) { getSelection().selectAllChildren($('sum')); }
+};
+</script></body></html>
