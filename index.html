@@ -36,7 +36,51 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--c-text);-webkit-font-smoothing:antialiased}
-.app{max-width:480px;margin:0 auto;padding-bottom:120px;background:var(--c-bg)}
+.app{max-width:480px;min-height:100vh;margin:0 auto;padding-bottom:calc(112px + env(safe-area-inset-bottom));background:var(--c-bg)}
+
+/* ══ Design standard ══ Every page is built from these parts. One coloured element per page,
+   everything else quiet. Type scale: 26 card name, 22 page title, 17 section/item, 15 body, 13 hint. Nothing below 12.
+   Radius: --r-l surfaces, --r-m controls. Side margin 14px, gap 10px. */
+:root{--r-l:20px;--r-m:14px;--gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:10px 16px;border:none;border-radius:var(--r-m);background:var(--c-brand);color:#fff;font-family:inherit;font-size:16px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 4px 0 var(--c-press);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-press)}
+.btn:disabled{opacity:0.5;cursor:default}
+.btn.quiet{background:var(--c-surface-2);color:var(--c-text);border:1px solid var(--c-bd2);box-shadow:none}
+.btn.plain{min-height:44px;background:none;color:var(--c-n-666);font-size:15px;font-weight:700;box-shadow:none}
+.btn:is(.quiet,.plain):active{transform:none;opacity:0.6}
+.btns{display:flex;flex-direction:column;gap:var(--gap);margin-top:16px}
+.btns.row{flex-direction:row}
+.panel{background:var(--c-surface);border-radius:var(--r-l);box-shadow:0 4px 0 var(--c-edge);padding:14px}
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap)}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:14px 6px 12px;border:1px solid var(--c-bd2);border-radius:var(--r-m);background:var(--c-surface-2);color:var(--c-text);font-family:inherit;font-size:15px;font-weight:800;line-height:1.25;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tile>.ti{font-size:30px;color:var(--c-brand-d)}
+.tile small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--c-n-888)}
+.tile:disabled{opacity:0.6;cursor:default}
+.field{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--c-bd2);border-radius:var(--r-m);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:16px;outline:none;-webkit-appearance:none}
+.field:focus{border-color:var(--c-brand-d);box-shadow:0 0 0 2px var(--c-mint-bd)}
+.seg{display:flex;gap:3px;padding:3px;border-radius:var(--r-m);background:var(--c-track)}
+.seg button{flex:1;min-width:44px;min-height:42px;border:none;border-radius:11px;background:none;color:var(--c-n-666);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seg button:is(.on,.active,[aria-pressed=true]){background:var(--c-surface);color:var(--c-brand-d);box-shadow:0 1px 3px rgba(5,10,40,0.18)}
+.sheet-title{padding-right:44px;font-size:22px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.sec-title{margin:20px 0 10px;font-size:17px;font-weight:800;line-height:1.2;text-align:left}
+.hint{font-size:13px;font-weight:600;line-height:1.4;color:var(--c-n-888)}
+
+/* ── Tabs ── */
+.tab,.topbar-sub [data-for]{display:none}
+[data-tab=home] #tab-home,[data-tab=home] .topbar-sub [data-for=home]{display:block}
+[data-tab=cards] #tab-cards,[data-tab=cards] .topbar-sub [data-for=cards]{display:block}
+[data-tab=albums] #tab-albums,[data-tab=albums] .topbar-sub [data-for=albums]{display:block}
+[data-tab=play] #tab-play,[data-tab=play] .topbar-sub [data-for=play]{display:block}
+.tab{animation:tabIn 0.18s ease-out}
+@keyframes tabIn{from{opacity:0}}
+/* While a card is being recognised or chosen, the home page shows only that */
+#tab-home:has(:is(#processingMsg,#confirmStep,#cardPicker,#scanResult)[style*="block"])>:not(.scan-section){display:none!important}
+.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;width:100%;max-width:480px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--c-surface);border-top:1px solid var(--c-border)}
+.tabbar [data-tab]{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;min-height:52px;padding:6px 0 4px;border:none;background:none;color:var(--c-n-888);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar [data-tab] i{font-size:25px}
+.tabbar [aria-current=page]{color:var(--c-brand-d);font-weight:800}
+.scan-trigger{justify-self:center;width:68px;height:68px;margin-top:-30px;border:4px solid var(--c-surface);border-radius:50%;background:var(--c-yellow);color:var(--c-ink);font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--c-yellow-d);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scan-trigger:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-yellow-d)}
 
 /* ── Game-style buttons: solid lower edge that sinks when pressed ── */
 .btn-add,.btn-confirm,.onboarding-cta{box-shadow:0 4px 0 var(--c-press)}
@@ -148,11 +192,6 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
 /* ── Scan ── */
 .scan-section{padding:14px;scroll-margin-top:76px}
-.scan-trigger{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;border-radius:22px;background:repeating-conic-gradient(from 0deg at 14% 50%,rgba(255,255,255,0.3) 0 9deg,transparent 9deg 18deg) var(--c-yellow);box-shadow:0 6px 0 var(--c-yellow-d);padding:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 0.08s,box-shadow 0.08s}
-.scan-trigger:active{transform:translateY(5px);box-shadow:0 1px 0 var(--c-yellow-d)}
-.scan-trigger .icon{grid-row:1/3;width:64px;height:86px;border-radius:12px;background:var(--c-ink);color:var(--c-yellow);font-size:34px;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:5px 4px 0 var(--c-brand)}
-.scan-trigger h2{font-size:24px;font-weight:900;line-height:1.1;color:var(--c-ink);align-self:end;margin-bottom:4px}
-.scan-trigger p{font-size:13px;font-weight:600;line-height:1.35;color:var(--c-ink);align-self:start}
 /* Full-screen camera overlay — capture button is always reachable, no scrolling.
    Shown via JS by setting display:flex. */
 #videoWrap{display:none;position:fixed;inset:0;z-index:300;background:#000;flex-direction:column;overflow:hidden}
@@ -433,11 +472,13 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .alpha-bar button:disabled{color:var(--c-n-ccc);cursor:default}
 
 /* ── Modal ── */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 14px 40px}
-.modal-bg.open{display:block}
-.modal{background:var(--c-surface);border-radius:22px;padding:16px;max-width:440px;margin:0 auto;position:relative}
-.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--c-bg);border:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--c-n-555);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3}
-.modal-img-wrap{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin:-16px -16px 12px;padding:22px 16px 0;border-radius:22px 22px 0 0;background:repeating-conic-gradient(from 0deg at 50% 172px,rgba(255,255,255,0.13) 0 9deg,transparent 9deg 18deg) 0 0/100% 250px no-repeat,linear-gradient(var(--ty),var(--ty)) 0 0/100% 250px no-repeat}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:calc(28px + env(safe-area-inset-top))}
+.modal-bg.open{display:flex;flex-direction:column}
+.modal{width:100%;max-width:480px;margin:auto auto 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--c-surface);position:relative;animation:sheetIn 0.25s cubic-bezier(0.2,0.9,0.3,1)}
+@keyframes sheetIn{from{transform:translateY(60px);opacity:0}}
+.modal-close{position:sticky;top:10px;margin:-6px -4px -38px auto;width:44px;height:44px;border-radius:50%;background:var(--c-bg);border:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--c-n-555);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3}
+.modal-img-wrap{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin:-20px -16px 12px;padding:26px 16px 0;border-radius:26px 26px 0 0;background:repeating-conic-gradient(from 0deg at 50% 172px,rgba(255,255,255,0.13) 0 9deg,transparent 9deg 18deg) 0 0/100% 250px no-repeat,linear-gradient(var(--ty),var(--ty)) 0 0/100% 250px no-repeat}
+.modal-close+.modal-img-wrap{margin-top:-58px}   /* negative margins collapse, so this includes the button's -38px */
 .modal-img{width:210px;height:294px;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px rgba(5,10,40,0.4);flex-shrink:0;display:block;pointer-events:none}
 /* Drag the card to tilt it; vertical swipes still scroll the modal */
 .card3d{position:relative;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform 0.4s ease-out;animation:cardIn 0.45s cubic-bezier(0.34,1.56,0.64,1)}
@@ -459,7 +500,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .btn-close-modal{padding:11px;background:var(--c-surface);color:var(--c-n-888);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%;text-align:center}
 
 /* ── Undo toast ── */
-#undoBar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111A36;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;pointer-events:none;opacity:0;transition:opacity 0.2s;white-space:nowrap;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
+#undoBar{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111A36;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;pointer-events:none;opacity:0;transition:opacity 0.2s;white-space:nowrap;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
 #undoBar.show{opacity:1}
 /* Only the button is tappable: the (invisible) bar sits right over the shutter */
 #undoBar.show button{pointer-events:auto}
@@ -546,21 +587,6 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .backup-btn:active{opacity:0.7}
 .backup-note{font-size:11px;color:var(--c-n-aaa);margin-top:10px}
 .backup-note.warn{color:#B45309;font-weight:500}
-/* "Spielen" hub — single collapsible group for Challenge + Sets + Achievements */
-.play-hub{margin-top:6px}
-.play-hub-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.play-hub-title{font-size:21px;font-weight:900;display:flex;align-items:center;gap:7px}
-.play-hub-right{display:flex;align-items:center;gap:8px;min-width:0}
-.play-hub-summary{font-size:11px;color:var(--c-n-888);display:none;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
-.play-hub-summary i{font-size:12px;color:var(--c-brand-d)}
-.play-hub-chevron{font-size:18px;color:var(--c-n-bbb);transition:transform 0.2s;flex-shrink:0}
-.play-hub.collapsed .play-hub-chevron{transform:rotate(-90deg)}
-.play-hub.collapsed .play-hub-summary{display:flex}
-.play-hub.collapsed .play-hub-body{display:none}
-/* Inner sections already carry their own padding; just trim the top gap under the hub header */
-.play-hub-body .challenge-section{padding-top:4px}
-.play-hub-body .set-progress-section{padding-top:14px}
-.play-hub-body .achievements-section{padding-top:14px}
 /* Weekly challenge */
 .challenge-section{padding:14px 14px 0}
 .challenge-card{background:linear-gradient(135deg,#D9361E,#C21F63);border-radius:20px;padding:16px;color:#fff;box-shadow:0 5px 0 #8A1546}
@@ -614,7 +640,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .duel-pick[aria-busy=true] img,.duel-pick:disabled img{opacity:0.35}
 .duel-pick b{position:absolute;top:-8px;right:-6px;min-width:28px;height:28px;border-radius:999px;background:var(--c-yellow);color:var(--c-ink);font-size:16px;line-height:28px}
 .duel-pick b:empty{display:none}
-.duel-foot{position:sticky;bottom:0;display:flex;gap:10px;margin:0 -16px -16px;padding:12px 16px 16px;background:var(--c-surface);border-radius:0 0 22px 22px}
+.duel-foot{position:sticky;bottom:0;display:flex;gap:10px;margin:0 -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:var(--c-surface)}
 .duel-foot .btn-close-modal{width:auto;flex:0 0 auto;padding:0 18px;color:var(--c-text);font-weight:800}
 .duel-foot .btn-confirm:disabled{opacity:0.45}
 .duel{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#0B0D18;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -800,7 +826,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .confetti-piece{position:absolute;top:-20px;width:9px;height:9px;border-radius:2px;animation:confettiFall linear forwards}
 @keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg);opacity:0.9}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.quiz-opt.right,.quiz-opt.wrong,.duel-bench .next,.card-img.reveal,.card3d,.card3d.holo::after,#sayBox .say-next,.wipe::before,.evo-rays{animation:none}.quiz-img{animation-name:quizBlur}}
+@media (prefers-reduced-motion:reduce){.tab,.modal,.quiz-opt.right,.quiz-opt.wrong,.duel-bench .next,.card-img.reveal,.card3d,.card3d.holo::after,#sayBox .say-next,.wipe::before,.evo-rays{animation:none}.quiz-img{animation-name:quizBlur}}
 /* ── Dark mode (folgt iOS-Systemeinstellung) ── */
 @media (prefers-color-scheme: dark){
 :root{
@@ -821,9 +847,6 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 :root[data-look=rot]{--c-brand:#D91E2E;--c-brand-d:#B5121F;--c-brand-dd:#7E0A14;--c-on-brand-2:#FFE3E3;--c-bg:#F3F3F5;--c-surface-2:#FAFAFB;--c-ph:#E8E8EC;--c-track:#E1E1E6;--c-border:#DCDCE2;--c-bd2:#CFCFD6;--c-edge:#C4C4CC;--c-mint:#FFE6E6;--c-mint-bd:#F5B5B8;--c-brand-tint:#FFF1F1;--c-press:#17171B;--c-text:#17171B;--c-ink:#17171B;--c-yellow:#fff;--c-yellow-d:#B9B9C2;--c-n-888:#62626E;--c-n-aaa:#6E6E7A;--c-n-666:#4D4D58;--frame:linear-gradient(135deg,#17171B 50%,#D91E2E 50%)}
 [data-look=rot] .stats-row{background:linear-gradient(var(--c-brand) 0 58%,#17171B 58% calc(58% + 10px),transparent 0);border-radius:0;padding-bottom:10px}
 [data-look=rot] .stat-card{border:4px solid #17171B;box-shadow:none}
-[data-look=rot] .scan-trigger{background:repeating-linear-gradient(120deg,rgba(255,255,255,0.07) 0 16px,transparent 16px 32px) #17171B;box-shadow:0 6px 0 #8E0F1B}
-[data-look=rot] .scan-trigger :is(h2,p){color:#fff}
-[data-look=rot] .scan-trigger .icon{background:#D91E2E;color:#fff;box-shadow:5px 4px 0 #fff}
 [data-look=rot] .coll-badge-new{background:#D91E2E;color:#fff}
 [data-look=rot] .coll-card.newest{outline-color:#D91E2E}
 [data-look=rot] .quiz-banner{background:linear-gradient(135deg,#45454F,#17171B);box-shadow:0 5px 0 #8E0F1B}
@@ -836,9 +859,6 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 [data-look=neon] .topbar-title{color:#2DF0FF;text-shadow:0 0 14px rgba(45,240,255,0.7)}
 [data-look=neon] .stats-row{background:none;padding-top:16px;padding-bottom:4px}
 [data-look=neon] .stat-card{border:1.5px solid #2DF0FF;box-shadow:inset 0 0 18px rgba(45,240,255,0.14)}
-[data-look=neon] .scan-trigger{background:#1A0A18;border:2px solid #FF2E93;box-shadow:0 0 22px rgba(255,46,147,0.5),inset 0 0 26px rgba(255,46,147,0.2)}
-[data-look=neon] .scan-trigger :is(h2,p){color:#fff}
-[data-look=neon] .scan-trigger .icon{background:none;border:2px solid #2DF0FF;color:#2DF0FF;box-shadow:0 0 14px rgba(45,240,255,0.6)}
 [data-look=neon] :is(.set-card,.next-ach,.level-card,.partner){border:1.5px solid #3A3A58}
 [data-look=neon] :is(.challenge-card,.challenge-card.done){background:#0C1F1A;border:2px solid #3DFF9A;box-shadow:0 0 18px rgba(61,255,154,0.35)}
 [data-look=neon] .challenge-card .challenge-icon{background:none;border:2px solid #3DFF9A;color:#3DFF9A}
@@ -848,13 +868,12 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
 :root[data-look=pixel]{color-scheme:light;--c-brand:#2F3E6E;--c-brand-d:#2B5F3A;--c-brand-dd:#1F3F2A;--c-on-brand-2:#C8D3F2;--c-bg:#CFE3B4;--c-surface:#F7F8E8;--c-surface-2:#EEF2D8;--c-ph:#DCE6BE;--c-track:#C3D3A0;--c-border:#23291C;--c-bd2:#23291C;--c-edge:rgba(35,41,28,0.35);--c-mint:#DDEBBE;--c-mint-bd:#23291C;--c-brand-tint:#EEF2D8;--c-press:#23291C;--c-text:#23291C;--c-ink:#23291C;--c-yellow:#FFC93C;--c-yellow-d:#8A6410;--c-gold-tint:#FFF6D2;--c-n-444:#23291C;--c-n-555:#333A2A;--c-n-666:#3E4733;--c-n-888:#4C5640;--c-n-999:#4C5640;--c-n-aaa:#566048;--c-n-bbb:#66724F;--c-n-ccc:#8A9870;--frame:linear-gradient(#23291C,#23291C)}
 [data-look=pixel] *{border-radius:0!important}
-[data-look=pixel] :is(.topbar-title,.section-title,.play-hub-title,.scan-trigger h2,.stat-val,.challenge-title,.level-title,.modal-name,.tcard-name,.ach-pop-title,.coll-price,.coll-badge-new){font-family:ui-monospace,Menlo,monospace;letter-spacing:-0.04em}
+[data-look=pixel] :is(.topbar-title,.section-title,.stat-val,.challenge-title,.level-title,.modal-name,.tcard-name,.ach-pop-title,.coll-price,.coll-badge-new){font-family:ui-monospace,Menlo,monospace;letter-spacing:-0.04em}
 [data-look=pixel] .ball-ring{border-radius:50%!important}
 [data-look=pixel] .topbar{border-bottom:4px solid #23291C}
 [data-look=pixel] .stats-row{background:repeating-linear-gradient(90deg,#8DBB5A 0 16px,#7FAE4E 16px 32px);border-bottom:4px solid #23291C;padding:16px 14px}
-[data-look=pixel] :is(.stat-card,.set-card,.next-ach,.level-card,.partner,.scan-trigger,.challenge-card,.quiz-banner,.modal,.ach-pop-inner){border:4px solid #23291C;box-shadow:4px 4px 0 rgba(35,41,28,0.35)}
-[data-look=pixel] .scan-trigger{background:#FFC93C}
-[data-look=pixel] :is(.scan-trigger .icon,.challenge-icon,.coll-badge-new){transform:none}
+[data-look=pixel] :is(.stat-card,.set-card,.next-ach,.level-card,.partner,.challenge-card,.quiz-banner,.modal,.ach-pop-inner){border:4px solid #23291C;box-shadow:4px 4px 0 rgba(35,41,28,0.35)}
+[data-look=pixel] :is(.challenge-icon,.coll-badge-new){transform:none}
 [data-look=pixel] .challenge-card{background:#C8402F}
 [data-look=pixel] .challenge-card.done{background:#2F7D4A}
 [data-look=pixel] .quiz-banner{background:#4A3F8F}
@@ -866,12 +885,14 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
 :root[data-look=gold]{color-scheme:dark;--c-brand:#3A0F4F;--c-brand-d:#FFCB45;--c-brand-dd:#FFE08A;--c-on-brand:#FFF6DC;--c-on-brand-2:#E6D2EE;--c-bg:#210A2E;--c-surface:#35144A;--c-surface-2:#3F1B57;--c-ph:#4A2263;--c-track:#4F2A68;--c-border:#5A3172;--c-bd2:#7A4C94;--c-edge:#170520;--c-mint:#4A2263;--c-mint-bd:#8A5AA6;--c-brand-tint:#43205C;--c-text:#FFF6DC;--c-press:#170520;--c-yellow:#FFCB45;--c-yellow-d:#A87400;--c-ink:#2A0E38;--c-gold-tint:#4B3410;--c-n-444:#F2E4F7;--c-n-555:#EAD8F1;--c-n-666:#DCC6E6;--c-n-888:#CDB2DA;--c-n-999:#CDB2DA;--c-n-aaa:#BFA2CE;--c-n-bbb:#A988BB;--c-n-ccc:#805E94;--frame:linear-gradient(135deg,#FFF3B8,#F0A800 35%,#FFE27A 55%,#B87900)}
 [data-look=gold] .topbar-title{color:#FFCB45}
+[data-look=rot] .scan-trigger{background:#D91E2E;color:#fff;box-shadow:0 4px 0 #8E0F1B}
+[data-look=neon] .scan-trigger{background:#1A0A18;border-color:#FF2E93;color:#fff;box-shadow:0 0 18px rgba(255,46,147,0.6)}
 [data-look=gold] .stat-card{border:2px solid #FFCB45}
 [data-look=gold] :is(.set-card,.next-ach,.level-card,.partner){border:1.5px solid #A87400}
 [data-look=gold] .quiz-banner{background:linear-gradient(135deg,#7A2FA6,#4B1C78);box-shadow:0 5px 0 #170520}
 [data-look=gold] :is(.ach-bar-fill,.set-bar-fill){background:linear-gradient(90deg,#F0A800,#FFE27A)}
 /* Their --c-brand is almost black, so filled controls use the bright accent instead */
-:is([data-look=neon],[data-look=gold]) :is(.btn-add,.btn-confirm,.onboarding-cta,.switch.on,.filter-count-badge,.ob-num){background:var(--c-brand-d);color:var(--c-ink)}
+:is([data-look=neon],[data-look=gold]) :is(.btn:not(.quiet,.plain),.btn-add,.btn-confirm,.onboarding-cta,.switch.on,.filter-count-badge,.ob-num){background:var(--c-brand-d);color:var(--c-ink)}
 :is([data-look=neon],[data-look=gold]) .cam-auto-toggle.on{color:var(--c-ink)}
 @media (prefers-color-scheme:dark){
 :root[data-look=rot]{--c-brand:#B81624;--c-brand-d:#FF8E95;--c-brand-dd:#FFC2C5;--c-bg:#0E0E11;--c-surface:#1E1E24;--c-surface-2:#26262E;--c-ph:#2D2D36;--c-track:#34343F;--c-border:#33333D;--c-bd2:#494956;--c-edge:#000;--c-mint:#3A1A1E;--c-mint-bd:#8A3038;--c-brand-tint:#2C1619;--c-text:#F5F5F8;--c-gold-tint:#3A3218;--c-n-444:#E2E2E8;--c-n-555:#D4D4DC;--c-n-666:#C4C4CE;--c-n-888:#ABABB8;--c-n-999:#A2A2B0;--c-n-aaa:#9898A6;--c-n-bbb:#8A8A98;--c-n-ccc:#666673;--frame:linear-gradient(135deg,#6B6B78 50%,#D91E2E 50%)}
@@ -881,14 +902,14 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 </style>
 </head>
 <body>
-<div class="app" role="main">
+<div class="app">
 
   <header class="topbar" role="banner">
     <div class="topbar-left">
       <svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="12 14 156 156"><g transform="rotate(-17 90 150)"><rect x="50" y="36" width="80" height="112" rx="12" fill="#FF4F5E" stroke="#111A36" stroke-width="6"/></g><g transform="rotate(12 90 130)"><rect x="50" y="36" width="80" height="112" rx="12" fill="#FFD43B" stroke="#111A36" stroke-width="6"/><polygon points="90.0,61.0 98.5,80.3 119.5,82.4 103.8,96.5 108.2,117.1 90.0,106.5 71.8,117.1 76.2,96.5 60.5,82.4 81.5,80.3" fill="#111A36" stroke="#111A36" stroke-width="5" stroke-linejoin="round"/></g></svg>
       <div>
-        <div class="topbar-title">PokéVault</div>
-        <div class="topbar-sub"><span id="topbarSub">Deine Karten-Sammlung</span> <span class="app-version" id="appVersion"></span></div>
+        <h1 class="topbar-title" id="tabTitle">PokéVault</h1>
+        <div class="topbar-sub"><span data-for="home"><span id="topbarSub">Deine Karten-Sammlung</span> <span class="app-version" id="appVersion"></span></span><span data-for="cards" id="collCount" aria-live="polite"></span><span data-for="albums" id="albumCount"></span><span data-for="play" id="playSub"></span></div>
       </div>
     </div>
     <div class="topbar-right">
@@ -898,6 +919,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
     </div>
   </header>
 
+  <main class="tab" id="tab-home">
   <section class="stats-row" aria-label="Sammlungsstatistiken">
     <div class="stat-card">
       <div class="stat-label"><i class="ti ti-cards" aria-hidden="true"></i> <span data-i18n="stats.cards">Karten</span></div>
@@ -928,12 +950,6 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
   <!-- Scan -->
   <section class="scan-section" aria-label="Karte scannen oder suchen">
-    <div class="scan-trigger" id="scanTrigger" onclick="startScan()" role="button" tabindex="0" aria-label="Kamera öffnen um eine Karte zu scannen" onkeydown="if(event.key==='Enter'||event.key===' ')startScan()">
-      <div class="icon" aria-hidden="true"><i class="ti ti-camera"></i></div>
-      <h2 data-i18n="scan.title">Karte scannen</h2>
-      <p data-i18n="scan.sub">Karte in den Rahmen halten, sie löst von selbst aus</p>
-    </div>
-
     <div id="videoWrap" role="dialog" aria-modal="true" data-i18n-aria="scan.title" aria-label="Karte scannen">
       <div class="cam-stage" id="camStage" onclick="tapToFocus(event)">
         <video id="video" autoplay playsinline muted aria-label="Kamera-Stream"></video>
@@ -1022,57 +1038,37 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
     </button>
   </div>
 
-  <!-- "Spielen" hub — groups Challenge + Set progress + Achievements under one
-       collapsible header so the home screen stays tidy. -->
-  <section class="play-hub" id="playHub" style="display:none">
-    <div class="play-hub-header" onclick="togglePlayHub()" role="button" tabindex="0" aria-label="Spielen-Bereich ein-/ausklappen" onkeydown="if(event.key==='Enter'||event.key===' ')togglePlayHub()">
-      <h2 class="play-hub-title"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i> <span data-i18n="section.play">Spielen</span></h2>
-      <div class="play-hub-right">
-        <span class="play-hub-summary" id="playHubSummary" aria-hidden="true"></span>
-        <i class="ti ti-chevron-down play-hub-chevron" aria-hidden="true"></i>
+  <!-- Weekly challenge — a fresh little quest each week -->
+  <section class="challenge-section" id="weeklyChallenge" aria-label="Challenge der Woche" style="display:none"></section>
+  </main>
+
+  <main class="tab" id="tab-albums">
+    <!-- Set progress — the retention loop: "what do I still need?" -->
+    <section class="set-progress-section" id="setProgress" aria-label="Sammelalben" style="display:none">
+      <button class="wish-btn" onclick="openWishlist()"><i class="ti ti-star" aria-hidden="true"></i> <span data-i18n="wish.title">Wunschliste</span> <span class="wish-n"></span></button>
+      <div class="set-progress-grid"></div>
+    </section>
+  </main>
+
+  <main class="tab" id="tab-play">
+    <button class="quiz-banner duel-banner" id="duelBanner" onclick="openDuelHome()" style="display:none"></button>
+    <button class="quiz-banner" id="quizBanner" onclick="this.disabled = true; battleWipe(() => { this.disabled = false; return startQuiz(); })" style="display:none"></button>
+    <!-- Achievements — collectible badges -->
+    <section class="achievements-section" id="achievementsSection" aria-label="Erfolge" style="display:none">
+      <div class="achievements-header">
+        <h2 class="sec-title" data-i18n="section.achievements">Erfolge</h2>
+        <span class="hint" id="achievementsCount">0 / 0</span>
       </div>
-    </div>
-    <div class="play-hub-body" id="playHubBody">
-
-      <!-- Weekly challenge — a fresh little quest each week -->
-      <section class="challenge-section" id="weeklyChallenge" aria-label="Challenge der Woche" style="display:none"></section>
-
-      <button class="quiz-banner" id="quizBanner" onclick="this.disabled = true; battleWipe(() => { this.disabled = false; return startQuiz(); })" style="display:none"></button>
-
-      <button class="quiz-banner duel-banner" id="duelBanner" onclick="openDuelHome()" style="display:none"></button>
-
-      <!-- Set progress — the retention loop: "what do I still need?" -->
-      <section class="set-progress-section" id="setProgress" aria-label="Sammelalben" style="display:none">
-        <div class="set-progress-header">
-          <h2 class="set-progress-title"><i class="ti ti-book" aria-hidden="true"></i> <span data-i18n="section.setProgress">Sammelalben</span></h2>
-          <button class="wish-btn" onclick="openWishlist()"><i class="ti ti-star" aria-hidden="true"></i> <span data-i18n="wish.title">Wunschliste</span> <span class="wish-n"></span></button>
-        </div>
-        <div class="set-progress-grid"></div>
-      </section>
-
-      <!-- Achievements — collectible badges -->
-      <section class="achievements-section" id="achievementsSection" aria-label="Erfolge" style="display:none">
-        <div class="achievements-header">
-          <h2 class="achievements-title"><i class="ti ti-award" aria-hidden="true"></i> <span data-i18n="section.achievements">Erfolge</span></h2>
-          <span class="achievements-count" id="achievementsCount">0 / 0</span>
-        </div>
-        <div class="next-achievement" id="nextAchievement" style="display:none"></div>
-        <div class="achievements-grid" id="achievementsGrid"></div>
-      </section>
-
-    </div>
-  </section>
+      <div class="next-achievement" id="nextAchievement" style="display:none"></div>
+      <div class="achievements-grid" id="achievementsGrid"></div>
+    </section>
+  </main>
 
   <!-- API-Key & Backup leben jetzt im Einstellungen-Modal (Zahnrad oben). -->
   <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importCollection(event)"/>
 
   <!-- Collection -->
-  <section aria-label="Meine Sammlung">
-    <div class="section-header">
-      <h2 class="section-title" data-i18n="coll.title">Meine Sammlung</h2>
-      <span class="section-count" id="collCount" aria-live="polite">0 Karten</span>
-    </div>
-
+  <main class="tab" id="tab-cards">
     <!-- Search within own collection -->
     <div class="coll-search-row">
       <i class="ti ti-search coll-search-icon" aria-hidden="true"></i>
@@ -1135,9 +1131,15 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
       <div class="coll-grid" id="collGrid" role="list"></div>
       <div class="alpha-bar" id="alphaBar" aria-hidden="true"></div>
     </div>
-  </section>
+  </main>
 
-
+  <nav class="tabbar" aria-label="Bereiche">
+    <button data-tab="home" onclick="showTab('home')"><i class="ti ti-home" aria-hidden="true"></i><span data-i18n="tab.home">Start</span></button>
+    <button data-tab="cards" onclick="showTab('cards')"><i class="ti ti-cards" aria-hidden="true"></i><span data-i18n="tab.cards">Sammlung</span></button>
+    <button class="scan-trigger" id="scanTrigger" onclick="startScan()" data-i18n-aria="scan.title" aria-label="Karte scannen"><i class="ti ti-camera" aria-hidden="true"></i></button>
+    <button data-tab="albums" onclick="showTab('albums')"><i class="ti ti-book" aria-hidden="true"></i><span data-i18n="tab.albums">Alben</span></button>
+    <button data-tab="play" onclick="showTab('play')"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i><span data-i18n="tab.play">Spielen</span></button>
+  </nav>
 </div>
 
 <!-- Card detail modal -->
@@ -1245,7 +1247,7 @@ const STRINGS = {
     'duel.win': '{name} gewinnt!', 'duel.won': 'Gewonnen!', 'duel.lost': 'Knapp! Willst du eine Revanche?', 'duel.rematch': 'Revanche', 'duel.newCards': 'Neue Karten', 'duel.quit': 'Duell beenden', 'duel.stopQ': 'Duell beenden?', 'duel.resume': 'Weiterspielen', 'duel.hp': 'KP',
     'topbar.subDefault': 'Deine Karten-Sammlung',
     'stats.cards': 'Karten', 'stats.total': 'Gesamtwert',
-    'section.play': 'Spielen', 'section.setProgress': 'Sammelalben', 'section.achievements': 'Erfolge',
+    'tab.home': 'Start', 'tab.cards': 'Sammlung', 'tab.albums': 'Alben', 'tab.play': 'Spielen', 'section.achievements': 'Erfolge',
     'scan.title': 'Karte scannen', 'scan.sub': 'Karte in den Rahmen halten, sie löst von selbst aus',
     'search.placeholder': 'Kartenname suchen, z.B. Mewtu…',
     'coll.title': 'Meine Sammlung', 'coll.searchPlaceholder': 'In Sammlung suchen…', 'coll.filter': 'Filter',
@@ -1386,7 +1388,7 @@ const STRINGS = {
     'duel.win': '{name} wins!', 'duel.won': 'You win!', 'duel.lost': 'So close! Want a rematch?', 'duel.rematch': 'Rematch', 'duel.newCards': 'New cards', 'duel.quit': 'End duel', 'duel.stopQ': 'End the duel?', 'duel.resume': 'Keep playing', 'duel.hp': 'HP',
     'topbar.subDefault': 'Your card collection',
     'stats.cards': 'Cards', 'stats.total': 'Total value',
-    'section.play': 'Play', 'section.setProgress': 'Card albums', 'section.achievements': 'Achievements',
+    'tab.home': 'Home', 'tab.cards': 'Cards', 'tab.albums': 'Albums', 'tab.play': 'Play', 'section.achievements': 'Achievements',
     'scan.title': 'Scan card', 'scan.sub': 'Hold the card in the frame, it captures by itself',
     'search.placeholder': 'Search card name, e.g. Mewtwo…',
     'coll.title': 'My collection', 'coll.searchPlaceholder': 'Search your collection…', 'coll.filter': 'Filter',
@@ -1505,7 +1507,7 @@ function setLang(l) {
   localStorage.setItem('pokevault_lang', l);
   applyI18n();
   // Re-render dynamic views that build strings in JS
-  updateStats(); renderCollection(); updateTopbarGreeting(); updateBackupNote();
+  updateStats(); renderCollection(); updateTopbarGreeting(); updateBackupNote(); updateTabTitle();
   if (document.querySelector('.settings-head')) openSettings();
 }
 
@@ -1909,7 +1911,23 @@ function showError(msg) {
   el.innerHTML = `<div class="error-msg"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>${esc(msg)}</span></div>
     <button class="btn-secondary" style="width:100%;margin-top:8px" onclick="resetScanUI()">${esc(t('common.back'))}</button>`;
   el.style.display = 'block';
-  document.getElementById('scanTrigger').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════════════
+// TABS — four pages in one document, the scan flow lives on 'home'
+// ═══════════════════════════════════════════════════════
+const tabScroll = {};
+function showTab(id) {
+  const old = document.body.dataset.tab;
+  if (old) tabScroll[old] = scrollY;
+  document.body.dataset.tab = id;
+  document.querySelectorAll('.tabbar [data-tab]').forEach(b => b.setAttribute('aria-current', b.dataset.tab === id ? 'page' : 'false'));
+  updateTabTitle();
+  scrollTo(0, id === old ? 0 : tabScroll[id] || 0);   // tapping the open tab goes back to the top
+}
+function updateTabTitle() {
+  const id = document.body.dataset.tab;
+  $('tabTitle').textContent = !id || id === 'home' ? 'PokéVault' : t('tab.' + id);
 }
 
 // ═══════════════════════════════════════════════════════
@@ -2109,9 +2127,10 @@ function renderSetProgress() {
 
   const setList = Object.values(sets).sort((a, b) => b.owned.size - a.owned.size);
 
-  if (!setList.length) { wrap.style.display = 'none'; updatePlayHub(); return; }
+  if (!setList.length) { wrap.style.display = 'none'; return; }
   wrap.style.display = 'block';
 
+  $('albumCount').textContent = `${setList.length} ${t('tab.albums')}`;
   const cardsHtml = setList.map(s => {
     const owned = s.owned.size;
     const total = s.total || '?';
@@ -2133,7 +2152,6 @@ function renderSetProgress() {
 
   wrap.querySelector('.set-progress-grid').innerHTML = cardsHtml;
   updateWishCount();
-  updatePlayHub();
 
   // Warm the set-detail cache in the background so tapping a set shows no spinner.
   // Deferred so it never delays the visible progress cards.
@@ -2735,15 +2753,14 @@ async function changeEdition(uid) {
   const c = collection.find(x => x.uid === uid);
   if (!c) return;
   editingCollId = uid;
+  showTab('home');
   showProcessing(t('proc.searchAll'), t('proc.searchDb'));
-  document.getElementById('scanTrigger').style.display = 'none';
   try {
     const result = await searchAllCards(c.name, '');
     hideProcessing();
     showCardPicker(result);
   } catch (e) {
     hideProcessing();
-    document.getElementById('scanTrigger').style.display = '';
     showError(e.offline ? e.message : t('err.searchFail'));
   }
 }
@@ -2755,6 +2772,7 @@ async function startScan() {
   if (scanInProgress) return;
   editingCollId = null;
   resetScanUI();
+  showTab('home');
   const token = scanToken;
   document.getElementById('captureBtn').disabled = true;   // until the first video frame
   // Full-screen camera overlay (flex column) + lock page scroll behind it
@@ -2807,7 +2825,6 @@ async function startScan() {
     if (token !== scanToken) return;
     document.getElementById('videoWrap').style.display = 'none';
     document.body.style.overflow = '';   // unlock page scroll on failure
-    document.getElementById('scanTrigger').style.display = '';
     const msg = e.name === 'NotAllowedError'
       ? t('err.camDenied')
       : t('err.camUnavail');
@@ -3099,7 +3116,6 @@ function resetScanUI() {
   const cardback = document.getElementById('camCardback');
   if (cardback) cardback.classList.remove('hidden');
   hideCamera();
-  document.getElementById('scanTrigger').style.display = '';
   document.getElementById('confirmStep').style.display = 'none';
   document.getElementById('confirmStep').innerHTML = '';
   document.getElementById('cardPicker').style.display = 'none';
@@ -3462,7 +3478,6 @@ function showConfirmStep(info, b64) {
     <button class="btn-result-secondary" onclick="cancelScan()">${esc(t('common.cancel'))}</button>
   </div>`;
   document.getElementById('confirmStep').style.display = 'block';
-  document.getElementById('scanTrigger').style.display = 'none';
 
   // Focus: empty name field → focus name; name pre-filled → focus number field
   setTimeout(() => {
@@ -3655,7 +3670,6 @@ function showCardPicker(result, nameArg) {
   currentPickerRemaining = remaining;
 
   if (!cards.length) {
-    document.getElementById('scanTrigger').style.display = '';
     showError(t('err.noEditions', { name }));
     return;
   }
@@ -3681,7 +3695,6 @@ function showCardPicker(result, nameArg) {
     </div>
   </div>`;
   document.getElementById('cardPicker').style.display = 'block';
-  document.getElementById('scanTrigger').style.display = 'none';
 }
 
 // Render the picker item buttons for a set of cards, indexed by position
@@ -3888,9 +3901,8 @@ function showResult(card, caught) {
     ${buttons}
   </div>`;
   document.getElementById('scanResult').style.display = 'block';
-  document.getElementById('scanTrigger').style.display = 'none';
   // A long picker may have been scrolled down
-  document.querySelector('.scan-section').scrollIntoView({ block: 'nearest' });
+  scrollTo(0, 0);
 }
 
 // Dismiss the result without adding — returns straight to the scan start
@@ -4002,7 +4014,7 @@ function renderWeeklyChallenge() {
   const wrap = document.getElementById('weeklyChallenge');
   if (!wrap) return;
   const info = currentChallengeInfo();
-  if (!info) { wrap.style.display = 'none'; updatePlayHub(); return; }
+  if (!info) { wrap.style.display = 'none'; return; }
   wrap.style.display = 'block';
 
   const ch = info.challenge;
@@ -4031,7 +4043,6 @@ function renderWeeklyChallenge() {
     </div>
     ${done ? '' : `<div class="challenge-foot">${esc(foot)}</div>`}
   </div>`;
-  updatePlayHub();
 }
 
 // ═══════════════════════════════════════════════════════
@@ -4226,7 +4237,7 @@ function renderAchievements() {
   const unlockedCount = ACHIEVEMENTS.filter(a => unlocked.includes(a.id)).length;
 
   // Hide entirely until the first card is added
-  if (collection.length === 0) { wrap.style.display = 'none'; updatePlayHub(); return; }
+  if (collection.length === 0) { wrap.style.display = 'none'; return; }
   wrap.style.display = 'block';
 
   document.getElementById('achievementsCount').textContent = `${unlockedCount} / ${ACHIEVEMENTS.length}`;
@@ -4252,7 +4263,6 @@ function renderAchievements() {
     </button>`;
   }).join('');
 
-  updatePlayHub();
 }
 
 // Show the closest-to-unlock achievement as a motivating banner
@@ -4323,36 +4333,6 @@ function openAchievementDetail(id) {
     <button class="btn-close-modal" style="margin-top:16px" onclick="closeModalDirect()">${esc(t('set.close'))}</button>`;
   document.getElementById('modalBg').classList.add('open');
   document.body.style.overflow = 'hidden';
-}
-
-// Fold the whole "Spielen" hub (Challenge + Sets + Achievements) away
-function togglePlayHub() {
-  const hub = document.getElementById('playHub');
-  if (!hub) return;
-  const collapsed = hub.classList.toggle('collapsed');
-  localStorage.setItem('pokevault_playHubCollapsed', collapsed ? '1' : '0');
-}
-
-// Show/hide the hub and refresh its collapsed-state summary line
-function updatePlayHub() {
-  const hub = document.getElementById('playHub');
-  if (!hub) return;
-  // Hub is visible if any inner section is currently shown
-  const anyVisible = ['weeklyChallenge', 'setProgress', 'achievementsSection']
-    .some(id => { const el = document.getElementById(id); return el && el.style.display !== 'none'; });
-  hub.style.display = anyVisible ? 'block' : 'none';
-
-  const sum = document.getElementById('playHubSummary');
-  if (!sum) return;
-  const parts = [];
-  const info = currentChallengeInfo();
-  if (info) {
-    const done = !!getChallengesDone()[info.weekAbs];
-    parts.push(`<i class="ti ti-flag-2"></i> ${esc(info.challenge.title)}${done ? ' ✓' : ''}`);
-  }
-  const unlockedCount = ACHIEVEMENTS.filter(a => getUnlockedAchievements().includes(a.id)).length;
-  parts.push(`<i class="ti ti-award"></i> ${unlockedCount}/${ACHIEVEMENTS.length}`);
-  sum.innerHTML = parts.join(' · ');
 }
 
 // Lightweight confetti — no library, pure DOM
@@ -4536,6 +4516,7 @@ function renderLevel() {
   const el = document.getElementById('levelCard');
   el.style.display = collection.length ? 'flex' : 'none';
   const l = getLevel();
+  $('playSub').textContent = `${t('lvl.level', { n: l.level })} · ${levelTitle(l.level)}`;
   el.innerHTML = `<div class="level-num" aria-hidden="true">${l.level}</div>
     <div class="level-info">
       <div class="level-title">${esc(t('lvl.level', { n: l.level }))} · ${esc(levelTitle(l.level))}</div>
@@ -6458,13 +6439,11 @@ async function manualSearch() {
   btn.disabled = true;
   btn.innerHTML = '<i class="ti ti-loader-2" aria-hidden="true" style="animation:spin 1s linear infinite"></i>';
   editingCollId = null;
-  document.getElementById('scanTrigger').style.display = 'none';
   try {
     const result = await searchAllCards(name, '');
     input.value = '';
     showCardPicker(result);
   } catch (e) {
-    document.getElementById('scanTrigger').style.display = '';
     showError(e.offline ? e.message : t('err.noHits', { name }));
   }
   btn.disabled = false;
@@ -6490,7 +6469,7 @@ function maybeShowInstallHint() {
       </div>
       <button onclick="dismissInstallHint()" style="background:none;border:none;color:#aaa;font-size:18px;cursor:pointer;padding:4px" aria-label="Schließen"><i class="ti ti-x"></i></button>
     </div>`;
-  bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:0.5px solid #ddd;padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:9998;box-shadow:0 -2px 12px rgba(0,0,0,0.08);max-width:480px;margin:0 auto';
+  bar.style.cssText = 'position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:14px 16px;z-index:9998;box-shadow:0 -2px 12px rgba(0,0,0,0.08);max-width:480px;margin:0 auto';
   document.body.appendChild(bar);
 }
 function dismissInstallHint() {
@@ -6540,12 +6519,7 @@ renderWeeklyChallenge();
 checkChallengeProgress(false);
 syncLevel(false);
 greetPartner();
-// Restore the "Spielen" hub collapsed state
-if (localStorage.getItem('pokevault_playHubCollapsed') === '1') {
-  const hub = document.getElementById('playHub');
-  if (hub) hub.classList.add('collapsed');
-}
-updatePlayHub();
+showTab('home');
 maybeShowOnboarding();
 setTimeout(maybeShowInstallHint, 1500);
 
