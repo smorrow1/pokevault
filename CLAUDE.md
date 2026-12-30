@@ -60,7 +60,6 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_setCache` — gecachte TCGdex-Set-Kartenlisten (TTL 7 Tage, getrimmt)
 - `pokevault_wishlist` — Wunschliste: Array `{setId, set, setDe, localId, name, nameDe, image}`
 - `pokevault_autoCapture` — Auto-Auslöser an/aus (`'0'` = aus)
-- `pokevault_playHubCollapsed` — „Spielen"-Bereich ein-/ausgeklappt
 - `pokevault_lastBackup` — Timestamp des letzten Backups
 - `pokevault_viewMode` — `grid` | `list` | `sets`
 - `pokevault_installHintDismissed` — ob der iOS-Install-Hinweis weggetippt wurde
@@ -81,12 +80,25 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - `pokevault_sound` — Sounds an/aus (`'0'` = aus)
 - `pokevault_lang` — UI-Sprache `de`|`en` (Default = Gerätesprache)
 
+### Seiten und Design-Standard (seit v49)
+- **Vier Tabs** (`.tabbar`, `showTab()`): Start, Sammlung, Alben, Spielen, dazu in der Mitte der Scan-Knopf (`#scanTrigger`).
+  Alle Seiten sind `<main class="tab">` in derselben Datei, CSS zeigt die zu `body[data-tab]` passende. Die App startet immer auf Start.
+- **Der Scan-Ablauf lebt auf Start.** Alles, was dort etwas anzeigt (`startScan()`, `changeEdition()`), ruft vorher `showTab('home')`.
+  Solange Erkennung, Auswahl oder Treffer offen ist, blendet eine `:has()`-Regel den Rest der Startseite aus.
+- **Fenster sind Bottom-Sheets** (`.modal`). Oben Titel (`.sheet-title`, im Duell über `sheetHead()`), geschlossen wird nur über das
+  mitlaufende X (`.modal-close`), kein zusätzlicher „Schließen"-Knopf.
+- **Bausteine** stehen als Block „Design standard" oben im `<style>`: `.btn` (`.quiet`, `.plain`), `.btns`, `.panel`, `.tiles`/`.tile`,
+  `.field`, `.seg`, `.sheet-title`, `.sec-title`, `.hint`, `noteHtml()` für Hinweise. Neue Oberflächen daraus bauen, keine eigenen Knopf-Stile.
+- **Regeln:** ein farbiges Element pro Seite, sonst ruhig. Reihenfolge der Knöpfe: gefüllt, `quiet`, `plain`. Sehr wenige Worte. Schriftgrößen
+  26/22/17/15/13, nichts unter 12px, keine Versal-Überschriften. Radius `--r-l` oder `--r-m`, Rahmen 1px, Tippflächen ab 44px.
+- **Karte löschen** geht nur im Karten-Fenster ganz unten (früher ein X auf jeder Karte, zu leicht aus Versehen), „Rückgängig" bleibt.
+
 ### CSS / Theming
 - **Look (seit v26):** Blau/Gelb im Sammelkarten-Spiel-Stil. Schrift `ui-rounded` (auf iOS SF Rounded,
   kein Download), Buttons mit fester Unterkante (`--c-press`/`--c-edge`), Strahlen-Muster per
   `repeating-conic-gradient`. Kartenrahmen in **Typ-Farbe** (`data-type` → `--ty`, aus `types[0]`;
   ältere Scans ohne `types` bekommen Blau), **Holo-Rahmen** über `cardLook()`/`HOLO_RE`. In Listen
-  KEINE Endlos-Animationen oder Blend-Modes (iPhone 12). Scan + Suche stehen über „Spielen".
+  KEINE Endlos-Animationen oder Blend-Modes (iPhone 12).
 - **Design-Tokens** liegen in `:root`: Marke (`--c-brand`, `--c-brand-d/-dd`), Flächen
   (`--c-surface`, `--c-surface-2`, `--c-ph`), Text (`--c-text`, `--c-n-444…ccc` Grautöne),
   Rahmen (`--c-border`, `--c-bd2`, `--c-track`), Akzente (`--c-mint`, `--c-mint-bd`, `--c-gold`,
@@ -101,7 +113,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   - **Achtung:** Tokens NUR im `<style>`-Block und in `style="…"`-Attributen verwenden —
     NICHT in JS-Farb-Arrays (Konfetti) oder in `<head>`-Meta / SVG-Data-URIs (dort kein `var()`).
   - Inline-Textfarben in HTML/JS-Templates sollten Tokens nutzen, damit sie im Dark Mode
-    lesbar bleiben (Ausnahme: der selbst-weiße iOS-Install-Hinweis behält feste Farben).
+    lesbar bleiben.
 
 - **Designs** (seit v31): `:root[data-look=…]` am Ende des `<style>`-Blocks, steht bewusst NACH dem Dark-Mode-Block
   und schlägt ihn per Spezifität. Neon, Pixel und Gold sehen in beiden Modi gleich aus, Rot hat eine dunkle Variante.
@@ -148,7 +160,6 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   Relativer Vergleich, also keine Schwelle zum Kalibrieren.
 - **`searchAllCards` liefert `best`** nur, wenn genau eine Karte Nummer UND Set-Größe trifft. Bei `ex`/`GX` werden
   beide Schreibweisen gesucht (TCGdex: „Glurak-ex" neu, „Glurak EX" alt). Immer `showSearchResult()` nutzen.
-- **`#scanTrigger` mit `style.display = ''` einblenden**, nie `'block'` (CSS ist `grid`).
 - **Eingabefelder mindestens 16px Schrift**, sonst zoomt iOS beim Antippen.
 - **Schärfe-Indikator**: misst Kanten-Varianz im Bildzentrum (~6 fps, reines JS, kein
   Paket). Loop-Start hat einen Fallback-Timeout, falls iOS `onloadedmetadata` nicht feuert.
@@ -181,7 +192,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v48)
+## Features (Stand v49)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
@@ -193,21 +204,20 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Sammlung**: Suche, Mehrfach-Filter (Seltenheit/Wert/Set, einklappbares Panel mit
   Badge), Sortierung, **3 Ansichten** (Kacheln / kompakte Liste / nach Set gruppiert),
   **Alphabet-Sprungleiste** (bei Namens-Sortierung + >20 Karten).
-- **Sammelalben** (Set-Karten „X/Y" in „Spielen", `openSetDetail()`): jedes Set ist ein Album mit 9 Fächern pro Seite,
+- **Sammelalben** (Tab „Alben", `openSetDetail()`): jedes Set ist ein Album mit 9 Fächern pro Seite,
   fehlende Karten als Schatten. Geblättert wird per nativem Scrollen: leere `.album-stop` als Snap-Punkte, `.album-stage`
   ist `sticky`, `turnAlbum()` dreht nur das oberste Blatt. Blätter nicht per JS verschieben (ruckelt auf iOS).
 - **Wunschliste**: Tipp auf eine Schattenkarte. `openWishes()` blendet vorhandene Karten nur aus, gelöscht wird nichts,
   so bleibt „Rückgängig" richtig. Verschicken als Text über das Teilen-Menü, Karten- und Set-Namen auf Deutsch.
-- **„Spielen"-Bereich**: ein gemeinsamer, einklappbarer Block, der Challenge der Woche +
-  Set-Fortschritt + Erfolge bündelt (hält die Startseite aufgeräumt).
-- **Achievements**: 18 Abzeichen mit **Fortschrittsbalken**, antippbarer Detail-Ansicht,
+- **Tab „Spielen"**: Karten-Duell als einziges farbiges Banner, Karten-Quiz, nächster Erfolg und alle Abzeichen.
+- **Achievements**: 18 Abzeichen, Fortschritt in der antippbaren Detail-Ansicht,
   „Nächster Erfolg"-Nudge und 3 **geheimen** Erfolgen. Freischaltung mit Konfetti + Popup.
-- **Trainer-Level** (Karte unter den Stats): XP werden in `getLevel()` aus Karten, Erfolgen, Challenges und
+- **Trainer-Level** (`#trainerPanel` auf Start, mit Kartenzahl und Gesamtwert): XP werden in `getLevel()` aus Karten, Erfolgen, Challenges und
   Quiz-XP **abgeleitet**, nicht gespeichert. Feier nur über `syncLevel(true)`.
 - **Trainer-Karte + Designs** (`openLevelInfo()`, Tipp auf die Level-Karte): kippbare Karte mit Name, Rang,
   Lieblingskarte, Erfolgen und Quiz-Rekord. Darunter die Designs, freigeschaltet über `LOOKS[].level`
   (höchstes je erreichtes Level zählt).
-- **Partner-Karte** (`#partner`, über der Level-Karte): die Lieblingskarte (`favCard()`) begrüßt je nach Uhrzeit
+- **Partner-Karte** (`#partner`, oben auf Start): die Lieblingskarte (`favCard()`) begrüßt je nach Uhrzeit
   (`dayTime()`), freut sich über Karten von heute (die neueste steht klein daneben) und sagt bei jedem Tipp etwas
   anderes (`partnerLines()`). Alles aus Uhrzeit und `addedAt` abgeleitet, kein eigener Schlüssel. Nie auf Pausen
   hinweisen („lange nicht gesehen"): kein Druck.
@@ -216,10 +226,10 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Entwicklung** (`playEvolution()`): kommt die letzte fehlende Art einer Reihe dazu (Glumanda, Glutexo, Glurak), verwandeln
   sich die eigenen Karten ineinander. Nochmal ansehen über „Entwicklung ansehen" im Detail-Modal, auch für ältere Reihen.
 - **Sounds** beim Auslösen, Treffer, Hinzufügen, im Quiz und bei Feiern, abschaltbar in den Einstellungen.
-- **Karten-Quiz** (Banner in „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
+- **Karten-Quiz** (Tab „Spielen", ab 4 verschiedenen Karten mit Bild): eigene Karten am langsam schärfer
   werdenden Bild erkennen. `.quiz-img` zeigt nur das Artwork-Fenster, der Name darüber bleibt abgeschnitten.
   XP pro Tag gedeckelt (`QUIZ_XP_PER_DAY`), gespielt werden darf beliebig oft.
-- **Duell-Menü** (`openDuelHome()`): oben die Arena als einziger farbiger Knopf, darunter ruhige Kacheln (`tile()`) mit Name und höchstens
+- **Duell-Menü** (`openDuelHome()`): oben die Arena als einziger farbiger Knopf, darunter ruhige Kacheln (`.tile`) mit Name und höchstens
   drei Worten. Muss ohne Scrollen passen. Neue Spielarten als Kachel, Erklärungen auf deren eigene Seite. Trainerliste: `openArena()`.
 - **Karten-Duell** (Banner in „Spielen", `openDuelHome()`; zu zweit ab 6 Pokémon-Karten): zwei Spieler, das iPhone liegt zwischen ihnen, darum steht
   die obere Hälfte auf dem Kopf (`.duel-half.far`). Je 3 Karten, 1 Kraft pro Zug, Angriffe kosten so viel Kraft wie auf der Karte.
@@ -280,7 +290,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   (Startseite aufgeräumt). Der versteckte `#importFile`-Input lebt jetzt auf Body-Ebene.
   Funktionen `saveApiKey`/`exportCollection`/`importCollection`/`updateBackupNote` unverändert
   wiederverwendet; `lastBackupNote` existiert nur, wenn das Menü offen ist (Update guarded).
-- **Sammler-Name** (optional, in Settings): `updateTopbarGreeting()` zeigt „{Name}' Sammlung"
+- **Sammler-Name** (optional, im Trainer-Karten-Fenster): `updateTopbarGreeting()` zeigt „{Name}' Sammlung"
   (deutscher Genitiv: Namen auf s/x/z nur Apostroph), sonst Default „Deine Karten-Sammlung".
 
 ## Deployment-Workflow
