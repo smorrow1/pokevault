@@ -388,90 +388,67 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .btn-search:disabled{opacity:0.5;cursor:not-allowed}
 
 /* ── Collection ── */
-.section-header{padding:26px 14px 8px;display:flex;justify-content:space-between;align-items:center}
-.section-title{font-size:21px;font-weight:900}
-.section-count{font-size:12px;color:var(--c-n-888)}
-/* Collection search */
-.coll-search-row{padding:0 14px 10px;position:relative}
-.coll-search-icon{position:absolute;left:26px;top:50%;transform:translateY(-50%);color:var(--c-n-aaa);font-size:16px;pointer-events:none;margin-top:-5px}
-.coll-search-input{width:100%;padding:10px 12px 10px 38px;font-size:14px;border:0.5px solid var(--c-bd2);border-radius:10px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
-.coll-search-input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
-/* Toolbar */
-.coll-toolbar{padding:0 14px 10px;display:flex;gap:8px;align-items:center}
-.toolbar-btn{display:flex;align-items:center;gap:6px;padding:9px 14px;font-size:13px;font-weight:600;border:0.5px solid var(--c-bd2);border-radius:10px;background:var(--c-surface);color:var(--c-n-444);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;flex-shrink:0}
-.toolbar-btn[aria-expanded="true"]{background:var(--c-mint);border-color:var(--c-mint-bd);color:var(--c-brand-dd)}
-.filter-count-badge{background:var(--c-brand);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.toolbar-sort{flex:1;min-width:0;padding:9px 32px 9px 12px;font-size:13px;border:0.5px solid var(--c-bd2);border-radius:10px;background:var(--c-surface);color:var(--c-text);font-family:inherit;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
-/* Collapsible filter panel */
-.filter-panel{padding:12px 14px;margin:0 14px 12px;background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:12px}
-.filter-group{margin-bottom:12px}
-.filter-group:last-of-type{margin-bottom:0}
-.filter-group-label{font-size:11px;font-weight:700;color:var(--c-n-888);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:7px}
-.filter-chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:12px;padding:6px 12px;border-radius:999px;border:0.5px solid var(--c-bd2);background:var(--c-surface);color:var(--c-n-666);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:all 0.12s}
-.chip.active{background:var(--c-mint);border-color:var(--c-mint-bd);color:var(--c-brand-dd);font-weight:600}
-.filter-reset{margin-top:12px;width:100%;padding:9px;font-size:13px;color:#A32D2D;background:#FCEBEB;border:0.5px solid #F0B0B0;border-radius:8px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
-.coll-grid{padding:8px 14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-.coll-card{background:var(--c-surface);border-radius:18px;border:3px solid var(--ty);box-shadow:0 4px 0 var(--c-edge);padding:7px 7px 10px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 0.1s}
+#tab-cards,#tab-albums{padding:14px 14px 0}
+.coll-search-row,.coll-toolbar{display:flex;gap:var(--gap);margin-bottom:var(--gap)}
+.coll-search-row label{position:relative;flex:1;min-width:0}
+.coll-search-row label i{position:absolute;left:14px;top:14px;color:var(--c-n-888);font-size:20px;pointer-events:none}
+.coll-search-row label .field{padding-left:44px}
+.toolbar-btn{position:relative;flex:0 0 48px;padding:0;font-size:22px;color:var(--c-n-666);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.toolbar-btn[aria-expanded="true"]{background:var(--c-mint);border-color:var(--c-brand-d);color:var(--c-brand-dd)}
+.filter-count-badge{position:absolute;top:-6px;right:-6px;background:var(--c-brand);color:#fff;font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.toolbar-sort{flex:1;min-width:0;padding-right:36px;font-weight:700;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.coll-toolbar .seg button{font-size:20px;line-height:1}
+.filter-panel{margin-bottom:18px}
+.filter-group{margin-bottom:16px}
+.filter-group-label{margin-bottom:8px;font-size:15px;font-weight:800}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:42px;max-width:100%;padding:8px 14px;border-radius:999px;border:1px solid var(--c-bd2);background:var(--c-surface);color:var(--c-n-666);font-family:inherit;font-size:15px;font-weight:700;overflow-wrap:anywhere;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip.active{background:var(--c-mint);border-color:var(--c-brand-d);color:var(--c-brand-dd)}
+.coll-grid{padding-top:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.coll-card{min-width:0;background:var(--c-surface);border-radius:var(--r-l);border:3px solid var(--ty);box-shadow:0 4px 0 var(--c-edge);padding:7px 7px 10px;position:relative;scroll-margin-top:100px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 0.1s}
 .coll-card:active{transform:scale(0.97)}
-/* Newest card gets a subtle gold glow + NEU badge */
-.coll-card.newest{outline:3px solid var(--c-yellow)}
-.coll-badge-new{position:absolute;top:-10px;left:8px;background:var(--c-yellow);color:var(--c-ink);font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;z-index:4;transform:rotate(-4deg)}
-.coll-thumb{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--c-ph)}
-.coll-thumb-ph{width:100%;aspect-ratio:5/7;background:var(--c-ph);border-radius:10px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--c-n-ccc)}
-.coll-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
-.coll-set{font-size:11px;color:var(--c-n-888);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
-.coll-release{font-size:10px;color:var(--c-n-aaa);margin-bottom:5px}
-.coll-price{font-size:16px;font-weight:900;color:var(--c-brand-d)}
-.coll-price.no-price{color:var(--c-n-bbb);font-weight:400;font-size:12px}
-.coll-del{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.95);border:0.5px solid var(--c-bd2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--c-n-888);-webkit-tap-highlight-color:transparent;z-index:3}
-.coll-grid:not(.list-view) .coll-del{color:#5F6B87}   /* always on a white disc */
-.coll-del:active{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
-.empty-state{text-align:center;padding:48px 20px;color:var(--c-n-aaa);grid-column:1/-1}
-.empty-state i{font-size:48px;display:block;margin-bottom:12px;opacity:0.5}
-.empty-state p{font-size:14px;line-height:1.6}
+.coll-badge-new{position:absolute;top:-10px;left:8px;background:var(--c-yellow);color:var(--c-ink);font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;z-index:4;transform:rotate(-4deg)}
+.coll-thumb,.coll-thumb-ph{width:100%;aspect-ratio:5/7;border-radius:12px;margin-bottom:8px;background:var(--c-ph)}
+.coll-thumb{display:block;object-fit:cover}
+.coll-thumb-ph{display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--c-n-ccc)}
+.coll-name,.coll-set{padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coll-name{font-size:17px;font-weight:800;line-height:1.25}
+.coll-set{font-size:13px;font-weight:600;color:var(--c-n-888)}
+.coll-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;margin-top:4px;padding:0 3px}
+.coll-price{font-size:17px;font-weight:900;color:var(--c-brand-d)}
+.coll-price.no-price{color:var(--c-n-888);font-weight:600;font-size:13px}
+.empty-state{padding:56px 20px;text-align:center;font-size:15px;line-height:1.45;color:var(--c-n-666);grid-column:1/-1}
+.empty-state i{display:block;margin-bottom:12px;font-size:56px;line-height:1;color:var(--c-n-bbb)}
+.empty-state strong{display:block;margin-bottom:4px;font-size:17px;font-weight:800;color:var(--c-text)}
 /* Holo cards: rainbow frame + static foil sheen. No blend modes or endless
    animation here — a long grid of those stutters on the iPhone 12. */
 .coll-card.holo{border-color:transparent;background:linear-gradient(var(--c-surface),var(--c-surface)) padding-box,linear-gradient(135deg,#FF5F6D,#FFC93C 28%,#3DDC97 50%,#3AA8FF 72%,#B25CFF) border-box}
 .coll-grid:not(.list-view) .coll-card.holo::after,.card3d.holo::after{content:'';position:absolute;pointer-events:none;background:linear-gradient(115deg,transparent 22%,rgba(255,120,200,0.28) 36%,rgba(255,240,130,0.34) 46%,rgba(110,255,220,0.32) 56%,rgba(120,150,255,0.28) 66%,transparent 80%)}
-.coll-grid:not(.list-view) .coll-card.holo::after{top:7px;left:7px;right:7px;aspect-ratio:5/7;border-radius:10px}
-/* View toggle */
-.view-toggle{display:flex;gap:2px;background:var(--c-ph);border-radius:9px;padding:2px;flex-shrink:0}
-.view-btn{width:34px;height:34px;border:none;background:transparent;border-radius:7px;color:var(--c-n-888);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;-webkit-tap-highlight-color:transparent}
-.view-btn.active{background:var(--c-surface);color:var(--c-brand-d);box-shadow:0 1px 2px rgba(0,0,0,0.08)}
-/* Collection body wraps grid + alphabet bar */
-.coll-body{position:relative}
-.coll-body.has-alpha .coll-grid{padding-right:28px}
+.coll-grid:not(.list-view) .coll-card.holo::after{top:7px;left:7px;right:7px;aspect-ratio:5/7;border-radius:12px}
 /* Compact list view */
-.coll-grid.list-view{display:flex;flex-direction:column;gap:6px;padding-right:28px}
-.coll-grid.list-view .coll-card{display:flex;align-items:center;gap:10px;padding:7px 8px;border-width:0 0 0 7px;border-radius:14px}
-.coll-grid.list-view .coll-thumb,.coll-grid.list-view .coll-thumb-ph{width:38px;height:53px;aspect-ratio:auto;margin-bottom:0;flex-shrink:0;font-size:18px}
-.coll-grid.list-view .list-info{flex:1;min-width:0}
-.coll-grid.list-view .coll-name{margin-bottom:1px}
-.coll-grid.list-view .coll-set{margin-bottom:0}
-.coll-grid.list-view .coll-release{display:none}
-.coll-grid.list-view .list-price{flex-shrink:0;text-align:right}
-.coll-grid.list-view .coll-price{font-size:13px}
-.coll-grid.list-view .coll-badge-new{position:static;margin-right:6px;display:inline-block}
-.coll-grid.list-view .coll-del{position:static;margin-left:4px;width:30px;height:30px;background:transparent;border:none}
+.coll-grid.list-view{grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.list-view .coll-card{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-width:0 0 0 7px;border-radius:var(--r-m)}
+.list-view :is(.coll-thumb,.coll-thumb-ph){width:44px;margin:0;border-radius:5px;flex-shrink:0;font-size:18px}
+.list-info{flex:1;min-width:0}
+.list-view .coll-foot{flex-direction:column;align-items:flex-end;gap:0;margin:0;flex-shrink:0}
+.list-view .coll-badge-new{position:static;margin-right:6px;padding:2px 8px;vertical-align:2px;transform:none}
 /* Set-grouped view */
-.set-group{margin-bottom:6px}
-.set-group-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;margin-bottom:8px}
-.set-group-header:active{background:var(--c-surface-2)}
-.set-group-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;min-width:0}
-.set-group-title .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.set-group-meta{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.set-group-count{font-size:12px;color:var(--c-n-888);font-weight:500}
-.set-group-chevron{font-size:18px;color:var(--c-n-bbb);transition:transform 0.2s}
-.set-group.collapsed .set-group-chevron{transform:rotate(-90deg)}
+.set-group{grid-column:1/-1;min-width:0}
+.set-group-header{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0;border:none;background:none;color:var(--c-text);font-family:inherit;font-size:17px;font-weight:800;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.set-group-header .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-group-header .hint{flex:1}
+.set-group-header .ti{font-size:22px;color:var(--c-n-888);transition:transform 0.2s}
+.set-group.collapsed .ti-chevron-down{transform:rotate(-90deg)}
 .set-group.collapsed .set-group-cards{display:none}
-.set-group-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-bottom:14px}
-/* Alphabet jump bar */
-.alpha-bar{position:absolute;right:2px;top:0;bottom:0;width:22px;display:none;flex-direction:column;justify-content:center;gap:0;z-index:5;padding:4px 0}
-.alpha-bar.show{display:flex}
-.alpha-bar button{flex:0 0 auto;border:none;background:transparent;color:var(--c-brand-d);font-size:10px;font-weight:700;line-height:1;padding:1px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;width:100%;text-align:center}
-.alpha-bar button:active{color:var(--c-brand-dd);transform:scale(1.4)}
-.alpha-bar button:disabled{color:var(--c-n-ccc);cursor:default}
+.set-group-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding-top:8px}
+.set-group .coll-set{display:none}   /* the heading says it */
+/* Alphabet jump bar: stays in view beside the scrolling cards */
+.coll-body.has-alpha{display:flex;align-items:flex-start;gap:4px;margin-right:-10px}
+.has-alpha .coll-grid{flex:1;min-width:0}
+.alpha-bar{display:none;flex-direction:column;position:sticky;top:84px;width:32px;max-height:calc(100vh - 200px - env(safe-area-inset-bottom))}
+.has-alpha .alpha-bar{display:flex}
+.alpha-bar button{flex:0 1 44px;min-height:0;border:none;background:none;color:var(--c-brand-d);font-family:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.alpha-bar button:active{transform:scale(1.4)}
 
 /* ── Modal ── */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:calc(28px + env(safe-area-inset-top))}
@@ -491,65 +468,59 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .card3d.holo::after{inset:0;border-radius:12px;background-size:300% 100%;background-repeat:no-repeat;animation:holoSweep 1.4s 0.3s ease-out both}
 @keyframes cardIn{from{transform:translateY(40px) rotate(-8deg) scale(0.8);opacity:0}}
 @keyframes holoSweep{from{background-position:120% 0}to{background-position:50% 0}}
-.modal-img-ph{width:210px;height:294px;background:var(--c-ph);border-radius:12px;border:0.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--c-n-ccc);flex-shrink:0}
+.modal-img-ph{width:210px;height:294px;background:var(--c-ph);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--c-n-ccc);flex-shrink:0}
 .modal-card-info{width:100%;min-width:0}
-.modal-name{font-size:26px;font-weight:900;margin-bottom:4px;line-height:1.3}
-.modal-meta{font-size:12px;color:var(--c-n-888);margin-bottom:2px;display:flex;align-items:center;justify-content:center;gap:4px}
-.modal-release{font-size:12px;color:var(--c-n-aaa);margin-bottom:8px}
-.modal-section-title{font-size:11px;font-weight:600;color:var(--c-n-888);text-transform:uppercase;letter-spacing:0.04em;margin:14px 0 8px}
-.modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.btn-change-edition{padding:11px;background:var(--c-bg);color:var(--c-n-444);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent;width:100%}
+.modal-name{font-size:26px;font-weight:900;margin-bottom:4px;line-height:1.2;overflow-wrap:anywhere}
+.modal-meta{font-size:15px;font-weight:600;line-height:1.35;color:var(--c-n-888);overflow-wrap:anywhere}
+/* Card sheet: value and friendship */
+.card-box{margin-top:var(--gap);padding:12px 14px;border-radius:var(--r-m);background:var(--c-surface-2);font-size:15px}
+.card-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-row strong{font-size:17px;font-weight:800}
+.card-row .card-price{font-size:22px;font-weight:900;color:var(--c-brand-d)}
+.card-box .hearts{font-size:20px}
+.card-box .set-bar-track{margin-top:10px}
+.friend-say{margin-top:6px;line-height:1.35}
+.set-bar-fill.friend-bar.friend-bar{background:linear-gradient(90deg,#E0245E,#FF8FB3)}
+.card-box details{margin-bottom:-8px;line-height:1.7}
+.card-box summary{line-height:44px;font-weight:700;color:var(--c-n-666);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card-box details>:last-child{padding-bottom:8px}
 .btn-close-modal{padding:11px;background:var(--c-surface);color:var(--c-n-888);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%;text-align:center}
 
 /* ── Undo toast ── */
-#undoBar{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111A36;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;pointer-events:none;opacity:0;transition:opacity 0.2s;white-space:nowrap;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
+#undoBar{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111A36;color:#fff;width:max-content;padding:8px 16px;border-radius:var(--r-m);font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;pointer-events:none;opacity:0;transition:opacity 0.2s;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
 #undoBar.show{opacity:1}
 /* Only the button is tappable: the (invisible) bar sits right over the shutter */
 #undoBar.show button{pointer-events:auto}
-#undoBar button{background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
+#undoBar button{flex-shrink:0;min-height:44px;margin-right:-8px;background:rgba(255,255,255,0.18);border:none;color:#fff;font-size:15px;font-weight:800;padding:8px 14px;border-radius:11px;cursor:pointer;font-family:inherit}
 
 .error-msg{background:#FCEBEB;border-radius:8px;padding:10px 12px;font-size:13px;color:#7A1515;margin-bottom:10px;display:flex;align-items:flex-start;gap:6px;line-height:1.5}
 .error-msg i{flex-shrink:0;margin-top:1px}
 
 /* Set progress */
-.set-progress-section{padding:14px 14px 0}
-.set-progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.set-progress-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px}
-.set-progress-grid{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
-.set-progress-grid::-webkit-scrollbar{display:none}
-.set-card{background:var(--c-surface);border:0.5px solid var(--c-border);border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:12px 14px;min-width:200px;flex-shrink:0}
-.set-card.complete{border-color:var(--c-brand);background:linear-gradient(180deg,var(--c-brand-tint),var(--c-surface))}
-.set-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
-.set-name{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.set-complete-badge{font-size:11px;font-weight:600;color:var(--c-brand-d);display:flex;align-items:center;gap:3px;flex-shrink:0}
-.set-serie{font-size:11px;color:var(--c-n-aaa);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.set-bar-track{height:12px;background:var(--c-track);border-radius:999px;overflow:hidden;margin-bottom:6px}
-.set-bar-fill{height:100%;background:linear-gradient(90deg,var(--c-brand),#22C1FF);border-radius:999px;transition:width 0.4s ease}
-.set-count{font-size:12px;color:var(--c-n-666);font-weight:500}
-.set-card-arrow{font-size:16px;color:var(--c-n-bbb);flex-shrink:0}
-.set-card-cta{font-size:11px;color:var(--c-brand-d);font-weight:600;margin-top:6px}
-/* Set detail modal */
-.set-detail-head{margin-bottom:12px;padding-right:36px}
-.set-detail-title{font-size:18px;font-weight:700;margin-bottom:2px}
-.set-detail-serie{font-size:12px;color:var(--c-n-aaa);margin-bottom:8px}
-.set-detail-stats{display:flex;gap:8px;flex-wrap:wrap}
-.setstat{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:4px}
-.setstat.have{background:var(--c-mint);color:var(--c-brand-d)}
-.setstat.missing{background:#FAEEDA;color:#7A4800}
-.setdetail-legend{font-size:12px;color:var(--c-n-888);line-height:1.5;margin-bottom:12px}
+.set-progress-grid{display:grid;gap:14px;margin-top:14px}
+.set-card{display:flex;align-items:center;gap:14px;width:100%;border:none;color:var(--c-text);font-family:inherit;font-size:15px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.set-card:active:not(:disabled){transform:scale(0.98)}
+.set-card:disabled{cursor:default}
+.set-cover{width:52px;aspect-ratio:5/7;object-fit:cover;border-radius:6px;background:var(--c-ph);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--c-n-bbb)}
+.set-info{flex:1;min-width:0}
+.set-name{display:block;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-bar-track{display:block;height:10px;margin:8px 0 6px;background:var(--c-track);border-radius:999px;overflow:hidden}
+.set-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--c-brand),#22C1FF);border-radius:999px}
+.set-card.complete .hint{color:var(--c-brand-d);font-weight:800}
+.set-card>.ti-chevron-right{font-size:20px;color:var(--c-n-bbb)}
 /* Album: .album scrolls natively over empty snap stops, the sticky stage keeps all leaves in view
    and turnAlbum() only rotates them. Pinning via CSS avoids jitter on iOS. */
-.album{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:10px 0 14px}
+.album{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;margin:4px -16px 0;padding:10px 0 14px}
 .album::-webkit-scrollbar{display:none}
 .album-track{position:relative;width:calc(100% * var(--n))}
 .album-stop{position:absolute;top:0;height:100%;width:calc(100% / var(--n));scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
 .album-stage{position:sticky;left:0;width:calc(100% / var(--n));display:grid;padding:0 12px}
 .album-leaf{grid-area:1/1;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 12px 12px 30px;border:1px solid var(--c-bd2);border-radius:6px 16px 16px 6px;box-shadow:0 5px 14px rgba(5,10,40,0.25);transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:radial-gradient(circle at 14px 50%,var(--c-n-bbb) 5px,transparent 5.5px) 0 0/100% 33.34%,linear-gradient(90deg,var(--c-track) 28px,var(--c-surface-2) 28px)}
 .album-leaf.show{display:grid}
-.album-card{aspect-ratio:5/7;border:none;padding:4px;border-radius:7px;overflow:hidden;position:relative;background:var(--c-ph);color:var(--c-n-444);font-family:inherit;font-size:11px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.album-card{aspect-ratio:5/7;border:none;padding:4px;border-radius:7px;overflow:hidden;position:relative;background:var(--c-ph);color:var(--c-n-444);font-family:inherit;font-size:12px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
 .album-card.empty{background:var(--c-track);opacity:0.5}
 .album-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.album-num{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.6);color:#fff;font-size:10px;padding:2px 0}
+.album-num{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.6);color:#fff;font-size:12px;padding:1px 0}
 .album-card.missing{background:#1B2340;color:#C9D3F0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .album-card.missing img{filter:grayscale(1);opacity:0.3}
 .album-card.missing:active{transform:scale(0.95)}
@@ -557,17 +528,15 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .album-card.wished img{opacity:0.6}
 .album-star{display:none;position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#FFD43B;color:#111A36;font-size:16px;align-items:center;justify-content:center}
 .album-card.wished .album-star{display:flex}
-.album-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px;font-weight:800}
-.album-nav button{width:52px;height:44px;border:none;border-radius:14px;background:var(--c-mint);color:var(--c-brand-dd);font-size:22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.album-nav{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:800}
+.album-nav button{width:64px;height:48px;border:1px solid var(--c-bd2);border-radius:var(--r-m);background:var(--c-surface-2);color:var(--c-text);font-size:22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .album-nav button:disabled{opacity:0.35}
 /* Wishlist */
-.wish-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 14px;border:none;border-radius:999px;background:var(--c-mint);color:var(--c-brand-dd);font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wish-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--c-border)}
 .wish-row img,.wish-ph{width:50px;aspect-ratio:5/7;object-fit:cover;border-radius:5px;background:var(--c-ph);flex-shrink:0}
-.wish-info{flex:1;min-width:0;font-size:13px;color:var(--c-n-888);overflow-wrap:anywhere}
-.wish-info strong{display:block;font-size:16px;font-weight:800;color:var(--c-text)}
+.wish-info{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--c-n-888);overflow-wrap:anywhere}
+.wish-info strong{display:block;font-size:17px;font-weight:800;color:var(--c-text)}
 .wish-row button{width:44px;height:44px;border:none;background:none;color:var(--c-n-888);font-size:20px;cursor:pointer;flex-shrink:0}
-/* Backup */
 /* Weekly challenge */
 .challenge-section{padding:14px 14px 0}
 .challenge-card{background:linear-gradient(135deg,#D9361E,#C21F63);border-radius:20px;padding:16px;color:#fff;box-shadow:0 5px 0 #8A1546}
@@ -687,12 +656,6 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .hearts{display:inline-flex;align-items:center;gap:1px;color:#E0245E;font-size:14px;font-weight:900;vertical-align:-2px}
 .duel-pick .hearts{position:absolute;left:4px;bottom:4px;padding:2px 6px;border-radius:99px;background:#fff;font-size:13px}
 .duel-menu .hearts{display:flex;justify-content:center;font-size:20px}
-.friend{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--c-surface-2);color:var(--c-text)}
-.friend .hearts{margin-left:6px;font-size:20px;vertical-align:-3px}
-.friend-say{margin:8px 0 10px;font-size:15px;font-weight:700;line-height:1.35}
-.friend.friend .friend-bar{background:linear-gradient(90deg,#E0245E,#FF8FB3)}
-.friend details{margin-top:10px;font-size:14px;line-height:1.7}
-.friend summary{min-height:32px;font-weight:800;cursor:pointer}
 .coll-card.bff.bff.bff{border-color:transparent;background:linear-gradient(var(--c-surface),var(--c-surface)) padding-box,linear-gradient(135deg,#FF6F9F,#FFD43B 35%,#E0245E 65%,#FFD43B) border-box}
 .card3d.bff{padding:6px;border-radius:17px;background:linear-gradient(135deg,#FF6F9F,#FFD43B 35%,#E0245E 65%,#FFD43B)}
 .fig-new{display:flex;align-items:center;justify-content:center;height:56px;background:var(--c-track);color:var(--c-text);font-size:26px}
@@ -819,7 +782,6 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 [data-look=rot] .stats-row{background:linear-gradient(var(--c-brand) 0 58%,#17171B 58% calc(58% + 10px),transparent 0);border-radius:0;padding-bottom:10px}
 [data-look=rot] .stat-card{border:4px solid #17171B;box-shadow:none}
 [data-look=rot] .coll-badge-new{background:#D91E2E;color:#fff}
-[data-look=rot] .coll-card.newest{outline-color:#D91E2E}
 [data-look=rot] .quiz-banner{background:linear-gradient(135deg,#45454F,#17171B);box-shadow:0 5px 0 #8E0F1B}
 [data-look=rot] :is(.ach-bar-fill,.set-bar-fill){background:#D91E2E}
 [data-look=rot] .ach-pop-inner{border-color:#D91E2E}
@@ -1016,8 +978,8 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
   <main class="tab" id="tab-albums">
     <!-- Set progress — the retention loop: "what do I still need?" -->
-    <section class="set-progress-section" id="setProgress" aria-label="Sammelalben" style="display:none">
-      <button class="wish-btn" onclick="openWishlist()"><i class="ti ti-star" aria-hidden="true"></i> <span data-i18n="wish.title">Wunschliste</span> <span class="wish-n"></span></button>
+    <section id="setProgress" data-i18n-aria="tab.albums" aria-label="Alben">
+      <button class="btn quiet" id="wishRow" onclick="openWishlist()"><i class="ti ti-star" aria-hidden="true"></i><span><span data-i18n="wish.title">Wunschliste</span> <span class="wish-n"></span></span></button>
       <div class="set-progress-grid"></div>
     </section>
   </main>
@@ -1046,39 +1008,37 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 
   <!-- Collection -->
   <main class="tab" id="tab-cards">
-    <!-- Search within own collection -->
     <div class="coll-search-row">
-      <i class="ti ti-search coll-search-icon" aria-hidden="true"></i>
-      <input type="search" id="collSearch" class="coll-search-input" placeholder="In Sammlung suchen…" data-i18n-ph="coll.searchPlaceholder" autocomplete="off" oninput="setCollQuery(this.value)" aria-label="In meiner Sammlung suchen"/>
-    </div>
-
-    <!-- Toolbar: filter toggle + sort, always compact in one row -->
-    <div class="coll-toolbar">
-      <button class="toolbar-btn" id="filterToggle" onclick="toggleFilters()" aria-expanded="false" aria-controls="filterPanel">
+      <label>
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input type="search" id="collSearch" class="field" placeholder="Karte oder Set suchen" data-i18n-ph="coll.searchPlaceholder" data-i18n-aria="coll.searchPlaceholder" aria-label="Karte oder Set suchen" autocomplete="off" oninput="setCollQuery(this.value)"/>
+      </label>
+      <button class="field toolbar-btn" id="filterToggle" onclick="toggleFilters()" aria-expanded="false" aria-controls="filterPanel" data-i18n-aria="coll.filter" aria-label="Filter">
         <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
-        <span data-i18n="coll.filter">Filter</span>
         <span class="filter-count-badge" id="filterCountBadge" style="display:none">0</span>
       </button>
-      <select id="sortSelect" class="toolbar-sort" onchange="setSort(this.value)" aria-label="Sammlung sortieren">
+    </div>
+
+    <div class="coll-toolbar">
+      <select id="sortSelect" class="field toolbar-sort" onchange="setSort(this.value)" data-i18n-aria="coll.sort" aria-label="Sortieren">
         <option value="newest" data-i18n="sort.newest">Neueste zuerst</option>
-        <option value="price-desc" data-i18n="sort.priceDesc">Wert: hoch → niedrig</option>
-        <option value="price-asc" data-i18n="sort.priceAsc">Wert: niedrig → hoch</option>
-        <option value="name" data-i18n="sort.name">Name (A–Z)</option>
-        <option value="release" data-i18n="sort.release">Erscheinungsdatum</option>
+        <option value="price-desc" data-i18n="sort.priceDesc">Teuerste zuerst</option>
+        <option value="price-asc" data-i18n="sort.priceAsc">Billigste zuerst</option>
+        <option value="name" data-i18n="sort.name">Name A bis Z</option>
+        <option value="release" data-i18n="sort.release">Neueste Sets</option>
       </select>
-      <div class="view-toggle" role="group" aria-label="Ansicht wechseln">
-        <button class="view-btn active" id="viewGrid" onclick="setViewMode('grid')" aria-label="Kachelansicht" title="Kacheln"><i class="ti ti-layout-grid" aria-hidden="true"></i></button>
-        <button class="view-btn" id="viewList" onclick="setViewMode('list')" aria-label="Listenansicht" title="Kompakte Liste"><i class="ti ti-list" aria-hidden="true"></i></button>
-        <button class="view-btn" id="viewSets" onclick="setViewMode('sets')" aria-label="Nach Set gruppiert" title="Nach Set gruppiert"><i class="ti ti-folders" aria-hidden="true"></i></button>
+      <div class="seg" role="group" data-i18n-aria="view.title" aria-label="Ansicht">
+        <button class="active" id="viewGrid" onclick="setViewMode('grid')" data-i18n-aria="view.grid" aria-label="Kacheln"><i class="ti ti-layout-grid" aria-hidden="true"></i></button>
+        <button id="viewList" onclick="setViewMode('list')" data-i18n-aria="view.list" aria-label="Liste"><i class="ti ti-list" aria-hidden="true"></i></button>
+        <button id="viewSets" onclick="setViewMode('sets')" data-i18n-aria="view.sets" aria-label="Nach Sets"><i class="ti ti-folders" aria-hidden="true"></i></button>
       </div>
     </div>
 
-    <!-- Collapsible filter panel — hidden by default to keep the UI clean -->
-    <div class="filter-panel" id="filterPanel" hidden>
+    <div class="panel filter-panel" id="filterPanel" hidden>
       <div class="filter-group">
-        <div class="filter-group-label">Seltenheit</div>
-        <div class="filter-chips" id="rarityChips">
-          <button class="chip active" data-filter="rarity" data-value="all" onclick="setRarityFilter('all',this)">Alle</button>
+        <div class="filter-group-label" data-i18n="filter.rarity">Seltenheit</div>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="rarity" data-value="all" data-i18n="filter.all" onclick="setRarityFilter('all',this)">Alle</button>
           <button class="chip" data-filter="rarity" data-value="common" onclick="setRarityFilter('common',this)">Common</button>
           <button class="chip" data-filter="rarity" data-value="uncommon" onclick="setRarityFilter('uncommon',this)">Uncommon</button>
           <button class="chip" data-filter="rarity" data-value="rare" onclick="setRarityFilter('rare',this)">Rare</button>
@@ -1086,22 +1046,20 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
         </div>
       </div>
       <div class="filter-group">
-        <div class="filter-group-label">Wert</div>
-        <div class="filter-chips" id="priceChips">
-          <button class="chip active" data-filter="price" data-value="all" onclick="setPriceFilter('all',this)">Alle</button>
-          <button class="chip" data-filter="price" data-value="under1" onclick="setPriceFilter('under1',this)">Unter €1</button>
-          <button class="chip" data-filter="price" data-value="1to5" onclick="setPriceFilter('1to5',this)">€1–5</button>
-          <button class="chip" data-filter="price" data-value="over5" onclick="setPriceFilter('over5',this)">Über €5</button>
-          <button class="chip" data-filter="price" data-value="over20" onclick="setPriceFilter('over20',this)">Über €20</button>
+        <div class="filter-group-label" data-i18n="filter.value">Wert</div>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="price" data-value="all" data-i18n="filter.all" onclick="setPriceFilter('all',this)">Alle</button>
+          <button class="chip" data-filter="price" data-value="under1" data-i18n="filter.under1" onclick="setPriceFilter('under1',this)">Unter €1</button>
+          <button class="chip" data-filter="price" data-value="1to5" data-i18n="filter.1to5" onclick="setPriceFilter('1to5',this)">€1 bis €5</button>
+          <button class="chip" data-filter="price" data-value="over5" data-i18n="filter.over5" onclick="setPriceFilter('over5',this)">Über €5</button>
+          <button class="chip" data-filter="price" data-value="over20" data-i18n="filter.over20" onclick="setPriceFilter('over20',this)">Über €20</button>
         </div>
       </div>
       <div class="filter-group" id="setFilterGroup">
         <div class="filter-group-label">Set</div>
         <div class="filter-chips" id="setChips"><!-- populated dynamically --></div>
       </div>
-      <button class="filter-reset" id="filterReset" onclick="resetFilters()" style="display:none">
-        <i class="ti ti-x" aria-hidden="true"></i> Alle Filter zurücksetzen
-      </button>
+      <button class="btn plain" id="filterReset" onclick="resetFilters()" style="display:none" data-i18n="filter.reset">Filter zurücksetzen</button>
     </div>
 
     <div class="coll-body">
@@ -1200,7 +1158,7 @@ const STRINGS = {
     'tower.title': 'Endlos-Turm', 'tower.best': 'Rekord: Etage {n}', 'tower.go': 'Weiter auf Etage {n}', 'tower.sub': 'Wie hoch kommst du?', 'tower.pick': 'Endlos-Turm: Wähle 3 Karten', 'tower.pickSub': 'Der Schaden bleibt von Etage zu Etage. Wie hoch kommst du?', 'tower.floor': 'Etage {n}', 'tower.boss': 'Boss-Etage {n}', 'tower.team': 'Dein Team', 'tower.next': 'Als Nächstes: {name}',
     'tower.boost': 'Such dir eine Hilfe aus', 'tower.heal': 'Trank', 'tower.healSub': 'Alle Karten, die noch stehen, bekommen viele KP zurück.', 'tower.energy': 'Kraft-Paket', 'tower.energySub': 'Du startest mit 3 Kraft extra.', 'tower.fresh': 'Frische Karte', 'tower.freshSub': 'Ersetzt deine schwächste Karte. Jede Karte darf nur einmal pro Aufstieg mit.', 'tower.freshPick': 'Wähle eine frische Karte', 'tower.freshDone': 'Dazuholen', 'tower.noFresh': 'Keine weiteren Karten mehr frei.',
     'tower.enter': 'Etage {n} betreten', 'tower.new': 'Neu von unten anfangen', 'tower.hi': 'Willkommen auf Etage {n}! Hier kommst du nicht vorbei!', 'tower.ha': 'Ha! Bis hierhin und nicht weiter!', 'tower.oh': 'Na gut, die Treppe nach oben ist frei!', 'tower.won': 'Etage {n} geschafft!', 'tower.rest': 'Boss besiegt! Alle deine Karten sind wieder fit.', 'tower.record': 'Neuer Rekord! +{n} XP', 'tower.lost': 'Auf Etage {n} war Schluss!', 'tower.pauseQ': 'Pause machen?', 'tower.pauseSub': 'Dein Aufstieg bleibt gespeichert. Etage {n} beginnt dann von vorn.', 'tower.pause': 'Pause machen', 'tower.again': 'Neuer Aufstieg',
-    'fr.title': 'Freundschaft', 'fr.hearts': '{n} von 5 Herzen', 'fr.count': 'Kämpfe: {n}, Siege: {w}', 'fr.next': 'Kämpft weiter zusammen, dann kommt das nächste Herz. Siege zählen doppelt.', 'fr.diary': 'Kampf-Tagebuch', 'fr.won': 'Gewonnen gegen {name}', 'fr.lost': 'Tapfer gekämpft gegen {name}', 'fr.up': '{card} mag dich noch mehr!', 'fr.best': '{card} ist jetzt dein bester Freund!',
+    'fr.title': 'Freundschaft', 'fr.hearts': '{n} von 5 Herzen', 'fr.count': 'Kämpfe: {n}, Siege: {w}', 'fr.diary': 'Kampf-Tagebuch', 'fr.won': 'Gewonnen gegen {name}', 'fr.lost': 'Tapfer gekämpft gegen {name}', 'fr.up': '{card} mag dich noch mehr!', 'fr.best': '{card} ist jetzt dein bester Freund!',
     'fr.say0': 'Nimm mich mal mit ins Duell!', 'fr.say1': 'Das hat Spaß gemacht! Kämpfen wir bald wieder?', 'fr.say2': 'Wir werden ein richtig gutes Team!', 'fr.say3': 'Mit dir habe ich vor niemandem Angst!', 'fr.say4': 'Ich weiß schon vorher, was du vorhast!', 'fr.say5': 'Beste Freunde für immer!', 'pt.wins': 'Wir haben schon {n} Kämpfe zusammen gewonnen!',
     'fig.title': 'Deine Trainer-Figur', 'fig.sub': 'Mach ein Foto, dann übernimmt die Figur deine Farben. Den Rest suchst du selbst aus.', 'fig.cam': 'Farben vom Foto', 'fig.shoot': 'Kopf ins Oval, dann hier tippen', 'fig.done': 'Fertig', 'fig.note': 'Das Foto wird nicht gespeichert und bleibt auf deinem Gerät. Verschickt wird nur die Figur.', 'fig.make': 'Eigene Figur bauen', 'fig.mine': 'Deine Figur', 'fig.noCam': 'Kamera nicht erlaubt. Such dir die Farben einfach aus.',
     'fig.tab0': 'Haare', 'fig.tab1': 'Gesicht', 'fig.tab2': 'Kleidung', 'fig.hair': 'Frisur', 'fig.tint': 'Haarfarbe', 'fig.hat': 'Auf dem Kopf', 'fig.skin': 'Hautfarbe', 'fig.eyes': 'Augenfarbe', 'fig.glasses': 'Brille', 'fig.face': 'Bart und Sommersprossen', 'fig.mood': 'Mund', 'fig.wear': 'Kleidung', 'fig.color': 'Farbe', 'fig.color2': 'Zweite Farbe',
@@ -1227,12 +1185,14 @@ const STRINGS = {
     'tab.home': 'Start', 'tab.cards': 'Sammlung', 'tab.albums': 'Alben', 'tab.play': 'Spielen', 'section.achievements': 'Erfolge',
     'scan.title': 'Karte scannen', 'scan.sub': 'Karte in den Rahmen halten, sie löst von selbst aus',
     'search.placeholder': 'Kartenname suchen, z.B. Mewtu…',
-    'coll.title': 'Meine Sammlung', 'coll.searchPlaceholder': 'In Sammlung suchen…', 'coll.filter': 'Filter',
+    'coll.searchPlaceholder': 'Karte oder Set suchen', 'coll.filter': 'Filter', 'coll.sort': 'Sortieren', 'coll.noSet': 'Ohne Set',
+    'view.title': 'Ansicht', 'view.grid': 'Kacheln', 'view.list': 'Liste', 'view.sets': 'Nach Sets',
+    'filter.rarity': 'Seltenheit', 'filter.value': 'Wert', 'filter.all': 'Alle', 'filter.under1': 'Unter €1', 'filter.1to5': '€1 bis €5', 'filter.over5': 'Über €5', 'filter.over20': 'Über €20', 'filter.reset': 'Filter zurücksetzen',
     'coll.cardsSuffix': 'Karten', 'coll.new': 'NEU',
-    'sort.newest': 'Neueste zuerst', 'sort.priceDesc': 'Wert: hoch → niedrig', 'sort.priceAsc': 'Wert: niedrig → hoch',
-    'sort.name': 'Name (A–Z)', 'sort.release': 'Erscheinungsdatum',
-    'empty.none': 'Noch keine Karten in deiner Sammlung.', 'empty.scanFirst': 'Scanne deine erste Karte!',
-    'empty.noFilter': 'Keine Karten passen zu Suche/Filter.', 'empty.noCat': 'Keine Karten in dieser Kategorie.',
+    'sort.newest': 'Neueste zuerst', 'sort.priceDesc': 'Teuerste zuerst', 'sort.priceAsc': 'Billigste zuerst',
+    'sort.name': 'Name A bis Z', 'sort.release': 'Neueste Sets',
+    'empty.none': 'Noch keine Karten', 'empty.albums': 'Noch keine Alben', 'empty.scanFirst': 'Tippe unten auf die Kamera und scanne deine erste Karte!',
+    'empty.noFilter': 'Keine Karten gefunden',
     'ob.title': 'Willkommen bei PokéVault!', 'ob.lead': 'So fügst du deine erste Karte hinzu:',
     'ob.step1': '<strong>Karte scannen</strong> — Kamera öffnen, Karte in den Rahmen halten, sie löst von selbst aus.',
     'ob.step2': '<strong>Oder Namen eintippen</strong> — die Suche funktioniert sofort, ganz <strong>ohne API-Key</strong>.',
@@ -1255,13 +1215,13 @@ const STRINGS = {
     'ch.open': 'Scanne eine passende Karte!', 'ch.footOne': 'Noch 1 Tag · neue Challenge am Montag',
     'ch.footMany': 'Noch {n} Tage · neue Challenge am Montag',
     'ch.celebrate': 'Challenge gemeistert!', 'ch.celebrateDesc': 'Super gemacht! 🎉',
-    'set.complete': 'Komplett!', 'set.whichMissing': 'Album öffnen →',
-    'set.loading': 'Lade alle Karten des Sets…', 'set.loadErr': 'Konnte die Kartenliste nicht laden.',
-    'set.collected': '{n} gesammelt', 'set.missing': '{n} fehlen', 'set.cardMissing': '{name} fehlt noch',
-    'set.legend': 'Wische zum Blättern. Tippe auf eine Schattenkarte, um sie dir zu wünschen.',
+    'set.complete': 'Komplett!', 'set.count': '{n} von {total} Karten',
+    'set.loading': 'Lade Album…', 'set.loadErr': 'Konnte die Kartenliste nicht laden.',
+    'set.cardMissing': '{name} fehlt noch',
+    'set.legend': 'Tippe auf eine Schattenkarte, um sie dir zu wünschen.',
     'album.page': 'Seite {a} von {b}', 'album.prev': 'Zurückblättern', 'album.next': 'Weiterblättern',
     'wish.title': 'Wunschliste', 'wish.of': 'Wunschliste von {name}', 'wish.added': '{name} ist auf der Wunschliste!', 'wish.removed': '{name} ist nicht mehr auf der Wunschliste',
-    'wish.empty': 'Noch keine Wünsche. Öffne ein Album und tippe auf eine Schattenkarte.', 'wish.sub': 'Karten, die du bekommst und einscannst, verschwinden hier von selbst.',
+    'wish.none': 'Noch keine Wünsche', 'wish.empty': 'Öffne ein Album und tippe auf eine Schattenkarte.',
     'wish.share': 'Liste verschicken', 'wish.copied': 'Liste kopiert!', 'wish.remove': '{name} von der Wunschliste nehmen', 'wish.no': 'Nr. {n}',
     'pick.title': 'Edition wählen', 'pick.countMore': '<strong>{n}</strong> von {total} Treffern für „{name}"',
     'pick.count': '<strong>{n}</strong> Treffer für „{name}" — tippe auf die richtige Edition:',
@@ -1274,8 +1234,7 @@ const STRINGS = {
     'price.cmTitle': 'Cardmarket (EUR)', 'price.tpTitle': 'TCGplayer (USD)',
     'price.trend': 'Trend', 'price.avg7': 'Ø 7 Tage', 'price.avg30': 'Ø 30 Tage', 'price.avgNow': 'Aktueller Ø',
     'price.updated': 'Stand: {d}', 'price.market': 'Market', 'price.low': 'Low',
-    'modal.prices': 'Preise', 'modal.released': 'Erschienen: {d}', 'modal.changeEd': 'Falsche Edition? Andere wählen',
-    'modal.noCmData': 'Keine Cardmarket-Preisdaten verfügbar.',
+    'modal.value': 'Wert', 'modal.more': 'Mehr zur Karte', 'modal.serie': 'Serie', 'modal.release': 'Erschienen', 'modal.changeEd': 'Andere Edition wählen', 'modal.remove': 'Karte entfernen',
     'conf.title': 'Welche Karte ist das?', 'conf.hintFix': 'Name oder Nummer korrigieren falls nötig, dann suchen:',
     'conf.hintNew': 'Gib den Namen ein, der oben auf der Karte steht:',
     'conf.nameLabel': 'Kartenname *', 'conf.namePh': 'z.B. Mewtu',
@@ -1340,7 +1299,7 @@ const STRINGS = {
     'tower.title': 'Endless Tower', 'tower.best': 'Record: floor {n}', 'tower.go': 'Continue on floor {n}', 'tower.sub': 'How high can you get?', 'tower.pick': 'Endless Tower: pick 3 cards', 'tower.pickSub': 'Damage stays from floor to floor. How high can you get?', 'tower.floor': 'Floor {n}', 'tower.boss': 'Boss floor {n}', 'tower.team': 'Your team', 'tower.next': 'Up next: {name}',
     'tower.boost': 'Choose one help', 'tower.heal': 'Potion', 'tower.healSub': 'All cards still standing get many HP back.', 'tower.energy': 'Energy pack', 'tower.energySub': 'You start with 3 extra energy.', 'tower.fresh': 'Fresh card', 'tower.freshSub': 'Replaces your weakest card. Each card can join only once per climb.', 'tower.freshPick': 'Pick a fresh card', 'tower.freshDone': 'Add to team', 'tower.noFresh': 'No more cards left.',
     'tower.enter': 'Enter floor {n}', 'tower.new': 'Start again from the bottom', 'tower.hi': 'Welcome to floor {n}! You shall not pass!', 'tower.ha': 'Ha! This far and no further!', 'tower.oh': 'All right, the stairs are yours!', 'tower.won': 'Floor {n} cleared!', 'tower.rest': 'Boss beaten! All your cards are fit again.', 'tower.record': 'New record! +{n} XP', 'tower.lost': 'Floor {n} was the end!', 'tower.pauseQ': 'Take a break?', 'tower.pauseSub': 'Your climb is saved. Floor {n} will start over.', 'tower.pause': 'Take a break', 'tower.again': 'New climb',
-    'fr.title': 'Friendship', 'fr.hearts': '{n} of 5 hearts', 'fr.count': 'battles: {n}, wins: {w}', 'fr.next': 'Keep battling together for the next heart. Wins count twice.', 'fr.diary': 'Battle diary', 'fr.won': 'Won against {name}', 'fr.lost': 'Fought bravely against {name}', 'fr.up': '{card} likes you even more!', 'fr.best': '{card} is your best friend now!',
+    'fr.title': 'Friendship', 'fr.hearts': '{n} of 5 hearts', 'fr.count': 'battles: {n}, wins: {w}', 'fr.diary': 'Battle diary', 'fr.won': 'Won against {name}', 'fr.lost': 'Fought bravely against {name}', 'fr.up': '{card} likes you even more!', 'fr.best': '{card} is your best friend now!',
     'fr.say0': 'Take me along to a duel!', 'fr.say1': 'That was fun! Can we battle again soon?', 'fr.say2': 'We are becoming a great team!', 'fr.say3': 'With you I am not afraid of anyone!', 'fr.say4': 'I already know what you are up to!', 'fr.say5': 'Best friends forever!', 'pt.wins': 'We have already won {n} battles together!',
     'fig.title': 'Your trainer', 'fig.sub': 'Take a photo and your trainer gets your colours. You choose the rest.', 'fig.cam': 'Colours from a photo', 'fig.shoot': 'Head in the oval, then tap here', 'fig.done': 'Done', 'fig.note': 'The photo is not saved and stays on your device. Only the trainer is sent.', 'fig.make': 'Build your own trainer', 'fig.mine': 'Your trainer', 'fig.noCam': 'No camera access. Just pick your colours.',
     'fig.tab0': 'Hair', 'fig.tab1': 'Face', 'fig.tab2': 'Clothes', 'fig.hair': 'Hairstyle', 'fig.tint': 'Hair colour', 'fig.hat': 'On your head', 'fig.skin': 'Skin colour', 'fig.eyes': 'Eye colour', 'fig.glasses': 'Glasses', 'fig.face': 'Beard and freckles', 'fig.mood': 'Mouth', 'fig.wear': 'Clothes', 'fig.color': 'Colour', 'fig.color2': 'Second colour',
@@ -1367,12 +1326,14 @@ const STRINGS = {
     'tab.home': 'Home', 'tab.cards': 'Cards', 'tab.albums': 'Albums', 'tab.play': 'Play', 'section.achievements': 'Achievements',
     'scan.title': 'Scan card', 'scan.sub': 'Hold the card in the frame, it captures by itself',
     'search.placeholder': 'Search card name, e.g. Mewtwo…',
-    'coll.title': 'My collection', 'coll.searchPlaceholder': 'Search your collection…', 'coll.filter': 'Filter',
+    'coll.searchPlaceholder': 'Search card or set', 'coll.filter': 'Filter', 'coll.sort': 'Sort', 'coll.noSet': 'No set',
+    'view.title': 'View', 'view.grid': 'Tiles', 'view.list': 'List', 'view.sets': 'By set',
+    'filter.rarity': 'Rarity', 'filter.value': 'Value', 'filter.all': 'All', 'filter.under1': 'Under €1', 'filter.1to5': '€1 to €5', 'filter.over5': 'Over €5', 'filter.over20': 'Over €20', 'filter.reset': 'Reset filters',
     'coll.cardsSuffix': 'cards', 'coll.new': 'NEW',
-    'sort.newest': 'Newest first', 'sort.priceDesc': 'Value: high → low', 'sort.priceAsc': 'Value: low → high',
-    'sort.name': 'Name (A–Z)', 'sort.release': 'Release date',
-    'empty.none': 'No cards in your collection yet.', 'empty.scanFirst': 'Scan your first card!',
-    'empty.noFilter': 'No cards match your search/filter.', 'empty.noCat': 'No cards in this category.',
+    'sort.newest': 'Newest first', 'sort.priceDesc': 'Highest value', 'sort.priceAsc': 'Lowest value',
+    'sort.name': 'Name A to Z', 'sort.release': 'Newest sets',
+    'empty.none': 'No cards yet', 'empty.albums': 'No albums yet', 'empty.scanFirst': 'Tap the camera below and scan your first card!',
+    'empty.noFilter': 'No cards found',
     'ob.title': 'Welcome to PokéVault!', 'ob.lead': 'How to add your first card:',
     'ob.step1': '<strong>Scan a card</strong> — open the camera, hold the card in the frame, it captures by itself.',
     'ob.step2': '<strong>Or type a name</strong> — search works right away, completely <strong>without an API key</strong>.',
@@ -1395,13 +1356,13 @@ const STRINGS = {
     'ch.open': 'Scan a matching card!', 'ch.footOne': '1 day left · new challenge on Monday',
     'ch.footMany': '{n} days left · new challenge on Monday',
     'ch.celebrate': 'Challenge complete!', 'ch.celebrateDesc': 'Well done! 🎉',
-    'set.complete': 'Complete!', 'set.whichMissing': 'Open album →',
-    'set.loading': 'Loading all cards in the set…', 'set.loadErr': 'Could not load the card list.',
-    'set.collected': '{n} collected', 'set.missing': '{n} missing', 'set.cardMissing': '{name} still missing',
-    'set.legend': 'Swipe to turn the page. Tap a shadow card to wish for it.',
+    'set.complete': 'Complete!', 'set.count': '{n} of {total} cards',
+    'set.loading': 'Loading album…', 'set.loadErr': 'Could not load the card list.',
+    'set.cardMissing': '{name} still missing',
+    'set.legend': 'Tap a shadow card to wish for it.',
     'album.page': 'Page {a} of {b}', 'album.prev': 'Previous page', 'album.next': 'Next page',
     'wish.title': 'Wishlist', 'wish.of': '{name}: wishlist', 'wish.added': '{name} is on the wishlist!', 'wish.removed': '{name} is off the wishlist',
-    'wish.empty': 'No wishes yet. Open an album and tap a shadow card.', 'wish.sub': 'Cards you get and scan disappear from here by themselves.',
+    'wish.none': 'No wishes yet', 'wish.empty': 'Open an album and tap a shadow card.',
     'wish.share': 'Send list', 'wish.copied': 'List copied!', 'wish.remove': 'Take {name} off the wishlist', 'wish.no': 'No. {n}',
     'pick.title': 'Pick edition', 'pick.countMore': '<strong>{n}</strong> of {total} matches for “{name}”',
     'pick.count': '<strong>{n}</strong> matches for “{name}” — tap the right edition:',
@@ -1414,8 +1375,7 @@ const STRINGS = {
     'price.cmTitle': 'Cardmarket (EUR)', 'price.tpTitle': 'TCGplayer (USD)',
     'price.trend': 'Trend', 'price.avg7': 'Avg 7d', 'price.avg30': 'Avg 30d', 'price.avgNow': 'Current avg',
     'price.updated': 'As of: {d}', 'price.market': 'Market', 'price.low': 'Low',
-    'modal.prices': 'Prices', 'modal.released': 'Released: {d}', 'modal.changeEd': 'Wrong edition? Pick another',
-    'modal.noCmData': 'No Cardmarket price data available.',
+    'modal.value': 'Value', 'modal.more': 'More about this card', 'modal.serie': 'Series', 'modal.release': 'Released', 'modal.changeEd': 'Pick another edition', 'modal.remove': 'Remove card',
     'conf.title': 'Which card is this?', 'conf.hintFix': 'Correct the name or number if needed, then search:',
     'conf.hintNew': 'Type the name printed at the top of the card:',
     'conf.nameLabel': 'Card name *', 'conf.namePh': 'e.g. Mewtwo',
@@ -2024,12 +1984,12 @@ function rebuildSetChips() {
   // Hide the whole Set group if there's 0 or 1 set (nothing to filter)
   if (sets.length < 2) {
     group.style.display = 'none';
-    if (filterSet !== 'all') { filterSet = 'all'; }
+    if (filterSet !== 'all') { filterSet = 'all'; updateFilterBadge(); }
     return;
   }
   group.style.display = 'block';
 
-  let html = `<button class="chip ${filterSet==='all'?'active':''}" data-filter="set" data-value="all" onclick="setSetFilter('all',this)">Alle</button>`;
+  let html = `<button class="chip ${filterSet==='all'?'active':''}" data-filter="set" data-value="all" onclick="setSetFilter('all',this)">${esc(t('filter.all'))}</button>`;
   html += sets.map(s =>
     `<button class="chip ${filterSet===s.id?'active':''}" data-filter="set" data-value="${esc(s.id)}" onclick="setSetFilter('${esc(s.id)}',this)">${esc(s.name)} (${s.count})</button>`
   ).join('');
@@ -2048,40 +2008,34 @@ function renderSetProgress() {
   for (const c of collection) {
     if (!c.setId) continue;
     if (!sets[c.setId]) {
-      sets[c.setId] = { id: c.setId, name: c.set || c.setId, serie: c.serie || '', total: c.setTotal || null, owned: new Set() };
+      sets[c.setId] = { id: c.setId, name: c.set || c.setId, serie: c.serie || '', total: c.setTotal || null, owned: new Set(), cover: null };
     }
     // Count unique cards by card number (avoid double-counting duplicates)
     sets[c.setId].owned.add(c.cardNumber || c.cardId || c.uid);
+    // The most valuable card is the album cover
+    if (c.image && (c.price || 0) >= (sets[c.setId].cover?.price || 0)) sets[c.setId].cover = c;
     // Keep the highest known total
     if (c.setTotal && (!sets[c.setId].total || c.setTotal > sets[c.setId].total)) sets[c.setId].total = c.setTotal;
   }
 
   const setList = Object.values(sets).sort((a, b) => b.owned.size - a.owned.size);
 
-  if (!setList.length) { wrap.style.display = 'none'; return; }
-  wrap.style.display = 'block';
-
   $('albumCount').textContent = `${setList.length} ${t('tab.albums')}`;
-  const cardsHtml = setList.map(s => {
+  $('wishRow').style.display = setList.length || openWishes().length ? '' : 'none';
+  wrap.querySelector('.set-progress-grid').innerHTML = setList.map(s => {
     const owned = s.owned.size;
-    const total = s.total || '?';
     const pct = s.total ? Math.min(100, Math.round((owned / s.total) * 100)) : 0;
     const complete = s.total && owned >= s.total;
-    const clickable = s.total ? `onclick="openSetDetail('${esc(s.id)}')" role="button" tabindex="0" style="cursor:pointer"` : '';
-    const arrow = s.total ? `<i class="ti ti-chevron-right set-card-arrow" aria-hidden="true"></i>` : '';
-    return `<div class="set-card ${complete ? 'complete' : ''}" ${clickable}>
-      <div class="set-card-head">
+    return `<button class="panel set-card ${complete ? 'complete' : ''}" ${s.total ? `onclick="openSetDetail('${esc(s.id)}')"` : 'disabled'}>
+      ${s.cover ? `<img class="set-cover" src="${esc(thumbUrl(s.cover.image))}" alt="" loading="lazy">` : '<span class="set-cover"><i class="ti ti-book" aria-hidden="true"></i></span>'}
+      <span class="set-info">
         <span class="set-name">${esc(s.name)}</span>
-        ${complete ? `<span class="set-complete-badge"><i class="ti ti-circle-check" aria-hidden="true"></i> ${esc(t('set.complete'))}</span>` : arrow}
-      </div>
-      ${s.serie ? `<div class="set-serie">${esc(s.serie)}</div>` : ''}
-      <div class="set-bar-track"><div class="set-bar-fill" style="width:${pct}%"></div></div>
-      <div class="set-count">${owned} / ${total} ${esc(t('coll.cardsSuffix'))}${s.total ? ` · ${pct}%` : ''}</div>
-      ${s.total && !complete ? `<div class="set-card-cta">${esc(t('set.whichMissing'))}</div>` : ''}
-    </div>`;
-  }).join('');
-
-  wrap.querySelector('.set-progress-grid').innerHTML = cardsHtml;
+        ${s.total ? `<span class="set-bar-track"><span class="set-bar-fill" style="width:${pct}%"></span></span>` : ''}
+        <span class="hint">${complete ? `<i class="ti ti-circle-check" aria-hidden="true"></i> ${esc(t('set.complete'))}` : esc(s.total ? t('set.count', { n: owned, total: s.total }) : `${owned} ${t('coll.cardsSuffix')}`)}</span>
+      </span>
+      ${s.total ? '<i class="ti ti-chevron-right" aria-hidden="true"></i>' : ''}
+    </button>`;
+  }).join('') || `<div class="empty-state"><i class="ti ti-book" aria-hidden="true"></i><strong>${esc(t('empty.albums'))}</strong>${esc(t('empty.scanFirst'))}</div>`;
   updateWishCount();
 
   // Warm the set-detail cache in the background so tapping a set shows no spinner.
@@ -2178,12 +2132,11 @@ function prefetchSetLists() {
 async function openSetDetail(setId) {
   // Which card numbers do we already own in this set?
   const ownedNumbers = new Set();
-  let setName = setId, setSerie = '';
+  let setName = setId;
   for (const c of collection) {
     if (c.setId === setId) {
       ownedNumbers.add(String(c.cardNumber || '').replace(/^0+/, ''));
       setName = c.set || setId;
-      setSerie = c.serie || '';
     }
   }
 
@@ -2194,34 +2147,27 @@ async function openSetDetail(setId) {
   // Fast path: cache hit → render immediately, no spinner
   const cached = getCachedSet(setId);
   if (cached) {
-    renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, cached);
+    renderSetDetailModal(modal, setId, setName, ownedNumbers, cached);
     return;
   }
 
   // Slow path (cold cache): show a spinner while we fetch this one
   modal.innerHTML = `
     <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
-    <div class="set-detail-head">
-      <div class="set-detail-title">${esc(setName)}</div>
-      ${setSerie ? `<div class="set-detail-serie">${esc(setSerie)}</div>` : ''}
-    </div>
-    <div style="text-align:center;padding:40px 16px;color:var(--c-n-888)">
-      <i class="ti ti-loader-2" style="font-size:32px;animation:spin 1s linear infinite;display:block;margin-bottom:10px;color:var(--c-brand-d)"></i>
-      ${esc(t('set.loading'))}
-    </div>`;
+    <div class="sheet-title" id="modalCardName">${esc(setName)}</div>
+    <div class="empty-state"><i class="ti ti-loader-2" style="animation:spin 1s linear infinite" aria-hidden="true"></i>${esc(t('set.loading'))}</div>`;
+  const box = modal.querySelector('.empty-state');
 
   try {
     const allCards = await fetchSetCards(setId);
-    renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, allCards);
+    if (box.isConnected) renderSetDetailModal(modal, setId, setName, ownedNumbers, allCards);   // else another sheet is open by now
   } catch (e) {
-    const box = modal.querySelector('div[style*="text-align:center"]');
-    if (box) box.innerHTML =
-      `<i class="ti ti-alert-circle" style="font-size:28px;color:#A32D2D;display:block;margin-bottom:8px"></i>${esc(t('set.loadErr'))}`;
+    box.innerHTML = `<i class="ti ti-alert-circle" aria-hidden="true"></i>${esc(t('set.loadErr'))}`;
   }
 }
 
 // Render the set as an album: 9 pockets per page, missing cards as shadows
-function renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, cards) {
+function renderSetDetailModal(modal, setId, setName, ownedNumbers, cards) {
   // Sort by card number (numeric where possible) — copy first, never mutate the cache
   const allCards = [...cards].sort((a, b) => {
     const an = parseInt(a.localId, 10), bn = parseInt(b.localId, 10);
@@ -2230,7 +2176,6 @@ function renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, car
   });
 
   const ownedCount = allCards.filter(c => ownedNumbers.has(String(c.localId).replace(/^0+/, ''))).length;
-  const missingCount = allCards.length - ownedCount;
 
   const wished = new Set(loadWishes().map(w => wishKey(w.setId, w.localId)));
   const pockets = allCards.map((c, i) => {
@@ -2246,14 +2191,9 @@ function renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, car
 
   modal.innerHTML = `
     <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
-    <div class="set-detail-head">
-      <div class="set-detail-title">${esc(setName)}</div>
-      ${setSerie ? `<div class="set-detail-serie">${esc(setSerie)}</div>` : ''}
-      <div class="set-detail-stats">
-        <span class="setstat have"><i class="ti ti-check" aria-hidden="true"></i> ${esc(t('set.collected', { n: ownedCount }))}</span>
-        <span class="setstat missing"><i class="ti ti-help-circle" aria-hidden="true"></i> ${esc(t('set.missing', { n: missingCount }))}</span>
-      </div>
-    </div>
+    <div class="sheet-title" id="modalCardName">${esc(setName)}</div>
+    <div class="hint">${esc(t('set.count', { n: ownedCount, total: allCards.length }))}</div>
+    <div class="set-bar-track"><div class="set-bar-fill" style="width:${ownedCount / allCards.length * 100}%"></div></div>
     <div class="album" style="--n:${n}"><div class="album-track">
       ${range.map(i => `<i class="album-stop" style="left:${i * 100 / n}%"></i>`).join('')}
       <div class="album-stage">${range.map(i => `<div class="album-leaf" style="z-index:${n - i}">${pockets.slice(i * 9, i * 9 + 9).join('')}</div>`).join('')}</div>
@@ -2263,9 +2203,8 @@ function renderSetDetailModal(modal, setId, setName, setSerie, ownedNumbers, car
       <span aria-live="polite"></span>
       <button aria-label="${esc(t('album.next'))}"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
     </div>
-    <div class="setdetail-legend">${esc(t('set.legend'))}</div>
-    <button class="wish-btn" style="width:100%" onclick="openWishlist()"><i class="ti ti-star" aria-hidden="true"></i> ${esc(t('wish.title'))} <span class="wish-n"></span></button>
-    <button class="btn-close-modal" style="margin-top:10px" onclick="closeModalDirect()">${esc(t('set.close'))}</button>
+    <p class="hint" style="margin-top:14px">${esc(t('set.legend'))}</p>
+    <div class="btns"><button class="btn quiet" onclick="openWishlist()"><i class="ti ti-star" aria-hidden="true"></i><span>${esc(t('wish.title'))} <span class="wish-n"></span></span></button></div>
   `;
   updateWishCount();
 
@@ -2348,17 +2287,14 @@ function openWishlist() {
   const list = openWishes();
   document.getElementById('modalContent').innerHTML = `
     <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
-    <div class="set-detail-head"><div class="set-detail-title">${esc(wishHeading())}</div></div>
-    <div class="setdetail-legend">${esc(t(list.length ? 'wish.sub' : 'wish.empty'))}</div>
+    <div class="sheet-title" id="modalCardName" style="margin-bottom:12px">${esc(wishHeading())}</div>
     ${list.map(w => `<div class="wish-row">
       ${w.image ? `<img src="${esc(w.image)}/low.webp" alt="" loading="lazy">` : '<span class="wish-ph"></span>'}
       <div class="wish-info"><strong>${esc(quizName(w))}</strong>${esc(wishWhere(w))}</div>
       <button data-key="${esc(wishKey(w.setId, w.localId))}" onclick="removeWish(this.dataset.key)" aria-label="${esc(t('wish.remove', { name: quizName(w) }))}"><i class="ti ti-trash" aria-hidden="true"></i></button>
     </div>`).join('')}
-    <div class="modal-actions">
-      ${list.length ? `<button class="btn-confirm" onclick="shareWishes()"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('wish.share'))}</button>` : ''}
-      <button class="btn-close-modal" onclick="closeModalDirect()">${esc(t('set.close'))}</button>
-    </div>`;
+    ${list.length ? `<div class="btns"><button class="btn" onclick="shareWishes()"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('wish.share'))}</button></div>`
+      : `<div class="empty-state"><i class="ti ti-star" aria-hidden="true"></i><strong>${esc(t('wish.none'))}</strong>${esc(t('wish.empty'))}</div>`}`;
   document.getElementById('modalBg').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -2384,7 +2320,7 @@ function renderCollection() {
   const hasCards = collection.length > 0;
   const searchRow = document.querySelector('.coll-search-row');
   const toolbar = document.querySelector('.coll-toolbar');
-  if (searchRow) searchRow.style.display = hasCards ? 'block' : 'none';
+  if (searchRow) searchRow.style.display = hasCards ? 'flex' : 'none';
   if (toolbar) toolbar.style.display = hasCards ? 'flex' : 'none';
   if (!hasCards) {
     const panel = document.getElementById('filterPanel');
@@ -2392,15 +2328,11 @@ function renderCollection() {
   }
 
   if (!cards.length) {
-    let emptyMsg;
-    if (collection.length === 0) {
-      emptyMsg = `<i class="ti ti-pokeball" aria-hidden="true"></i><p>${t('empty.none')}<br><strong>${t('empty.scanFirst')}</strong></p>`;
-    } else if (collQuery || activeFilterCount() > 0) {
-      emptyMsg = `<i class="ti ti-filter-off" aria-hidden="true"></i><p>${t('empty.noFilter')}</p>`;
-    } else {
-      emptyMsg = `<i class="ti ti-filter-off" aria-hidden="true"></i><p>${t('empty.noCat')}</p>`;
-    }
-    grid.innerHTML = `<div class="empty-state" role="listitem">${emptyMsg}</div>`;
+    grid.className = 'coll-grid';
+    grid.innerHTML = `<div class="empty-state" role="listitem">${hasCards
+      ? `<i class="ti ti-search" aria-hidden="true"></i><strong>${esc(t('empty.noFilter'))}</strong>`
+      : `<i class="ti ti-cards" aria-hidden="true"></i><strong>${esc(t('empty.none'))}</strong>${esc(t('empty.scanFirst'))}`}</div>`;
+    renderAlphaBar(cards);
     maybeShowOnboarding();
     return;
   }
@@ -2429,25 +2361,19 @@ function renderCollection() {
 // Card as a grid tile
 function cardGridHtml(c, isNewest) {
   const img = c.image
-    ? `<img class="coll-thumb" src="${esc(thumbUrl(c.image))}" alt="Kartenbild von ${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    ? `<img class="coll-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
     : '';
   const ph = `<div class="coll-thumb-ph" style="${c.image?'display:none':''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
   const priceHtml = c.price
     ? `<div class="coll-price">${fmtPrice(c.price)}</div>`
     : `<div class="coll-price no-price">${esc(t('res.noPrice'))}</div>`;
-  const rel = c.releaseDate
-    ? `<div class="coll-release"><i class="ti ti-calendar" style="font-size:10px;vertical-align:-1px" aria-hidden="true"></i> ${esc(c.releaseDate)}</div>`
-    : '';
   const newBadge = isNewest ? `<span class="coll-badge-new">${esc(t('coll.new'))}</span>` : '';
-  return `<article class="coll-card ${isNewest ? 'newest' : ''} ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
+  return `<article class="coll-card ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
     ${newBadge}
     ${img}${ph}
     <div class="coll-name">${esc(c.name)}</div>
     <div class="coll-set">${esc(c.set || '—')}</div>
-    ${friendHearts(c) ? heartsHtml(c) : ''}${rel}${priceHtml}
-    <button class="coll-del" onclick="event.stopPropagation();removeCard('${esc(c.uid)}')" aria-label="${esc(c.name)} entfernen">
-      <i class="ti ti-x" aria-hidden="true"></i>
-    </button>
+    <div class="coll-foot">${priceHtml}${friendHearts(c) ? heartsHtml(c, true) : ''}</div>
   </article>`;
 }
 
@@ -2461,27 +2387,23 @@ function cardListHtml(c, isNewest) {
     ? `<div class="coll-price">${fmtPrice(c.price)}</div>`
     : `<div class="coll-price no-price">—</div>`;
   const newBadge = isNewest ? `<span class="coll-badge-new">${esc(t('coll.new'))}</span>` : '';
-  return `<article class="coll-card ${isNewest ? 'newest' : ''} ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
+  return `<article class="coll-card ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
     ${img}${ph}
     <div class="list-info">
       <div class="coll-name">${newBadge}${esc(c.name)}</div>
       <div class="coll-set">${esc(c.set || '—')}${c.cardNumber ? ' · #' + esc(c.cardNumber) : ''}</div>
-      ${friendHearts(c) ? heartsHtml(c) : ''}
     </div>
-    <div class="list-price">${priceHtml}</div>
-    <button class="coll-del" onclick="event.stopPropagation();removeCard('${esc(c.uid)}')" aria-label="${esc(c.name)} entfernen">
-      <i class="ti ti-x" aria-hidden="true"></i>
-    </button>
+    <div class="coll-foot">${priceHtml}${friendHearts(c) ? heartsHtml(c, true) : ''}</div>
   </article>`;
 }
 
 // Grouped-by-set view with collapsible sections
 function renderSetGroups(grid, cards, newestUid) {
-  // Group by set (cards without a set go into "Ohne Set")
+  // Group by set (cards without a set get their own group)
   const groups = {};
   for (const c of cards) {
     const key = c.setId || '_none';
-    if (!groups[key]) groups[key] = { id: key, name: c.set || 'Ohne Set', serie: c.serie || '', cards: [] };
+    if (!groups[key]) groups[key] = { id: key, name: c.set || t('coll.noSet'), cards: [] };
     groups[key].cards.push(c);
   }
   // Sort groups by release date (newest first), then name
@@ -2496,16 +2418,11 @@ function renderSetGroups(grid, cards, newestUid) {
     const collapsed = collapsedSets[g.id] ? 'collapsed' : '';
     const cardsHtml = g.cards.map(c => cardGridHtml(c, c.uid === newestUid)).join('');
     return `<div class="set-group ${collapsed}" data-set="${esc(g.id)}">
-      <div class="set-group-header" onclick="toggleSetGroup('${esc(g.id)}')">
-        <div class="set-group-title">
-          <i class="ti ti-folder" aria-hidden="true"></i>
-          <span class="name">${esc(g.name)}</span>
-        </div>
-        <div class="set-group-meta">
-          <span class="set-group-count">${g.cards.length}</span>
-          <i class="ti ti-chevron-down set-group-chevron" aria-hidden="true"></i>
-        </div>
-      </div>
+      <button class="set-group-header" onclick="toggleSetGroup('${esc(g.id)}')" aria-expanded="${!collapsed}">
+        <span class="name">${esc(g.name)}</span>
+        <span class="hint">${g.cards.length}</span>
+        <i class="ti ti-chevron-down" aria-hidden="true"></i>
+      </button>
       <div class="set-group-cards">${cardsHtml}</div>
     </div>`;
   }).join('');
@@ -2522,21 +2439,14 @@ function renderAlphaBar(cards) {
   const body = document.querySelector('.coll-body');
   if (!bar) return;
   if (activeSort !== 'name' || viewMode === 'sets' || cards.length < 20) {
-    bar.classList.remove('show');
     bar.innerHTML = '';
-    if (body) body.classList.remove('has-alpha');
+    body.classList.remove('has-alpha');
     return;
   }
-  // Which first-letters are present?
-  const present = new Set(cards.map(c => (c.name || '').charAt(0).toUpperCase()));
-  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-  bar.innerHTML = letters.map(l =>
-    present.has(l)
-      ? `<button onclick="jumpToLetter('${l}')">${l}</button>`
-      : `<button disabled>${l}</button>`
-  ).join('');
-  bar.classList.add('show');
-  if (body) body.classList.add('has-alpha');
+  // Only letters that lead somewhere, so each one is big enough to hit
+  const present = [...new Set(cards.map(c => (c.name || '').charAt(0).toUpperCase()))].filter(l => /[A-Z]/.test(l)).sort();
+  bar.innerHTML = present.map(l => `<button onclick="jumpToLetter('${l}')">${l}</button>`).join('');
+  body.classList.add('has-alpha');
 }
 
 function jumpToLetter(letter) {
@@ -2548,9 +2458,7 @@ function jumpToLetter(letter) {
   const el = grid.children[idx];
   if (el) {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    el.style.transition = 'background 0.4s';
-    el.style.background = '#E1F5EE';
-    setTimeout(() => { el.style.background = ''; }, 700);
+    anim(el, [{ transform: 'none' }, { transform: 'scale(1.05)' }, { transform: 'none' }], 500, { delay: 300, fill: 'none' });
   }
   if (navigator.vibrate) navigator.vibrate(10);
 }
@@ -2597,54 +2505,36 @@ function openModal(uid) {
   if (!c) return;
 
   const img = c.image
-    ? `<img class="modal-img" src="${esc(c.image)}" alt="Kartenbild von ${esc(c.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    ? `<img class="modal-img" src="${esc(c.image)}" alt="${esc(c.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
     : '';
   const ph = `<div class="modal-img-ph" style="${c.image?'display:none':''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
-  const serieSet = c.serie ? `${esc(c.serie)} › ${esc(c.set)}` : esc(c.set || '—');
-  const rel = c.releaseDate ? `<div class="modal-release"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> ${esc(t('modal.released', { d: c.releaseDate }))}</div>` : '';
-  const num = c.cardNumber ? ` <span style="font-size:13px;color:var(--c-n-aaa);font-weight:400">#${esc(c.cardNumber)}</span>` : '';
-
-  let priceHtml = `<p style="font-size:13px;color:var(--c-n-aaa)">${esc(t('modal.noCmData'))}</p>`;
-  if (c.pricing?.cardmarket) {
-    const cm = c.pricing.cardmarket;
-    const row = (l, v) => `<div class="price-item"><div class="price-item-label">${l}</div><div class="price-item-val ${v==null?'muted':''}">${v != null ? '€' + parseFloat(v).toFixed(2) : '—'}</div></div>`;
-    const upd = cm.updated ? `<div class="price-updated">${esc(t('price.updated', { d: fmtDate(cm.updated) }))}</div>` : '';
-    priceHtml = `<div class="price-block">
-      <div class="price-block-title"><i class="ti ti-chart-line" aria-hidden="true" style="font-size:12px"></i> ${esc(t('price.cmTitle'))}</div>
-      <div class="price-grid">
-        ${row(esc(t('price.trend')), cm.trend)}${row(esc(t('price.avg7')), cm.avg7)}${row(esc(t('price.avg30')), cm.avg30)}${row(esc(t('price.avgNow')), cm.avg)}
-      </div>${upd}
-    </div>`;
-  }
-  if (c.pricing?.tcgplayer?.normal) {
-    const n = c.pricing.tcgplayer.normal;
-    const row = (l, v) => `<div class="price-item"><div class="price-item-label">${l}</div><div class="price-item-val ${v==null?'muted':''}">${v != null ? '$' + parseFloat(v).toFixed(2) : '—'}</div></div>`;
-    priceHtml += `<div class="price-block" style="margin-top:8px">
-      <div class="price-block-title"><i class="ti ti-chart-bar" aria-hidden="true" style="font-size:12px"></i> ${esc(t('price.tpTitle'))}</div>
-      <div class="price-grid">${row(esc(t('price.market')), n.marketPrice)}${row(esc(t('price.low')), n.lowPrice)}</div>
-    </div>`;
-  }
+  // Everything that is nice to know but not needed at first sight
+  const cm = c.pricing?.cardmarket, tp = c.pricing?.tcgplayer?.normal;
+  const row = (l, v) => v ? `<div class="card-row"><span>${esc(l)}</span><span>${esc(v)}</span></div>` : '';
+  const money = (v, sign) => v != null ? sign + parseFloat(v).toFixed(2) : '';
+  const more = row(t('modal.serie'), c.serie) + row(t('modal.release'), c.releaseDate)
+    + (cm ? row(t('price.trend'), money(cm.trend, '€')) + row(t('price.avg7'), money(cm.avg7, '€')) + row(t('price.avg30'), money(cm.avg30, '€')) + row(t('price.avgNow'), money(cm.avg, '€')) : '')
+    + (tp ? row('TCGplayer ' + t('price.market'), money(tp.marketPrice, '$')) + row('TCGplayer ' + t('price.low'), money(tp.lowPrice, '$')) : '')
+    + (cm?.updated ? `<div class="hint">Cardmarket, ${esc(t('price.updated', { d: fmtDate(cm.updated) }))}</div>` : '');
 
   document.getElementById('modalContent').innerHTML = `
     <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>
     <div class="modal-img-wrap" ${cardLook(c).type}>
       <div class="card3d ${cardLook(c).holo}">${img}${ph}</div>
       <div class="modal-card-info">
-        <div class="modal-name" id="modalCardName">${esc(c.name)}${num}</div>
-        <div class="modal-meta"><i class="ti ti-cards" aria-hidden="true" style="font-size:12px"></i> ${serieSet}</div>
-        ${rel}
-        ${c.rarity ? `<span class="rarity-pill">${esc(c.rarity)}</span>` : ''}
+        <div class="modal-name" id="modalCardName">${esc(c.name)}</div>
+        <div class="modal-meta">${[c.set, c.cardNumber && '#' + c.cardNumber, c.rarity].filter(Boolean).map(esc).join(' · ')}</div>
       </div>
     </div>
+    <div class="card-box">
+      <div class="card-row"><strong>${esc(t('modal.value'))}</strong>${c.price ? `<span class="card-price">${fmtPrice(c.price)}</span>` : `<span>${esc(t('res.noPrice'))}</span>`}</div>
+      ${more ? `<details><summary>${esc(t('modal.more'))}</summary><div>${more}</div></details>` : ''}
+    </div>
     ${friendHtml(c)}
-    <div class="modal-section-title">${esc(t('modal.prices'))}</div>
-    ${priceHtml}
-    <div class="modal-actions">
-      ${evoLine(c) ? `<button class="btn-confirm quiz-go" onclick="watchEvolution(this,'${esc(uid)}')"><i class="ti ti-sparkles" aria-hidden="true"></i> ${esc(t('evo.watch'))}</button>` : ''}
-      <button class="btn-change-edition" onclick="closeModalDirect();changeEdition('${esc(uid)}')">
-        <i class="ti ti-refresh" aria-hidden="true"></i> ${esc(t('modal.changeEd'))}
-      </button>
-      <button class="btn-close-modal" onclick="closeModalDirect()">${esc(t('set.close'))}</button>
+    <div class="btns">
+      ${evoLine(c) ? `<button class="btn" onclick="watchEvolution(this,'${esc(uid)}')"><i class="ti ti-sparkles" aria-hidden="true"></i> ${esc(t('evo.watch'))}</button>` : ''}
+      <button class="btn quiet" onclick="closeModalDirect();changeEdition('${esc(uid)}')">${esc(t('modal.changeEd'))}</button>
+      <button class="btn plain" onclick="closeModalDirect();removeCard('${esc(uid)}')">${esc(t('modal.remove'))}</button>
     </div>
   `;
   initTilt(document.querySelector('#modalContent .card3d'));
@@ -5052,11 +4942,11 @@ function friendsFought(team, won, who) {
 function friendHtml(c) {
   if (c.duel ? !c.duel.hp : !c.hp && c.types) return '';   // trainer and energy cards can't fight
   const n = friendHearts(c), from = FRIEND_STEPS[n - 1] || 0, next = FRIEND_STEPS[n];
-  return `<div class="friend"><div class="pick-title" style="margin:0">${esc(t('fr.title'))} ${heartsHtml(c)}</div>
+  return `<div class="card-box"><div class="card-row"><strong>${esc(t('fr.title'))}</strong>${heartsHtml(c)}</div>
     <p class="friend-say">„${esc(t('fr.say' + n))}“</p>
-    ${next ? `<div class="ach-bar-track big" style="margin:0"><div class="ach-bar-fill friend-bar" style="width:${Math.round((friendPoints(c) - from) / (next - from) * 100)}%"></div></div><div class="level-sub">${esc(t('fr.next'))}</div>` : ''}
-    ${c.friend ? `<details><summary>${esc(t('fr.diary'))} · ${esc(t('fr.count', { w: c.friend.w, n: c.friend.n }))}</summary>${c.friend.log.map(l =>
-      `<div>${esc(fmtDate(l.t))} · ${esc(t(l.won ? 'fr.won' : 'fr.lost', { name: l.who }))}</div>`).join('')}</details>` : ''}</div>`;
+    ${next && c.friend ? `<div class="set-bar-track"><div class="set-bar-fill friend-bar" style="width:${Math.round((friendPoints(c) - from) / (next - from) * 100)}%"></div></div>` : ''}
+    ${c.friend ? `<details><summary>${esc(t('fr.diary'))} · ${esc(t('fr.count', { w: c.friend.w, n: c.friend.n }))}</summary><div>${c.friend.log.map(l =>
+      `<div>${esc(fmtDate(l.t))} · ${esc(t(l.won ? 'fr.won' : 'fr.lost', { name: l.who }))}</div>`).join('')}</div></details>` : ''}</div>`;
 }
 
 // ── Stars: three extra ways to beat each arena trainer, noticed by themselves at the end of a duel ──
