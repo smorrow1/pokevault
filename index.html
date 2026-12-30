@@ -609,17 +609,17 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .quiz-banner:disabled{opacity:0.75;cursor:default;transform:none;box-shadow:0 5px 0 #2A1A85}
 .quiz-banner .challenge-icon{transform:rotate(5deg)}
 .quiz-banner .challenge-desc{margin-bottom:0}
-.quiz-head{font-size:14px;font-weight:800;color:var(--c-n-666);padding-right:40px;min-height:24px;margin-bottom:12px}
-.quiz-q{font-size:21px;font-weight:900;margin:14px 0 10px;text-align:center}
+.quiz-head{display:flex;align-items:center;gap:6px;margin:16px 0 12px}
+.quiz-head>i{flex:1;height:8px;border-radius:4px;background:var(--c-track)}
+.quiz-head>.done{background:var(--c-brand-d)}
+.quiz-head>.now{background:#F0A800}
+.quiz-head span{margin-left:6px;font-size:15px;font-weight:800}
 /* Shows only the artwork window of the card: the printed name sits above it */
-.quiz-art{position:relative;overflow:hidden;aspect-ratio:100/55;border-radius:16px;background:var(--c-ph)}
+.quiz-art{position:relative;overflow:hidden;aspect-ratio:100/55;border-radius:var(--r-m);background:var(--c-ph)}
 .quiz-img{position:absolute;width:119%;aspect-ratio:5/7;max-width:none;left:-9.5%;top:-42%;object-fit:cover;transform-origin:50% 30%;animation:quizReveal 10s linear both}
 .quiz-art.done .quiz-img{animation:none}
 @keyframes quizReveal{from{filter:blur(16px);transform:scale(2.2)}to{filter:blur(0);transform:scale(1)}}
 @keyframes quizBlur{from{filter:blur(16px)}to{filter:blur(0)}}
-.quiz-opts{display:grid;gap:10px;margin-bottom:12px}
-.quiz-opt{min-height:50px;padding:10px 14px;font-size:17px;font-weight:800;font-family:inherit;color:var(--c-text);background:var(--c-surface-2);border:2px solid var(--c-bd2);border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.quiz-opt:disabled{opacity:0.5}
 .quiz-opt.right,.quiz-opt.wrong{color:#fff;opacity:1;border-color:transparent}
 .quiz-opt.right{background:#12804F;animation:quizHit 0.12s steps(2) 3}
 @keyframes quizHit{50%{opacity:0.2}}
@@ -627,34 +627,40 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 @keyframes quizMiss{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .card-img.reveal{animation:cardIn 0.45s cubic-bezier(0.34,1.56,0.64,1)}
 .quiz-opt.wrong{background:#C2283A}
-.quiz-end{text-align:center;padding:12px 0 18px}
-.quiz-score{font-size:46px;font-weight:900;color:var(--c-brand-d);line-height:1.2}
-.quiz-end p{font-size:15px;color:var(--c-n-666);line-height:1.5}
+.quiz-end{display:grid;justify-items:center;gap:6px;padding:20px 0 24px;font-size:15px;font-weight:700;text-align:center;color:var(--c-n-666)}
+.quiz-end .ti{font-size:72px}
+.quiz-end strong{font-size:26px;font-weight:900;color:var(--c-text)}
+#quizFoot{min-height:54px;margin-top:16px;text-align:center}
 .quiz-go{width:100%;min-height:50px}
 /* Card duel: phone lies between two players, so the top half is turned around */
 .quiz-banner.duel-banner{background:linear-gradient(135deg,#D91E4A,#F2701C);box-shadow:0 5px 0 #8E1230}
-.duel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.duel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:14px}
 .duel-pick{position:relative;padding:0;border:none;border-radius:8px;background:var(--c-ph);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .duel-pick img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:8px}
 .duel-pick[aria-pressed=true]{outline:4px solid var(--c-brand-d);outline-offset:1px}
 .duel-pick[aria-busy=true] img,.duel-pick:disabled img{opacity:0.35}
 .duel-pick b{position:absolute;top:-8px;right:-6px;min-width:28px;height:28px;border-radius:999px;background:var(--c-yellow);color:var(--c-ink);font-size:16px;line-height:28px}
 .duel-pick b:empty{display:none}
-.duel-foot{position:sticky;bottom:0;display:flex;gap:10px;margin:0 -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:var(--c-surface)}
-.duel-foot .btn-close-modal{width:auto;flex:0 0 auto;padding:0 18px;color:var(--c-text);font-weight:800}
-.duel-foot .btn-confirm:disabled{opacity:0.45}
+/* Stays at the lower edge while the sheet scrolls; the shadow hides what would show below it when iOS overscrolls */
+.duel-foot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:var(--gap);margin:16px -16px calc(-20px - env(safe-area-inset-bottom));padding:10px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--c-bd2);background:var(--c-surface);box-shadow:0 60px 0 var(--c-surface)}
+.duel-foot .btn{flex:1;min-width:0}
+.duel-foot #duelRandom{flex:0 0 50px;padding:0;font-size:22px}
+.duel-slots{display:flex;gap:6px}
+.duel-slots span{display:flex;align-items:center;justify-content:center;width:38px;height:53px;border:2px dashed var(--c-bd2);border-radius:6px;overflow:hidden;color:var(--c-n-888);font-size:17px;font-weight:900}
+.duel-slots span:has(img){border:none}
+.duel-slots img{width:100%;height:100%;object-fit:cover}
 .duel{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#0B0D18;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .duel-half{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;padding:12px 14px calc(8px + env(safe-area-inset-bottom));max-width:480px;width:100%;margin:0 auto;background:repeating-conic-gradient(from 0deg at 25% 45%,rgba(255,255,255,0.13) 0 9deg,transparent 9deg 18deg),var(--ty)}
 .duel-half.far{transform:rotate(180deg);padding-bottom:calc(8px + env(safe-area-inset-top))}
 .duel-half::after{content:'';position:absolute;inset:0;background:#05060F;opacity:0.42;pointer-events:none;transition:opacity 0.25s}
 .duel-half.on::after{opacity:0}
-.duel-say{position:relative;z-index:1;min-height:34px;display:flex;align-items:center;justify-content:center;padding:4px 40px;border-radius:12px;background:#0B0D18;color:#fff;font-size:16px;font-weight:800;line-height:1.2;text-align:center}
+.duel-say{position:relative;z-index:1;min-height:34px;display:flex;align-items:center;justify-content:center;padding:4px 40px;border-radius:var(--r-m);background:#0B0D18;color:#fff;font-size:16px;font-weight:800;line-height:1.2;text-align:center}
 .duel-main{display:flex;gap:12px;align-items:center;min-height:0}
 .duel-card{position:relative;z-index:2;flex:0 0 auto;height:min(23vh,190px);aspect-ratio:5/7}
 .duel-card img{width:100%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 6px 16px rgba(5,10,40,0.5);background:var(--c-ph) center/cover}
 .duel-dmg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px;font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:7px #B3122A;paint-order:stroke fill;opacity:0;pointer-events:none;white-space:nowrap}
 .duel-dmg small{font-size:18px;-webkit-text-stroke-width:5px;margin-top:4px}
-.duel-info{flex:1;min-width:0;padding:9px 11px;border-radius:14px;background:var(--c-surface);color:var(--c-text)}
+.duel-info{flex:1;min-width:0;padding:10px 12px;border-radius:var(--r-m);background:var(--c-surface);color:var(--c-text)}
 .duel-name{display:flex;justify-content:space-between;gap:8px;font-size:17px;font-weight:900;line-height:1.2}
 .duel-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .duel-name strong{flex-shrink:0}
@@ -664,17 +670,17 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .duel-bolts{color:var(--c-n-bbb);font-size:18px;letter-spacing:1px}
 .duel-bolts .full{color:#F0A800}
 .duel-bench{display:flex;gap:8px;margin-top:6px}
-.duel-bench button{position:relative;flex:1;display:flex;align-items:center;gap:5px;min-width:0;min-height:48px;padding:2px;border:2px solid var(--c-bd2);border-radius:10px;background:var(--c-surface-2);color:var(--c-text);font-family:inherit;font-size:12px;font-weight:800;line-height:1.35;white-space:nowrap;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.duel-bench button:disabled{opacity:0.55;cursor:default}
+.duel-bench button{position:relative;flex:1;display:flex;align-items:center;gap:5px;min-width:0;min-height:48px;padding:2px;border:2px solid var(--c-bd2);border-radius:8px;background:var(--c-surface-2);color:var(--c-text);font-family:inherit;font-size:13px;font-weight:800;line-height:1.35;white-space:nowrap;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.duel-bench button:disabled{color:var(--c-n-888);cursor:default}
+.duel-bench button:disabled img{opacity:0.6}
 .duel-bench .out img{filter:grayscale(1)}
 .duel-bench .next{border-color:#F0A800;animation:quizHit 0.8s steps(2) infinite}
 .duel-bench img{width:30px;height:42px;object-fit:cover;border-radius:4px;flex-shrink:0}
 .duel-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.duel-act{min-height:54px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;border:none;border-radius:13px;background:#fff;color:#111A36;box-shadow:0 4px 0 rgba(5,10,40,0.45);font-family:inherit;font-size:15px;font-weight:800;line-height:1.15;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.duel-act{min-height:54px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;border:none;border-radius:var(--r-m);background:#fff;color:#111A36;box-shadow:0 4px 0 rgba(5,10,40,0.45);font-family:inherit;font-size:15px;font-weight:800;line-height:1.15;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .duel-act>span{min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 .duel-act:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(5,10,40,0.45)}
-.duel-act:disabled{opacity:0.5;transform:none}
-.duel-act small{display:block;margin-top:2px;font-size:14px;color:#9A6A00}
+.duel-act small{display:block;margin-top:2px;font-size:13px;color:#9A6A00}
 .duel-act strong{font-size:23px;font-weight:900}
 .duel-act.super strong{color:#C2183A;line-height:1;text-align:center}
 .duel-act em{display:block;width:max-content;margin:2px auto 0;padding:1px 7px;border-radius:99px;background:#C2183A;color:#fff;font-size:13px;font-style:normal;line-height:1.15}
@@ -684,8 +690,14 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .duel-st{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:2px 9px;border-radius:999px;background:#6B4FD8;color:#fff;font-size:13px;font-weight:800}
 .duel-st[data-st=poison]{background:#8B2FA8}.duel-st[data-st=burn]{background:#C2410C}.duel-st[data-st=stun]{background:#8A6100}.duel-st[data-st=guard]{background:#1A6FB5}
 .duel-act small .ti:not(.ti-bolt-filled){margin-left:5px;font-size:17px;vertical-align:-2px;color:#5B3FC4}
-.duel-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:700;color:var(--c-n-666)}
-.duel-legend .ti{font-size:18px;vertical-align:-3px;color:var(--c-brand-d)}
+/* Solid grey instead of transparency: the attack stays readable on every background */
+.duel-act:disabled{background:#D3D9E6;color:#465068;box-shadow:none;transform:none}
+.duel-act:disabled :is(small,small .ti,strong){color:inherit}
+.duel-act:disabled em{background:#465068}
+.duel-legend{margin-top:12px;font-size:13px;font-weight:600;color:var(--c-n-888)}
+.duel-legend summary{padding:13px 0;font-size:15px;font-weight:700;cursor:pointer}
+.duel-legend div{display:flex;flex-wrap:wrap;gap:8px 14px}
+.duel-legend .ti{font-size:17px;vertical-align:-3px}
 .duel-coins{position:absolute;inset:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;pointer-events:none;background:rgba(5,6,15,0.35);perspective:700px}
 .duel-coin{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;color:#6B7280;background:radial-gradient(circle at 35% 30%,#F4F6FA,#B4BBC8);border:6px solid #8A93A3;box-shadow:0 8px 18px rgba(0,0,0,0.45)}
 .duel-coin.heads{color:#A05A00;background:radial-gradient(circle at 35% 30%,#FFF3B0,#FFC93C);border-color:#D99A00}
@@ -693,20 +705,24 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .duel-half.bot{flex:0 0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 14px}
 .duel-half.bot .duel-main{flex-direction:row-reverse}
 .duel.solo .duel-x{top:calc(3px + env(safe-area-inset-top));margin:0}
-.arena-dot{width:58px;height:58px;overflow:hidden;border:none;border-radius:14px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,0.5),transparent 70%) var(--ty)}
+.arena-dot{display:block;flex-shrink:0;width:52px;height:52px;overflow:hidden;border-radius:var(--r-m);background:radial-gradient(circle at 50% 40%,rgba(255,255,255,0.5),transparent 70%) var(--ty)}
 .arena-dot i{display:block;width:100%;height:100%;background:no-repeat -35px -4px/128px auto;image-rendering:pixelated}
-.look-opt:disabled .arena-dot{opacity:1;background:#9AA6C4}
-.look-opt:disabled .arena-dot i{filter:brightness(0);opacity:0.45}
-@media (max-width:380px){.look-opt:has(.arena-dot){gap:7px;padding:8px}.arena-dot+span small{font-size:11px}}
-.arena-stars{font-size:15px}
+.duel-row:disabled .arena-dot{background:#9AA6C4}
+.duel-row:disabled .arena-dot i{filter:brightness(0);opacity:0.45}
+/* One row for trainers, guests and the news after a duel */
+.duel-rows{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:10px}
+.duel-row{display:flex;align-items:center;gap:10px;min-width:0;padding:7px;border:1px solid var(--c-bd2);border-radius:var(--r-m);background:var(--c-surface-2);color:var(--c-text);font-family:inherit;font-size:15px;font-weight:800;line-height:1.25;text-align:left;-webkit-tap-highlight-color:transparent}
+.duel-row:is(button):not(:disabled){cursor:pointer}
+.duel-row:disabled{color:var(--c-n-888)}
+.duel-row>span:last-child{min-width:0;overflow-wrap:anywhere}
+.duel-row small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--c-n-888)}
+.duel-row small .ti{font-size:15px}
 .star-on{color:#F0A800}
-.star-tasks{display:grid;gap:5px;margin:-4px 0 14px;padding:10px 12px;border-radius:14px;background:var(--c-surface-2);font-size:14px;line-height:1.3;color:var(--c-text)}
+.star-tasks{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:13px;font-weight:800;color:var(--c-text)}
 .star-tasks .ti{font-size:17px;vertical-align:-2px}
 /* Endless tower */
-.quiz-banner.tower-banner{width:100%;margin:14px 0 0;background:linear-gradient(135deg,#4B2BB8,#1A6FB5);box-shadow:0 5px 0 #2A1670}
 .hearts{display:inline-flex;align-items:center;gap:1px;color:#E0245E;font-size:14px;font-weight:900;vertical-align:-2px}
 .duel-pick .hearts{position:absolute;left:4px;bottom:4px;padding:2px 6px;border-radius:99px;background:#fff;font-size:13px}
-.duel-menu .hearts{display:flex;justify-content:center;font-size:20px}
 .friend{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--c-surface-2);color:var(--c-text)}
 .friend .hearts{margin-left:6px;font-size:20px;vertical-align:-3px}
 .friend-say{margin:8px 0 10px;font-size:15px;font-weight:700;line-height:1.35}
@@ -715,59 +731,57 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .friend summary{min-height:32px;font-weight:800;cursor:pointer}
 .coll-card.bff.bff.bff{border-color:transparent;background:linear-gradient(var(--c-surface),var(--c-surface)) padding-box,linear-gradient(135deg,#FF6F9F,#FFD43B 35%,#E0245E 65%,#FFD43B) border-box}
 .card3d.bff{padding:6px;border-radius:17px;background:linear-gradient(135deg,#FF6F9F,#FFD43B 35%,#E0245E 65%,#FFD43B)}
-.fig-new{display:flex;align-items:center;justify-content:center;height:56px;background:var(--c-track);color:var(--c-text);font-size:26px}
-.fig-stage{display:flex;align-items:center;justify-content:center;gap:12px;height:228px;margin-bottom:10px;border-radius:16px;background:radial-gradient(ellipse 60px 11px at 50% 208px,rgba(0,0,0,0.22) 98%,transparent),#97CEEB}
+.guest-fig.fig-new{display:flex;align-items:center;justify-content:center;height:56px;background:var(--c-track);color:var(--c-text);font-size:26px}
+.fig-stage{display:flex;align-items:center;justify-content:center;gap:12px;height:188px;margin:14px 0 10px;border-radius:var(--r-m);background:radial-gradient(ellipse 48px 9px at 50% 170px,rgba(0,0,0,0.22) 98%,transparent),#97CEEB}
 .fig-stage:has(video){background:#97CEEB}
-#figArt{height:206px;image-rendering:pixelated}
+#figArt{height:166px;image-rendering:pixelated}
+.fig-note{margin:8px 0 14px;text-align:center}
+label.sec-title{display:block}
 .fig-cam{position:relative;width:46%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#111}
 .fig-cam[hidden]{display:none}
 .fig-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .fig-cam i{position:absolute;inset:18% 28% 22%;border:3px dashed #fff;border-radius:50%;box-shadow:0 0 0 99px rgba(5,10,40,0.35)}
-#modalContent .fig-shoot{color:var(--c-text);font-weight:800}
-.fig-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 4px}
-.fig-tabs button{min-height:44px;border:2px solid var(--c-bd2);border-radius:12px;background:var(--c-surface);color:var(--c-text);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
-.fig-tabs button[aria-pressed=true]{border-color:var(--c-brand-d);background:var(--c-brand-tint)}
 .fig-color{flex-basis:46px;height:46px;border-radius:50%}
 .guest-fig.wear .arena-dot i{background-position:-35px -62px}
-.arena-banner .arena-dot{flex-shrink:0}
+.btn.arena-banner{justify-content:flex-start;gap:14px;margin:14px 0;padding:12px;font-size:22px;font-weight:900;text-align:left}
+.arena-banner small{display:block;margin-top:2px;font-size:13px;font-weight:700}
+[data-look=blau] .arena-banner{background:linear-gradient(135deg,#4B2BB8,#1A6FB5);box-shadow:0 4px 0 #2A1670}
+[data-look=blau] .arena-banner:active{box-shadow:0 1px 0 #2A1670}
 /* Start page of the card duel: the arena is the one colourful button, everything else is a quiet tile */
-.duel-tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
-.arena-banner+.duel-tiles{margin-top:19px}
-.duel-tile{flex-direction:column;gap:6px;padding:14px 6px 12px;text-align:center;line-height:1.25}
-.duel-tile>.ti{font-size:30px;color:var(--c-brand-d)}
-.duel-tile small{margin-top:2px}
-.duel-tile:disabled{opacity:0.6}
-.guest-input{margin-top:12px;font-family:inherit;font-size:16px}
-.guest-cam{position:relative;overflow:hidden;border-radius:18px;background:#0B0D18;aspect-ratio:1}
+.guest-cam{position:relative;overflow:hidden;border-radius:var(--r-m);background:#0B0D18;aspect-ratio:1}
+.guest-cam+.hint{margin-top:8px;text-align:center}
 .guest-cam video{width:100%;height:100%;object-fit:cover}
 .guest-cam::after{content:'';position:absolute;inset:14%;border:4px solid #FFC93C;border-radius:22px}
 .guest-wait{padding:14px;font-weight:800;text-align:center;color:var(--c-text)}
-.guest-qr{width:min(100%,280px);aspect-ratio:1;margin:0 auto 14px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--c-bd2)}
-#modalContent .live-state{margin:0 0 12px;font-weight:800;text-align:center;color:var(--c-text)}
-.duel>.live-state{position:absolute;z-index:4;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:90%;padding:8px 14px;border-radius:12px;background:#0B0D18;color:#fff;font-weight:800;text-align:center}
+.guest-qr{width:min(100%,280px);aspect-ratio:1;margin:14px auto;border-radius:var(--r-m);overflow:hidden;background:#fff;border:1px solid var(--c-bd2)}
+.live-state{margin:0 0 12px;font-size:15px;font-weight:800;text-align:center;color:var(--c-text)}
+.duel>.live-state{margin:0;position:absolute;z-index:4;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:90%;padding:8px 14px;border-radius:12px;background:#0B0D18;color:#fff;font-weight:800;text-align:center}
 .live-state:empty{display:none}
 .guest-qr svg{display:block;width:100%;height:100%}
 .guest-fig{background:none;border-radius:14px}
 .guest-fig .arena-dot{display:block;width:56px;height:56px}
-.tower-steps{display:flex;align-items:center;gap:6px;margin:12px 0 2px}
+.tower-steps{display:flex;align-items:center;gap:6px;margin-top:14px}
 .tower-steps span{flex:1;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--c-track);color:var(--c-n-666);font-size:15px;font-weight:900}
 .tower-steps .done{background:#1FA35F;color:#fff}
 .tower-steps .now{background:#FFC93C;color:#111A36}
 .tower-steps .ti{font-size:20px}
-.tower-row{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;text-align:center;color:var(--c-text)}
-.tower-row>div{flex:0 1 84px}
-.tower-row img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:7px;background:var(--c-ph)}
+.tower-row{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;text-align:center;color:var(--c-text)}
+.tower-row>div{flex:0 1 76px}
+.guest-team{margin-top:12px}
+.guest-team>div{flex-basis:44px}
+.tower-row img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:6px;background:var(--c-ph)}
 .tower-row .out img{filter:grayscale(1);opacity:0.5}
-.tower-helps{display:grid;gap:8px}
-.tower-help{width:100%}
-.tower-help>.ti{flex-shrink:0;font-size:30px;color:var(--c-brand-d)}
 .duel-trainer{position:absolute;z-index:1;inset:calc(42px + env(safe-area-inset-top)) 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-right:38%;background:radial-gradient(ellipse 25% 11% at 31% 92%,rgba(0,0,0,0.28) 98%,transparent),repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,0.16) 0 9deg,transparent 9deg 18deg),var(--ty)}
 .duel-trainer img{height:96%;margin-bottom:6px;image-rendering:pixelated}
 .duel-menu-art{height:133px;margin:-6px auto -4px;image-rendering:pixelated}
 .duel-cup{font-size:64px;line-height:1;color:#F0A800}
 .duel-menu{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,6,15,0.6)}
-.duel-menu>div{width:min(100%,320px);display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--c-surface);text-align:center;max-height:100%;overflow-y:auto}
-.duel-menu h2{font-size:24px;font-weight:900}
+.duel-menu>div{width:min(100%,320px);display:grid;gap:var(--gap);padding:20px 16px;border-radius:var(--r-l);background:var(--c-surface);text-align:center;max-height:100%;overflow-y:auto}
+.duel-menu h2{font-size:22px;font-weight:900;line-height:1.2}
+.duel-menu p{font-size:15px;font-weight:700;line-height:1.35;color:var(--c-n-666)}
+.duel-menu .btns{margin-top:6px}
+.duel-menu .duel-row{padding:10px 12px}
+.duel-menu .duel-row>.ti{font-size:26px}
 @media (max-height:700px){.duel-half{padding-top:8px;gap:4px}.duel-card{height:19vh}.duel-act{min-height:46px}.duel-say{min-height:28px;font-size:15px}.duel-hp{margin:4px 0}.duel-info{padding:6px 10px}.duel-bench{margin-top:3px}}
 /* Achievements */
 .achievements-section{padding:16px 14px 0}
@@ -1215,32 +1229,32 @@ const STRINGS = {
     'quiz.title': 'Karten-Quiz', 'quiz.play': 'Erkennst du deine Karten? Rekord: {n} Sterne', 'quiz.locked': 'Sammle noch {n} verschiedene Karten, dann geht es los!',
     'quiz.head': 'Karte {i} von {n} · {s} Sterne', 'quiz.q': 'Welche Karte ist das?', 'quiz.fast': 'Je schneller, desto mehr Sterne!',
     'quiz.right': 'Richtig! +{n} Sterne', 'quiz.right1': 'Richtig! +1 Stern', 'quiz.wrong': 'Leider falsch!',
-    'quiz.next': 'Weiter', 'quiz.result': 'Ergebnis', 'quiz.score': '{s} von {m}', 'quiz.stars': 'Sterne', 'quiz.record': 'Neuer Rekord!',
+    'quiz.next': 'Weiter', 'quiz.result': 'Ergebnis', 'quiz.record': 'Neuer Rekord!',
     'quiz.xp': '+{n} XP', 'quiz.cap': 'Quiz-XP für heute sind voll. Morgen gibt es neue!', 'quiz.again': 'Nochmal spielen',
     'quiz.loadErr': 'Die Kartenbilder konnten nicht geladen werden. Bist du online?',
     'secret.title': 'Geheimer Gegner', 'secret.won': 'Alle zehn Trainer sind besiegt! Die ganze Arena jubelt dir zu!', 'secret.dark': 'Moment mal … Wer hat das Licht ausgemacht?', 'secret.cat': 'Miau! Eine schwarze Katze? Wem gehört die denn?', 'secret.who': '???: „Das ist Ohnezahn! Wir beide haben dir die ganze Zeit zugesehen.“', 'secret.is': 'Es ist {name}, der geheime Champion! Er fordert dich heraus!',
-    'star.small': 'Kleine Helden: nur Karten bis {n} KP', 'star.type': 'Ein Team: alle drei Karten vom selben Typ', 'star.safe': 'Starkes Team: am Ende sind noch zwei Karten fit', 'star.sub': 'Gewinne so und hol dir Sterne:', 'star.new': 'Neuer Stern! +{n} XP', 'star.all': '{n} von {m} Sternen', 'lvl.star': 'Stern gegen einen Trainer', 'lvl.tower': 'Neue Rekord-Etage im Turm',
-    'tower.title': 'Endlos-Turm', 'tower.best': 'Rekord: Etage {n}', 'tower.go': 'Weiter auf Etage {n}', 'tower.sub': 'Wie hoch kommst du?', 'tower.pick': 'Endlos-Turm: Wähle 3 Karten', 'tower.pickSub': 'Der Schaden bleibt von Etage zu Etage. Wie hoch kommst du?', 'tower.floor': 'Etage {n}', 'tower.boss': 'Boss-Etage {n}', 'tower.team': 'Dein Team', 'tower.next': 'Als Nächstes: {name}',
-    'tower.boost': 'Such dir eine Hilfe aus', 'tower.heal': 'Trank', 'tower.healSub': 'Alle Karten, die noch stehen, bekommen viele KP zurück.', 'tower.energy': 'Kraft-Paket', 'tower.energySub': 'Du startest mit 3 Kraft extra.', 'tower.fresh': 'Frische Karte', 'tower.freshSub': 'Ersetzt deine schwächste Karte. Jede Karte darf nur einmal pro Aufstieg mit.', 'tower.freshPick': 'Wähle eine frische Karte', 'tower.freshDone': 'Dazuholen', 'tower.noFresh': 'Keine weiteren Karten mehr frei.',
+    'star.small': 'Alle bis {n} KP', 'star.type': 'Alle ein Typ', 'star.safe': '2 bleiben fit', 'star.sub': 'Gewinne so und hol dir Sterne:', 'star.new': 'Neuer Stern! +{n} XP', 'star.all': '{n} von {m} Sternen', 'lvl.star': 'Stern gegen einen Trainer', 'lvl.tower': 'Neue Rekord-Etage im Turm',
+    'tower.title': 'Endlos-Turm', 'tower.best': 'Rekord: Etage {n}', 'tower.go': 'Weiter auf Etage {n}', 'tower.sub': 'Wie hoch kommst du?', 'tower.pickSub': 'Wähle 3 Karten. Ihr Schaden bleibt.', 'tower.floor': 'Etage {n}', 'tower.boss': 'Boss-Etage {n}', 'tower.team': 'Dein Team', 'tower.next': 'Als Nächstes: {name}',
+    'tower.boost': 'Such dir eine Hilfe aus', 'tower.heal': 'Trank', 'tower.healSub': 'Viele KP zurück', 'tower.energy': 'Kraft-Paket', 'tower.energySub': '3 Kraft extra', 'tower.fresh': 'Frische Karte', 'tower.freshSub': 'Ersetzt deine schwächste', 'tower.freshPick': 'Wähle eine frische Karte', 'tower.freshDone': 'Dazuholen', 'tower.noFresh': 'Keine mehr frei',
     'tower.enter': 'Etage {n} betreten', 'tower.new': 'Neu von unten anfangen', 'tower.hi': 'Willkommen auf Etage {n}! Hier kommst du nicht vorbei!', 'tower.ha': 'Ha! Bis hierhin und nicht weiter!', 'tower.oh': 'Na gut, die Treppe nach oben ist frei!', 'tower.won': 'Etage {n} geschafft!', 'tower.rest': 'Boss besiegt! Alle deine Karten sind wieder fit.', 'tower.record': 'Neuer Rekord! +{n} XP', 'tower.lost': 'Auf Etage {n} war Schluss!', 'tower.pauseQ': 'Pause machen?', 'tower.pauseSub': 'Dein Aufstieg bleibt gespeichert. Etage {n} beginnt dann von vorn.', 'tower.pause': 'Pause machen', 'tower.again': 'Neuer Aufstieg',
     'fr.title': 'Freundschaft', 'fr.hearts': '{n} von 5 Herzen', 'fr.count': 'Kämpfe: {n}, Siege: {w}', 'fr.next': 'Kämpft weiter zusammen, dann kommt das nächste Herz. Siege zählen doppelt.', 'fr.diary': 'Kampf-Tagebuch', 'fr.won': 'Gewonnen gegen {name}', 'fr.lost': 'Tapfer gekämpft gegen {name}', 'fr.up': '{card} mag dich noch mehr!', 'fr.best': '{card} ist jetzt dein bester Freund!',
     'fr.say0': 'Nimm mich mal mit ins Duell!', 'fr.say1': 'Das hat Spaß gemacht! Kämpfen wir bald wieder?', 'fr.say2': 'Wir werden ein richtig gutes Team!', 'fr.say3': 'Mit dir habe ich vor niemandem Angst!', 'fr.say4': 'Ich weiß schon vorher, was du vorhast!', 'fr.say5': 'Beste Freunde für immer!', 'pt.wins': 'Wir haben schon {n} Kämpfe zusammen gewonnen!',
-    'fig.title': 'Deine Trainer-Figur', 'fig.sub': 'Mach ein Foto, dann übernimmt die Figur deine Farben. Den Rest suchst du selbst aus.', 'fig.cam': 'Farben vom Foto', 'fig.shoot': 'Kopf ins Oval, dann hier tippen', 'fig.done': 'Fertig', 'fig.note': 'Das Foto wird nicht gespeichert und bleibt auf deinem Gerät. Verschickt wird nur die Figur.', 'fig.make': 'Eigene Figur bauen', 'fig.mine': 'Deine Figur', 'fig.noCam': 'Kamera nicht erlaubt. Such dir die Farben einfach aus.',
+    'fig.title': 'Deine Trainer-Figur', 'fig.cam': 'Farben vom Foto', 'fig.shoot': 'Kopf ins Oval, dann hier tippen', 'fig.done': 'Fertig', 'fig.note': 'Das Foto bleibt hier und wird nicht gespeichert.', 'fig.make': 'Eigene Figur bauen', 'fig.mine': 'Deine Figur', 'fig.noCam': 'Kamera nicht erlaubt. Such dir die Farben einfach aus.',
     'fig.tab0': 'Haare', 'fig.tab1': 'Gesicht', 'fig.tab2': 'Kleidung', 'fig.hair': 'Frisur', 'fig.tint': 'Haarfarbe', 'fig.hat': 'Auf dem Kopf', 'fig.skin': 'Hautfarbe', 'fig.eyes': 'Augenfarbe', 'fig.glasses': 'Brille', 'fig.face': 'Bart und Sommersprossen', 'fig.mood': 'Mund', 'fig.wear': 'Kleidung', 'fig.color': 'Farbe', 'fig.color2': 'Zweite Farbe',
-    'live.title': 'Live-Kampf', 'live.sub': 'Zwei iPhones', 'live.pickSub': 'Dein Freund wählt gerade auch. Deine erste Karte fängt an.', 'live.how': 'Sitzt ihr zusammen? Beide öffnen diese Seite. Dann scannst du deinen Freund, und er scannt zurück.', 'live.back': 'Jetzt ist dein Freund dran: Er scannt diesen Code von dir.', 'live.far': 'Dein Freund ist woanders? Dann geht es per Nachricht. Der Dienst PeerJS stellt den Kontakt her.', 'live.safe': 'Die beiden Geräte verbinden sich direkt. Spiele nur mit Leuten, die du kennst.', 'live.msg': '{name} will live gegen dich kämpfen! Kopiere diese Nachricht und füge sie in PokéVault ein: Karten-Duell, Live-Kampf.',
+    'live.title': 'Live-Kampf', 'live.sub': 'Zwei iPhones', 'live.pickSub': 'Wähle 3 Karten. Dein Freund wählt auch.', 'live.how': 'Scannt euch gegenseitig. Egal, wer anfängt.', 'live.back': 'Jetzt ist dein Freund dran: Er scannt diesen Code von dir.', 'live.far': 'Freund ist woanders?', 'live.safe': 'Beim Nachrichtenweg verbindet euch der Dienst PeerJS. Spiele nur mit Leuten, die du kennst.', 'live.msg': '{name} will live gegen dich kämpfen! Kopiere diese Nachricht und füge sie in PokéVault ein: Karten-Duell, Live-Kampf.',
     'live.connecting': 'Verbindung wird aufgebaut …', 'live.ready': 'Bereit! Warte auf deinen Freund …', 'live.search': 'Ich suche deinen Freund …', 'live.slow': 'Das dauert lange. Hat dein Freund die App offen? Geht am besten beide ins selbe WLAN.', 'live.noNet': 'Keine Verbindung. Bist du online?', 'live.lost': '{name} ist kurz weg. Ich verbinde neu …', 'live.wait': 'Warte auf {name} …', 'live.wants': '{name} ist bereit!', 'live.load': 'Gleich geht es los …',
     'live.bye': '{name} hat aufgehört.', 'live.version': 'Eine der beiden Apps ist nicht aktuell. Schließt beide und öffnet sie neu.', 'live.broken': 'Die beiden Spiele passen nicht mehr zusammen. Startet neu.',
-    'guest.title': 'Gast-Trainer', 'guest.sub': 'Per Code', 'guest.how': 'Dein Gast stellt in seiner App drei Karten auf und zeigt dir den Code. Dann kämpfst du gegen sein Team, so oft du willst.', 'guest.scan': 'Code scannen', 'guest.paste': 'Oder Nachricht hier einfügen', 'guest.share': 'Mein Team verschicken', 'guest.list': 'Deine Gäste', 'guest.none': 'Noch kein Gast da. Lade jemanden ein!', 'guest.score': 'Du {w} : {l} {name}',
-    'guest.pickTeam': 'Wähle 3 Karten für dein Gast-Team', 'guest.pickSub': 'Dieses Team tritt auf dem anderen iPhone gegen deinen Freund an. Die erste Karte fängt an.', 'guest.make': 'Code machen', 'guest.ready': 'Dein Team ist bereit!', 'guest.show': 'Zeig diesen Code dem anderen iPhone. Dort: Karten-Duell, Gast-Trainer, Code scannen.', 'guest.fig': 'Deine Figur', 'guest.name': 'Dein Name', 'guest.say': 'Dein Spruch vor dem Kampf', 'guest.sayPh': 'z.B. Zeig, was du kannst!', 'guest.send': 'Als Nachricht schicken', 'guest.msg': '{name} fordert dich zum Karten-Duell heraus! Kopiere diese Nachricht und füge sie in PokéVault ein: Karten-Duell, Gast-Trainer.',
-    'guest.aim': 'Halte die Kamera auf den Code', 'guest.loading': 'Dein Gast kommt …', 'guest.arrived': '{name} ist da!', 'guest.bad': 'Dieser Code passt nicht. Lass ihn dir nochmal zeigen.', 'guest.offline': 'Das hat nicht geklappt. Bist du online?', 'guest.noCam': 'Die Kamera geht gerade nicht. Du kannst den Code als Nachricht einfügen.', 'guest.team': 'Team von {name}', 'guest.remove': 'Gast entfernen', 'guest.hi': '{name} fordert dich heraus!', 'guest.ha': 'Gewonnen! Willst du eine Revanche?', 'guest.oh': 'Stark! Da muss ich mir ein neues Team überlegen.', 'guest.anon': 'Gast', 'guest.copied': 'Nachricht kopiert',
-    'duel.title': 'Karten-Duell', 'duel.play': 'Zu zweit, in der Arena oder im Endlos-Turm', 'duel.two': 'Zu zweit', 'duel.twoSub': 'Ein iPhone', 'duel.twoLocked': 'Noch {n} Karten', 'duel.friends': 'Mit Freunden', 'duel.arena': 'Arena', 'duel.medals': '{n} von {m} Orden', 'duel.beaten': 'Orden gewonnen', 'duel.challenge': 'Fordere {name} heraus!', 'duel.medal': 'Orden gewonnen! +{n} XP', 'duel.champion': 'Du hast die ganze Arena besiegt!', 'duel.more': 'Weiter', 'duel.locked2': 'Gesperrt', 'duel.cup': 'Turnier', 'duel.cupSub': 'Drei Trainer', 'duel.cupPick': 'Turnier: Wähle 3 Karten', 'duel.cupWon': 'Turniersieg!', 'duel.cupNew': 'Neues Turnier', 'duel.cupQuit': 'Turnier beenden', 'duel.cupStopQ': 'Turnier beenden?', 'duel.cupNext': 'Als Nächstes: {round} gegen {name}. Deine Karten sind wieder fit!',
+    'guest.title': 'Gast-Trainer', 'guest.sub': 'Per Code', 'guest.how': 'Scanne den Code von deinem Gast.', 'guest.scan': 'Code scannen', 'guest.paste': 'Oder Nachricht hier einfügen', 'guest.share': 'Mein Team verschicken', 'guest.list': 'Deine Gäste', 'guest.none': 'Noch kein Gast da', 'guest.score': 'Du {w} : {l} {name}',
+    'guest.pickTeam': 'Dein Gast-Team', 'guest.pickSub': 'Wähle 3 Karten für den Kampf beim Freund.', 'guest.make': 'Code machen', 'guest.ready': 'Dein Team ist bereit!', 'guest.show': 'Dein Freund scannt den Code unter Gast-Trainer.', 'guest.fig': 'Deine Figur', 'guest.name': 'Dein Name', 'guest.say': 'Dein Spruch', 'guest.sayPh': 'z.B. Zeig, was du kannst!', 'guest.send': 'Als Nachricht schicken', 'guest.msg': '{name} fordert dich zum Karten-Duell heraus! Kopiere diese Nachricht und füge sie in PokéVault ein: Karten-Duell, Gast-Trainer.',
+    'guest.aim': 'Halte die Kamera auf den Code', 'guest.loading': 'Dein Gast kommt …', 'guest.arrived': '{name} ist da!', 'guest.bad': 'Dieser Code passt nicht. Lass ihn dir nochmal zeigen.', 'guest.offline': 'Das hat nicht geklappt. Bist du online?', 'guest.noCam': 'Die Kamera geht gerade nicht. Du kannst den Code als Nachricht einfügen.', 'guest.remove': 'Gast entfernen', 'guest.hi': '{name} fordert dich heraus!', 'guest.ha': 'Gewonnen! Willst du eine Revanche?', 'guest.oh': 'Stark! Da muss ich mir ein neues Team überlegen.', 'guest.anon': 'Gast', 'guest.copied': 'Nachricht kopiert',
+    'duel.title': 'Karten-Duell', 'duel.play': 'Zu zweit, in der Arena oder im Endlos-Turm', 'duel.two': 'Zu zweit', 'duel.twoSub': 'Ein iPhone', 'duel.twoLocked': 'Noch {n} Karten', 'duel.friends': 'Mit Freunden', 'duel.arena': 'Arena', 'duel.medals': '{n} von {m} Orden', 'duel.challenge': 'Fordere {name} heraus!', 'duel.medal': 'Orden gewonnen! +{n} XP', 'duel.champion': 'Du hast die ganze Arena besiegt!', 'duel.more': 'Weiter', 'duel.locked2': 'Gesperrt', 'duel.nextFoe': 'Dein nächster Gegner', 'duel.cup': 'Turnier', 'duel.cupSub': 'Drei Trainer', 'duel.cupPick': 'Wähle 3 Karten für drei Duelle.', 'duel.cupWon': 'Turniersieg!', 'duel.cupNew': 'Neues Turnier', 'duel.cupQuit': 'Turnier beenden', 'duel.cupStopQ': 'Turnier beenden?', 'duel.cupNext': 'Als Nächstes: {round} gegen {name}. Deine Karten sind wieder fit!',
     'duel.round0': 'Viertelfinale', 'duel.round1': 'Halbfinale', 'duel.round2': 'Finale', 'lvl.arena': 'Orden in der Arena',
     'duel.st.poison': 'Gift', 'duel.st.burn': 'Verbrannt', 'duel.st.sleep': 'Schläft', 'duel.st.stun': 'Gelähmt', 'duel.st.confuse': 'Verwirrt', 'duel.st.heal': 'Heilung', 'duel.st.guard': 'Schutz', 'duel.st.coin': 'Münzwurf', 'duel.legend': 'Spezialattacken',
     'duel.gets.poison': '{card} ist vergiftet!', 'duel.gets.burn': '{card} brennt!', 'duel.gets.sleep': '{card} schläft ein!', 'duel.gets.stun': '{card} ist gelähmt!', 'duel.gets.confuse': '{card} ist verwirrt!',
     'duel.does.poison': 'Das Gift schadet {card}!', 'duel.does.burn': '{card} hat Brandwunden!', 'duel.skip.sleep': '{card} schläft und setzt aus!', 'duel.skip.stun': '{card} ist gelähmt und setzt aus!',
     'duel.confused': '{card} ist verwirrt und trifft nicht!', 'duel.miss': 'Daneben!', 'duel.nothing': 'Es passiert nichts.', 'duel.blocked': '{card} ist geschützt!', 'duel.heals': '{card} heilt sich!', 'duel.guards': '{card} schützt sich!', 'duel.recoil': '{card} tut sich selbst weh!',
     'duel.heads': 'Kopf!', 'duel.tails': 'Zahl!', 'duel.coins': '{n} von {m} Mal Kopf!', 'duel.locked': 'Sammle noch {n} Pokémon-Karten, dann geht es los!',
-    'duel.player': 'Spieler {n}', 'duel.pick': '{name}: Wähle 3 Karten', 'duel.pickSub': 'Die erste Karte fängt an. Auch kleine Karten können gewinnen: Gegen große schlagen sie härter zu.',
+    'duel.player': 'Spieler {n}', 'duel.pick': '{name}: Wähle 3 Karten', 'duel.pickSub': 'Karte 1 fängt an. Auch kleine können gewinnen!',
     'duel.random': 'Zufall', 'duel.next': 'Weitergeben', 'duel.start': 'Duell starten', 'duel.noPkmn': 'Diese Karte kann nicht kämpfen.', 'duel.offline': 'Kartendaten nicht geladen. Bist du online?',
     'duel.first': '{name} fängt an!', 'duel.turn': 'Du bist dran!', 'duel.wait': '{name} ist dran', 'duel.attack': '{card}: {atk}!', 'duel.tackle': 'Rempler', 'duel.weak': 'Schwäche ×2',
     'duel.charge': 'Kraft sammeln', 'duel.charged': '{card} sammelt Kraft!', 'duel.swap': 'Tauschen', 'duel.out': 'K.o.', 'duel.ko': '{card} ist K.o.!', 'duel.choose': 'Wähle deine nächste Karte!',
@@ -1356,32 +1370,32 @@ const STRINGS = {
     'quiz.title': 'Card quiz', 'quiz.play': 'Do you know your cards? Record: {n} stars', 'quiz.locked': 'Collect {n} more different cards to start!',
     'quiz.head': 'Card {i} of {n} · {s} stars', 'quiz.q': 'Which card is this?', 'quiz.fast': 'The faster you are, the more stars!',
     'quiz.right': 'Correct! +{n} stars', 'quiz.right1': 'Correct! +1 star', 'quiz.wrong': 'Not this time!',
-    'quiz.next': 'Next', 'quiz.result': 'Result', 'quiz.score': '{s} of {m}', 'quiz.stars': 'stars', 'quiz.record': 'New record!',
+    'quiz.next': 'Next', 'quiz.result': 'Result', 'quiz.record': 'New record!',
     'quiz.xp': '+{n} XP', 'quiz.cap': 'No more quiz XP today. Come back tomorrow!', 'quiz.again': 'Play again',
     'quiz.loadErr': 'Could not load the card pictures. Are you online?',
     'secret.title': 'Secret opponent', 'secret.won': 'You beat all ten trainers! The whole arena cheers for you!', 'secret.dark': 'Wait a moment … Who turned off the lights?', 'secret.cat': 'Meow! A black cat? Whose cat is that?', 'secret.who': '???: “That is Ohnezahn! We have both been watching you all along.”', 'secret.is': 'It is {name}, the secret champion! He challenges you!',
-    'star.small': 'Little heroes: only cards up to {n} HP', 'star.type': 'One team: all three cards of the same type', 'star.safe': 'Strong team: two cards are still fit at the end', 'star.sub': 'Win like this to earn stars:', 'star.new': 'New star! +{n} XP', 'star.all': '{n} of {m} stars', 'lvl.star': 'Star against a trainer', 'lvl.tower': 'New record floor in the tower',
-    'tower.title': 'Endless Tower', 'tower.best': 'Record: floor {n}', 'tower.go': 'Continue on floor {n}', 'tower.sub': 'How high can you get?', 'tower.pick': 'Endless Tower: pick 3 cards', 'tower.pickSub': 'Damage stays from floor to floor. How high can you get?', 'tower.floor': 'Floor {n}', 'tower.boss': 'Boss floor {n}', 'tower.team': 'Your team', 'tower.next': 'Up next: {name}',
-    'tower.boost': 'Choose one help', 'tower.heal': 'Potion', 'tower.healSub': 'All cards still standing get many HP back.', 'tower.energy': 'Energy pack', 'tower.energySub': 'You start with 3 extra energy.', 'tower.fresh': 'Fresh card', 'tower.freshSub': 'Replaces your weakest card. Each card can join only once per climb.', 'tower.freshPick': 'Pick a fresh card', 'tower.freshDone': 'Add to team', 'tower.noFresh': 'No more cards left.',
+    'star.small': 'All up to {n} HP', 'star.type': 'All one type', 'star.safe': '2 stay fit', 'star.sub': 'Win like this to earn stars:', 'star.new': 'New star! +{n} XP', 'star.all': '{n} of {m} stars', 'lvl.star': 'Star against a trainer', 'lvl.tower': 'New record floor in the tower',
+    'tower.title': 'Endless Tower', 'tower.best': 'Record: floor {n}', 'tower.go': 'Continue on floor {n}', 'tower.sub': 'How high can you get?', 'tower.pickSub': 'Pick 3 cards. Their damage stays.', 'tower.floor': 'Floor {n}', 'tower.boss': 'Boss floor {n}', 'tower.team': 'Your team', 'tower.next': 'Up next: {name}',
+    'tower.boost': 'Choose one help', 'tower.heal': 'Potion', 'tower.healSub': 'Many HP back', 'tower.energy': 'Energy pack', 'tower.energySub': '3 extra energy', 'tower.fresh': 'Fresh card', 'tower.freshSub': 'Replaces your weakest', 'tower.freshPick': 'Pick a fresh card', 'tower.freshDone': 'Add to team', 'tower.noFresh': 'None left',
     'tower.enter': 'Enter floor {n}', 'tower.new': 'Start again from the bottom', 'tower.hi': 'Welcome to floor {n}! You shall not pass!', 'tower.ha': 'Ha! This far and no further!', 'tower.oh': 'All right, the stairs are yours!', 'tower.won': 'Floor {n} cleared!', 'tower.rest': 'Boss beaten! All your cards are fit again.', 'tower.record': 'New record! +{n} XP', 'tower.lost': 'Floor {n} was the end!', 'tower.pauseQ': 'Take a break?', 'tower.pauseSub': 'Your climb is saved. Floor {n} will start over.', 'tower.pause': 'Take a break', 'tower.again': 'New climb',
     'fr.title': 'Friendship', 'fr.hearts': '{n} of 5 hearts', 'fr.count': 'battles: {n}, wins: {w}', 'fr.next': 'Keep battling together for the next heart. Wins count twice.', 'fr.diary': 'Battle diary', 'fr.won': 'Won against {name}', 'fr.lost': 'Fought bravely against {name}', 'fr.up': '{card} likes you even more!', 'fr.best': '{card} is your best friend now!',
     'fr.say0': 'Take me along to a duel!', 'fr.say1': 'That was fun! Can we battle again soon?', 'fr.say2': 'We are becoming a great team!', 'fr.say3': 'With you I am not afraid of anyone!', 'fr.say4': 'I already know what you are up to!', 'fr.say5': 'Best friends forever!', 'pt.wins': 'We have already won {n} battles together!',
-    'fig.title': 'Your trainer', 'fig.sub': 'Take a photo and your trainer gets your colours. You choose the rest.', 'fig.cam': 'Colours from a photo', 'fig.shoot': 'Head in the oval, then tap here', 'fig.done': 'Done', 'fig.note': 'The photo is not saved and stays on your device. Only the trainer is sent.', 'fig.make': 'Build your own trainer', 'fig.mine': 'Your trainer', 'fig.noCam': 'No camera access. Just pick your colours.',
+    'fig.title': 'Your trainer', 'fig.cam': 'Colours from a photo', 'fig.shoot': 'Head in the oval, then tap here', 'fig.done': 'Done', 'fig.note': 'The photo stays here and is not saved.', 'fig.make': 'Build your own trainer', 'fig.mine': 'Your trainer', 'fig.noCam': 'No camera access. Just pick your colours.',
     'fig.tab0': 'Hair', 'fig.tab1': 'Face', 'fig.tab2': 'Clothes', 'fig.hair': 'Hairstyle', 'fig.tint': 'Hair colour', 'fig.hat': 'On your head', 'fig.skin': 'Skin colour', 'fig.eyes': 'Eye colour', 'fig.glasses': 'Glasses', 'fig.face': 'Beard and freckles', 'fig.mood': 'Mouth', 'fig.wear': 'Clothes', 'fig.color': 'Colour', 'fig.color2': 'Second colour',
-    'live.title': 'Live battle', 'live.sub': 'Two iPhones', 'live.pickSub': 'Your friend is picking too. Your first card starts.', 'live.how': 'Sitting together? Both open this page. Then you scan your friend, and your friend scans you back.', 'live.back': 'Now it is your friend\'s turn: they scan this code from you.', 'live.far': 'Is your friend somewhere else? Then send a message. The PeerJS service connects you.', 'live.safe': 'The two devices connect directly. Only play with people you know.', 'live.msg': '{name} wants to battle you live! Copy this message and paste it in PokéVault: Card duel, Live battle.',
+    'live.title': 'Live battle', 'live.sub': 'Two iPhones', 'live.pickSub': 'Pick 3 cards. Your friend is picking too.', 'live.how': 'Scan each other. Either of you can start.', 'live.back': 'Now it is your friend\'s turn: they scan this code from you.', 'live.far': 'Friend somewhere else?', 'live.safe': 'With a message, the PeerJS service connects you. Only play with people you know.', 'live.msg': '{name} wants to battle you live! Copy this message and paste it in PokéVault: Card duel, Live battle.',
     'live.connecting': 'Connecting …', 'live.ready': 'Ready! Waiting for your friend …', 'live.search': 'Looking for your friend …', 'live.slow': 'This is taking long. Does your friend have the app open? The same Wi-Fi works best.', 'live.noNet': 'No connection. Are you online?', 'live.lost': '{name} is away. Reconnecting …', 'live.wait': 'Waiting for {name} …', 'live.wants': '{name} is ready!', 'live.load': 'Here we go …',
     'live.bye': '{name} has left.', 'live.version': 'One of the two apps is out of date. Close and reopen both.', 'live.broken': 'The two games no longer match. Please start again.',
-    'guest.title': 'Guest trainers', 'guest.sub': 'By code', 'guest.how': 'Your guest picks three cards in their app and shows you the code. Then you battle their team as often as you like.', 'guest.scan': 'Scan code', 'guest.paste': 'Or paste the message here', 'guest.share': 'Send my team', 'guest.list': 'Your guests', 'guest.none': 'No guest yet. Invite someone!', 'guest.score': 'You {w} : {l} {name}',
-    'guest.pickTeam': 'Pick 3 cards for your guest team', 'guest.pickSub': 'This team battles your friend on the other iPhone. The first card starts.', 'guest.make': 'Make code', 'guest.ready': 'Your team is ready!', 'guest.show': 'Show this code to the other iPhone. There: Card duel, Guest trainers, Scan code.', 'guest.fig': 'Your figure', 'guest.name': 'Your name', 'guest.say': 'Your line before the battle', 'guest.sayPh': 'e.g. Show me what you can do!', 'guest.send': 'Send as message', 'guest.msg': '{name} challenges you to a card duel! Copy this message and paste it in PokéVault: Card duel, Guest trainers.',
-    'guest.aim': 'Point the camera at the code', 'guest.loading': 'Your guest is on the way …', 'guest.arrived': '{name} is here!', 'guest.bad': 'This code does not fit. Ask to see it again.', 'guest.offline': 'That did not work. Are you online?', 'guest.noCam': 'The camera is not available. You can paste the code as a message.', 'guest.team': 'Team of {name}', 'guest.remove': 'Remove guest', 'guest.hi': '{name} challenges you!', 'guest.ha': 'I win! Want a rematch?', 'guest.oh': 'Strong! I need to think of a new team.', 'guest.anon': 'Guest', 'guest.copied': 'Message copied',
-    'duel.title': 'Card duel', 'duel.play': 'With a friend or solo in the arena', 'duel.two': 'Two players', 'duel.twoSub': 'One iPhone', 'duel.twoLocked': '{n} more cards', 'duel.friends': 'With friends', 'duel.arena': 'Arena', 'duel.medals': '{n} of {m} medals', 'duel.beaten': 'Medal won', 'duel.challenge': 'Challenge {name}!', 'duel.medal': 'You won a medal! +{n} XP', 'duel.champion': 'You beat the whole arena!', 'duel.more': 'Continue', 'duel.locked2': 'Locked', 'duel.cup': 'Tournament', 'duel.cupSub': 'Three trainers', 'duel.cupPick': 'Tournament: pick 3 cards', 'duel.cupWon': 'You win the cup!', 'duel.cupNew': 'New tournament', 'duel.cupQuit': 'Leave tournament', 'duel.cupStopQ': 'Leave the tournament?', 'duel.cupNext': 'Next: {round} against {name}. Your cards are fit again!',
+    'guest.title': 'Guest trainers', 'guest.sub': 'By code', 'guest.how': 'Scan the code of your guest.', 'guest.scan': 'Scan code', 'guest.paste': 'Or paste the message here', 'guest.share': 'Send my team', 'guest.list': 'Your guests', 'guest.none': 'No guest yet', 'guest.score': 'You {w} : {l} {name}',
+    'guest.pickTeam': 'Your guest team', 'guest.pickSub': 'Pick 3 cards to battle at your friend\'s.', 'guest.make': 'Make code', 'guest.ready': 'Your team is ready!', 'guest.show': 'Your friend scans the code under Guest trainers.', 'guest.fig': 'Your figure', 'guest.name': 'Your name', 'guest.say': 'Your line', 'guest.sayPh': 'e.g. Show me what you can do!', 'guest.send': 'Send as message', 'guest.msg': '{name} challenges you to a card duel! Copy this message and paste it in PokéVault: Card duel, Guest trainers.',
+    'guest.aim': 'Point the camera at the code', 'guest.loading': 'Your guest is on the way …', 'guest.arrived': '{name} is here!', 'guest.bad': 'This code does not fit. Ask to see it again.', 'guest.offline': 'That did not work. Are you online?', 'guest.noCam': 'The camera is not available. You can paste the code as a message.', 'guest.remove': 'Remove guest', 'guest.hi': '{name} challenges you!', 'guest.ha': 'I win! Want a rematch?', 'guest.oh': 'Strong! I need to think of a new team.', 'guest.anon': 'Guest', 'guest.copied': 'Message copied',
+    'duel.title': 'Card duel', 'duel.play': 'With a friend or solo in the arena', 'duel.two': 'Two players', 'duel.twoSub': 'One iPhone', 'duel.twoLocked': '{n} more cards', 'duel.friends': 'With friends', 'duel.arena': 'Arena', 'duel.medals': '{n} of {m} medals', 'duel.challenge': 'Challenge {name}!', 'duel.medal': 'You won a medal! +{n} XP', 'duel.champion': 'You beat the whole arena!', 'duel.more': 'Continue', 'duel.locked2': 'Locked', 'duel.nextFoe': 'Your next opponent', 'duel.cup': 'Tournament', 'duel.cupSub': 'Three trainers', 'duel.cupPick': 'Pick 3 cards for three duels.', 'duel.cupWon': 'You win the cup!', 'duel.cupNew': 'New tournament', 'duel.cupQuit': 'Leave tournament', 'duel.cupStopQ': 'Leave the tournament?', 'duel.cupNext': 'Next: {round} against {name}. Your cards are fit again!',
     'duel.round0': 'Quarterfinal', 'duel.round1': 'Semifinal', 'duel.round2': 'Final', 'lvl.arena': 'Medal in the arena',
     'duel.st.poison': 'Poison', 'duel.st.burn': 'Burned', 'duel.st.sleep': 'Asleep', 'duel.st.stun': 'Paralyzed', 'duel.st.confuse': 'Confused', 'duel.st.heal': 'Healing', 'duel.st.guard': 'Shield', 'duel.st.coin': 'Coin flip', 'duel.legend': 'Special attacks',
     'duel.gets.poison': '{card} is poisoned!', 'duel.gets.burn': '{card} is burned!', 'duel.gets.sleep': '{card} falls asleep!', 'duel.gets.stun': '{card} is paralyzed!', 'duel.gets.confuse': '{card} is confused!',
     'duel.does.poison': 'The poison hurts {card}!', 'duel.does.burn': 'The burn hurts {card}!', 'duel.skip.sleep': '{card} is asleep and misses the turn!', 'duel.skip.stun': '{card} is paralyzed and misses the turn!',
     'duel.confused': '{card} is confused and misses!', 'duel.miss': 'Missed!', 'duel.nothing': 'Nothing happens.', 'duel.blocked': '{card} is protected!', 'duel.heals': '{card} heals!', 'duel.guards': '{card} protects itself!', 'duel.recoil': '{card} hurts itself!',
     'duel.heads': 'Heads!', 'duel.tails': 'Tails!', 'duel.coins': '{n} of {m} heads!', 'duel.locked': 'Collect {n} more Pokémon cards to start!',
-    'duel.player': 'Player {n}', 'duel.pick': '{name}: Pick 3 cards', 'duel.pickSub': 'Your first card starts. Small cards can win too: they hit harder against big ones.',
+    'duel.player': 'Player {n}', 'duel.pick': '{name}: Pick 3 cards', 'duel.pickSub': 'Card 1 starts. Small ones can win too!',
     'duel.random': 'Random', 'duel.next': 'Pass it on', 'duel.start': 'Start duel', 'duel.noPkmn': 'This card can\'t battle.', 'duel.offline': 'Could not load the card data. Are you online?',
     'duel.first': '{name} goes first!', 'duel.turn': 'Your turn!', 'duel.wait': '{name}\'s turn', 'duel.attack': '{card}: {atk}!', 'duel.tackle': 'Bump', 'duel.weak': 'Weakness ×2',
     'duel.charge': 'Gather energy', 'duel.charged': '{card} gathers energy!', 'duel.swap': 'Swap', 'duel.out': 'Out', 'duel.ko': '{card} is out!', 'duel.choose': 'Pick your next card!',
@@ -4768,6 +4782,7 @@ function startQuiz() {
   document.body.style.overflow = 'hidden';
   return nextQuizCard();
 }
+function sheetHead(title, hint) { return `<h2 class="sheet-title" id="modalCardName">${esc(title)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}`; }
 function setQuizHtml(html) {
   document.getElementById('modalContent').innerHTML = `
     <button class="modal-close" onclick="closeModalDirect()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>${html}`;
@@ -4788,7 +4803,7 @@ async function nextQuizCard() {
   }
   if (!img) {
     if (q.played) { q.rounds = q.played; finishQuiz(); }
-    else setQuizHtml(`<div class="quiz-end"><p>${esc(t('quiz.loadErr'))}</p></div>`);
+    else setQuizHtml(sheetHead(t('quiz.title'), t('quiz.loadErr')));
     return;
   }
   const shown = [q.card, ...shuffle(q.cards.filter(c => c !== q.card)).slice(0, 3)];
@@ -4796,11 +4811,11 @@ async function nextQuizCard() {
   save();
   if (quiz !== q) return;
   q.options = shuffle([...new Set(shown.map(quizName))]);
-  setQuizHtml(`<div class="quiz-head">${esc(t('quiz.head', { i: q.played + 1, n: q.rounds, s: q.stars }))}</div>
+  setQuizHtml(`<h2 class="sheet-title" id="modalCardName" aria-live="polite">${esc(t('quiz.q'))}</h2>
+    <div class="quiz-head" role="img" aria-label="${esc(t('quiz.head', { i: q.played + 1, n: q.rounds, s: q.stars }))}">${Array.from({ length: q.rounds }, (_, i) => `<i class="${i < q.played ? 'done' : i === q.played ? 'now' : ''}"></i>`).join('')}<span>${starIcon(true)} ${q.stars}</span></div>
     <div class="quiz-art" id="quizArt"></div>
-    <div class="quiz-q" id="modalCardName" aria-live="polite">${esc(t('quiz.q'))}</div>
-    <div class="quiz-opts">${q.options.map((n, i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${esc(n)}</button>`).join('')}</div>
-    <div id="quizFoot" style="min-height:50px;text-align:center" class="level-sub">${esc(t('quiz.fast'))}</div>`);
+    <div class="btns">${q.options.map((n, i) => `<button class="btn quiet quiz-opt" onclick="answerQuiz(${i})">${esc(n)}</button>`).join('')}</div>
+    <div id="quizFoot" class="hint">${esc(t('quiz.fast'))}</div>`);
   img.className = 'quiz-img';
   img.alt = '';
   document.getElementById('quizArt').appendChild(img);
@@ -4818,9 +4833,10 @@ function answerQuiz(i) {
     if (quiz.options[k] === quizName(quiz.card)) b.classList.add('right');
     else if (k === i) b.classList.add('wrong');
   });
+  document.querySelector('.quiz-head span').lastChild.textContent = ' ' + quiz.stars;
   document.getElementById('quizArt').classList.add('done');
   document.getElementById('modalCardName').textContent = !right ? t('quiz.wrong') : stars === 1 ? t('quiz.right1') : t('quiz.right', { n: stars });
-  document.getElementById('quizFoot').innerHTML = `<button class="btn-confirm quiz-go" onclick="nextQuizCard()">${esc(t(quiz.played === quiz.rounds ? 'quiz.result' : 'quiz.next'))}</button>`;
+  document.getElementById('quizFoot').innerHTML = `<button class="btn" onclick="nextQuizCard()">${esc(t(quiz.played === quiz.rounds ? 'quiz.result' : 'quiz.next'))}</button>`;
 }
 
 function finishQuiz() {
@@ -4833,13 +4849,11 @@ function finishQuiz() {
   q.today += gained; q.xp += gained; q.best = Math.max(q.best, stars);
   saveQuiz(q);
   renderQuizBanner();
-  setQuizHtml(`<div class="quiz-end">
-      <div class="quiz-score" id="modalCardName">${esc(t('quiz.score', { s: stars, m: rounds * 3 }))}</div>
-      <p><strong>${esc(t('quiz.stars'))}</strong>${record ? ' · ' + esc(t('quiz.record')) : ''}</p>
-      <p>${esc(gained || !stars ? t('quiz.xp', { n: gained }) : t('quiz.cap'))}</p>
-    </div>
-    <button class="btn-confirm quiz-go" onclick="startQuiz()">${esc(t('quiz.again'))}</button>
-    <button class="btn-close-modal" style="margin-top:12px" onclick="closeModalDirect()">${esc(t('set.close'))}</button>`);
+  setQuizHtml(`${sheetHead(t(record ? 'quiz.record' : 'quiz.result'))}
+    <div class="quiz-end"><i class="ti ti-star-filled star-on" aria-hidden="true"></i>
+      <strong>${esc(t('star.all', { n: stars, m: rounds * 3 }))}</strong>
+      <span>${esc(gained || !stars ? t('quiz.xp', { n: gained }) : t('quiz.cap'))}</span></div>
+    <button class="btn" onclick="startQuiz()">${esc(t('quiz.again'))}</button>`);
   if (record) fireConfetti();
   syncLevel(true);
 }
@@ -5037,7 +5051,7 @@ const TRAINER_ART = {
   Oskorov: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABTCAMAAAAY9fHZAAAAkFBMVEUAAAAcFCwfamY1Mj9ua28vKEOxkIwhTVz19O6MknrZrmKcelr5z65ilouuspkjJS773L7Ji07kxYhUYYxEQExuV2CmfEIbMUWtp7YWEx9rSliMh5jW4HCOOztaVmhcf6jypYrJe2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADXrqLUAAAAMHRSTlMA////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAI5cJPAAADA0lEQVR42u2Y23qjIBCAMwpIEtO46ynHtvv+L7kzw0FUTMW92JvMlxJs8//C4GDqbveOd7xjKcDFVvy3i00Kh3fUHGEb3x0Oh45e6QbiD50XHI6JBuYPlt8oMKxv/l2QZmABQrbpsE0VHEeRngPDta1rNghajLJ0zRZBVXZdSYFvqk0WIH+mMO1/ELQVCvT1C+Gvqz4r1SYKKmUFpRWoRIFSVXXGBKKAWiuAREGQAzZAwjBwH/vmNfyDP0p9A8KQNg/ALJRPxJ/27Co1EYiUpdbacJDMG+b5fNr8VapMNwTjhqpKHwJR7rQbckArYQSDAZLoU92zQJ7o5sSyhOvgVJxYoEiAAcF0VvEnNNQ9DbuvMzIUkCAgPiuKjAx9Rjw2RVutFTDPgqxHPqMjjKJdKTC8EXBYARrSeC/Anu1AGp9Zg3aGYo0BAt4IdK2zwvCrBZZ3c6j5N+v4HRQnz2c1GbCkrWBdDlv6qM27HQKPwH7ZmkggUoFocAtnDfWQP5AwqhgJkRJu294L2BAKRIDgwUyAPF6xgYDokWAwUH8uoL10JDCGQXDLpf3+KcRNRqagaCPnGsj8UtRFIEBKmLjFBDiJssRpjAy1X0IUnC0u5Dkq4DRUamwIBHz6nELIPC5QvPn0YRoGgXQ4hYwK7A4cCIKLkAT5TwI29MUogqUT+vogGt8WeLrCmibEmyYQ5A8jeLwQ7ODjo+EAboWA4er7eQZGsN/vkfMd95e7ZANlgvl7ouCOaZR5fseXPf89+v/MRLAXwYfQ4AKm5bUsCJNANSRpHGyIlSTxrwRDFmFcn5MBrBAsDeGFAMRcIBYEgjCYC/L5CKaGYPGm6zgS5K+nsEaA6ILAXcCm6y+EUQoWBYAM3k64hMB2BUQGsCggRuvLhQTa9JuogDfYiEDPBPqyIJBivrk7Ro8ExjAX+KKICS7g+3YIXIu4m9ot9TU/EbCBSlF8ftLIqZUy8ogDhA8UXIYjsN9Ag3KO7wW/fMD0yG0IrFl8MgJxQXBXBteseXyz8lnOXw3KPhyynYhaAAAAAElFTkSuQmCC',
 };
 const trainerArt = foe => `data:image/png;base64,${TRAINER_ART[ARENA[foe].name]}`;
-const arenaFace = i => `<span class="look-dot arena-dot" data-type="${ARENA[i].cards[0][4]}"><i style="background-image:url(${trainerArt(i)})${ARENA[i].secret ? ';background-position:-15px -19px' : ''}"></i></span>`;
+const arenaFace = i => `<span class="arena-dot" data-type="${ARENA[i].cards[0][4]}"><i style="background-image:url(${trainerArt(i)})${ARENA[i].secret ? ';background-position:-15px -19px' : ''}"></i></span>`;
 // Trainers beaten so far, always in order
 function arenaWins() { return Math.min(ARENA.length, Number(localStorage.getItem('pokevault_arena')) || 0); }
 function arenaCard([no, name, nameDe, hp, type, weak, ...atks]) {
@@ -5051,6 +5065,7 @@ function arenaTeam(foe) { return ARENA[foe].cards.map(arenaCard); }
 function arenaMet() { return Math.max(3, arenaWins() + (arenaWins() < ARENA_OPEN)); }
 const ARENA_OPEN = ARENA.filter(a => !a.secret).length;
 function secretSeen() { return arenaWins() > ARENA_OPEN || !!localStorage.getItem('pokevault_secret'); }
+function arenaBanner(click, face, title, ...lines) { return `<button class="btn arena-banner" onclick="${click}">${arenaFace(face)}<span>${esc(title)}${lines.map(x => `<small>${esc(x)}</small>`).join('')}</span></button>`; }
 function openDuelHome() {
   if (arenaWins() === ARENA_OPEN && !secretSeen()) {   // first the scene, after a level-up popup if there is one
     if (!celebrationQueue.some(c => c.secret)) celebrationQueue.push({ secret: true });
@@ -5058,17 +5073,15 @@ function openDuelHome() {
     return;
   }
   const foes = arenaFoes(), wins = arenaWins(), cups = duelCups(), missing = 6 - duelPool().length, run = towerRun(), next = foes[wins];
-  const tile = (click, icon, title, sub, off) => `<button class="look-opt duel-tile" onclick="${click}" ${off ? 'disabled' : ''}><i class="ti ti-${icon}" aria-hidden="true"></i><span>${esc(t(title))}<small>${sub}</small></span></button>`;
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('duel.title'))}</div>
-    <button class="quiz-banner tower-banner arena-banner" onclick="openArena()">${arenaFace(Math.min(wins, foes.length - 1))}
-      <div class="challenge-info"><div class="challenge-title">${esc(t('duel.arena'))}</div>
-        <div class="challenge-desc">${esc(next ? t('tower.next', { name: next.name }) : t('duel.champion'))}<br>${esc(t('duel.medals', { n: wins, m: foes.length }))}</div></div></button>
-    <div class="duel-tiles">
+  const tile = (click, icon, title, sub, off) => `<button class="tile" onclick="${click}" ${off ? 'disabled' : ''}><i class="ti ti-${icon}" aria-hidden="true"></i><span>${esc(t(title))}<small>${sub}</small></span></button>`;
+  setQuizHtml(`${sheetHead(t('duel.title'))}
+    ${arenaBanner('openArena()', Math.min(wins, foes.length - 1), t('duel.arena'), next ? t('tower.next', { name: next.name }) : t('duel.champion'), t('duel.medals', { n: wins, m: foes.length }))}
+    <div class="tiles">
       ${tile('openTower()', 'stairs-up', 'tower.title', esc(run ? t('tower.go', { n: run.floor }) : towerBest() ? t('tower.best', { n: towerBest() }) : t('tower.sub')))}
       ${tile('openDuelCup()', 'trophy', 'duel.cup', cups ? `${cups} ${duelTrophy}` : esc(t('duel.cupSub')))}
     </div>
-    <div class="pick-title">${esc(t('duel.friends'))}</div>
-    <div class="duel-tiles">
+    <h3 class="sec-title">${esc(t('duel.friends'))}</h3>
+    <div class="tiles">
       ${tile("openDuelPick(null, null, 'live')", 'wifi', 'live.title', esc(t('live.sub')))}
       ${tile('openDuelPick()', 'users', 'duel.two', esc(missing > 0 ? t('duel.twoLocked', { n: missing }) : t('duel.twoSub')), missing > 0)}
       ${tile('openGuests()', 'qrcode', 'guest.title', esc(t('guest.sub')))}
@@ -5079,13 +5092,12 @@ function openDuelHome() {
 function arenaFoes() { return ARENA.filter(a => !a.secret || (arenaWins() >= ARENA_OPEN && secretSeen())); }
 function openArena() {
   const foes = arenaFoes(), wins = arenaWins();
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('duel.arena'))}</div>
-    <p class="level-sub" style="margin-bottom:10px">${esc(wins === ARENA.length ? t('duel.champion') : t('duel.medals', { n: wins, m: foes.length }))}${wins ? ' · ' + esc(t('star.all', { n: starCount(), m: foes.length * STARS.length })) : ''}</p>
-    <div class="look-list">${foes.map((a, i) => `<button class="look-opt" ${i > wins ? 'disabled' : ''} aria-pressed="${i === wins}" onclick="openDuelPick(${i})">
+  setQuizHtml(`${sheetHead(t('duel.arena'), (wins === ARENA.length ? t('duel.champion') : t('duel.medals', { n: wins, m: foes.length })) + (wins ? ' · ' + t('star.all', { n: starCount(), m: foes.length * STARS.length }) : ''))}
+    ${foes[wins] ? arenaBanner(`openDuelPick(${wins})`, wins, foes[wins].name, t('duel.nextFoe')) : ''}
+    <div class="duel-rows">${foes.map((a, i) => i === wins ? '' : `<button class="duel-row" ${i > wins ? 'disabled' : ''} onclick="openDuelPick(${i})">
       ${arenaFace(i)}
-      <span>${esc(a.name)}${i < wins ? `<small class="arena-stars" role="img" aria-label="${esc(t('star.all', { n: starsOf(i).filter(Boolean).length, m: STARS.length }))}">${starsOf(i).map(starIcon).join('')}</small>` : i > wins ? `<small><i class="ti ti-lock" role="img" aria-label="${esc(t('duel.locked2'))}"></i></small>` : ''}</span></button>`).join('')}</div>
-    <div class="pick-title">${esc(t('duel.legend'))}</div>
-    <div class="duel-legend">${Object.keys(DUEL_ICONS).map(k => `<span>${duelIcon(k)} ${esc(t('duel.st.' + k))}</span>`).join('')}</div>`);
+      <span>${esc(a.name)}<small>${i < wins ? `<span role="img" aria-label="${esc(t('star.all', { n: starsOf(i).filter(Boolean).length, m: STARS.length }))}">${starsOf(i).map(starIcon).join('')}</span>` : `<i class="ti ti-lock" role="img" aria-label="${esc(t('duel.locked2'))}"></i>`}</small></span></button>`).join('')}</div>
+    <details class="duel-legend"><summary>${esc(t('duel.legend'))}</summary><div>${Object.keys(DUEL_ICONS).map(k => `<span>${duelIcon(k)} ${esc(t('duel.st.' + k))}</span>`).join('')}</div></details>`);
   $('modalBg').scrollTop = 0;
 }
 // All trainers beaten: the lights go out, a cat walks in, then its owner challenges the player
@@ -5221,18 +5233,18 @@ function openTower() {
   const run = towerRun();
   if (!run) { openDuelPick(null, null, 'team'); return; }
   const from = run.floor - (run.floor - 1) % 5, fresh = duelPool().some(c => !run.used.includes(c.uid));
-  const help = (kind, icon, off) => `<button class="look-opt tower-help" onclick="takeTowerHelp('${kind}')" ${off ? 'disabled' : ''}><i class="ti ti-${icon}" aria-hidden="true"></i><span>${esc(t('tower.' + kind))}<small>${esc(t(off ? 'tower.noFresh' : `tower.${kind}Sub`))}</small></span></button>`;
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(towerFloorName(run.floor))}</div>
+  const help = (kind, icon, off) => `<button class="tile" onclick="takeTowerHelp('${kind}')" ${off ? 'disabled' : ''}><i class="ti ti-${icon}" aria-hidden="true"></i><span>${esc(t('tower.' + kind))}<small>${esc(t(off ? 'tower.noFresh' : `tower.${kind}Sub`))}</small></span></button>`;
+  setQuizHtml(`${sheetHead(towerFloorName(run.floor))}
     <div class="tower-steps" aria-hidden="true">${[0, 1, 2, 3, 4].map(n => `<span class="${from + n < run.floor ? 'done' : from + n === run.floor ? 'now' : ''}">${n === 4 ? '<i class="ti ti-crown"></i>' : from + n}</span>`).join('')}</div>
-    <div class="pick-title">${esc(t('tower.next', { name: ARENA[run.foe].name }))}</div>
+    <h3 class="sec-title">${esc(t('tower.next', { name: ARENA[run.foe].name }))}</h3>
     <div class="tower-row">${arenaFace(run.foe)}
       ${run.cards.map(([f, k]) => arenaCard(ARENA[f].cards[k])).map(c => `<div><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}"></div>`).join('')}</div>
-    <div class="pick-title">${esc(t('tower.team'))}${run.energy ? ` <span style="color:#F0A800" role="img" aria-label="+${run.energy}">${duelBolts(run.energy)}</span>` : ''}</div>
+    <h3 class="sec-title">${esc(t('tower.team'))}${run.energy ? ` <span class="star-on" role="img" aria-label="+${run.energy}">${duelBolts(run.energy)}</span>` : ''}</h3>
     <div class="tower-row">${run.team.map(x => { const c = towerCard(x), pct = x.hp / c.duel.hp; return `<div class="${x.hp ? '' : 'out'}"><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}">
       <div class="duel-hp"><div class="${duelBarClass(pct)}" style="transform:scaleX(${pct})"></div></div><small>${x.hp ? `${x.hp} ${esc(t('duel.hp'))}` : esc(t('duel.out'))}</small></div>`; }).join('')}</div>
-    ${run.pick ? `<div class="pick-title">${esc(t('tower.boost'))}</div><div class="tower-helps">${help('heal', 'heart-plus')}${help('energy', 'bolt-filled')}${help('fresh', 'cards', !fresh)}</div>`
-      : `<button class="btn-confirm quiz-go" style="margin-top:18px" onclick="this.disabled = true; enterTower()">${esc(t('tower.enter', { n: run.floor }))}</button>`}
-    <button class="btn-close-modal" style="margin-top:12px" onclick="openDuelPick(null, null, 'team')">${esc(t('tower.new'))}</button>`);
+    ${run.pick ? `<h3 class="sec-title">${esc(t('tower.boost'))}</h3><div class="tiles">${help('heal', 'heart-plus')}${help('energy', 'bolt-filled')}${help('fresh', 'cards', !fresh)}</div>` : ''}
+    <div class="btns">${run.pick ? '' : `<button class="btn" onclick="this.disabled = true; enterTower()">${esc(t('tower.enter', { n: run.floor }))}</button>`}
+      <button class="btn plain" onclick="openDuelPick(null, null, 'team')">${esc(t('tower.new'))}</button></div>`);
   $('modalBg').classList.add('open');
   document.body.style.overflow = 'hidden';
   $('modalBg').scrollTop = 0;
@@ -5307,14 +5319,13 @@ function loadQrLib(name) {
 function openGuests() {
   const guests = getGuests();
   duelPick = null;
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('guest.title'))}</div>
-    <p class="level-sub" style="margin-bottom:12px">${esc(t('guest.how'))}</p>
-    <div id="guestIn"><button class="btn-confirm quiz-go" onclick="scanGuest()"><i class="ti ti-qrcode" aria-hidden="true"></i> ${esc(t('guest.scan'))}</button></div>
-    <input class="settings-input guest-input" id="guestText" placeholder="${esc(t('guest.paste'))}" aria-label="${esc(t('guest.paste'))}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="pasteGuest(this)">
-    <div class="pick-title">${esc(t('guest.list'))}</div>
-    ${guests.length ? `<div class="look-list">${guests.map((g, i) => `<button class="look-opt" onclick="openGuest(${i})">${guestFace(g)}<span style="min-width:0;overflow-wrap:anywhere">${esc(g.name)}<small>${g.won} : ${g.lost}</small></span></button>`).join('')}</div>`
-      : `<p class="level-sub">${esc(t('guest.none'))}</p>`}
-    <button class="btn-close-modal" style="margin-top:16px;color:var(--c-text);font-weight:800" onclick="openDuelPick(null, null, 'share')"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.share'))}</button>`);
+  setQuizHtml(`${sheetHead(t('guest.title'), t('guest.how'))}
+    <div class="btns"><div id="guestIn"><button class="btn" onclick="scanGuest()"><i class="ti ti-qrcode" aria-hidden="true"></i> ${esc(t('guest.scan'))}</button></div>
+      <input class="field" id="guestText" placeholder="${esc(t('guest.paste'))}" aria-label="${esc(t('guest.paste'))}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="pasteGuest(this)"></div>
+    <h3 class="sec-title">${esc(t('guest.list'))}</h3>
+    ${guests.length ? `<div class="duel-rows">${guests.map((g, i) => `<button class="duel-row" onclick="openGuest(${i})">${guestFace(g)}<span>${esc(g.name)}<small>${g.won} : ${g.lost}</small></span></button>`).join('')}</div>`
+      : `<p class="hint">${esc(t('guest.none'))}</p>`}
+    <div class="btns"><button class="btn quiet" onclick="openDuelPick(null, null, 'share')"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.share'))}</button></div>`);
   $('modalBg').classList.add('open');
   document.body.style.overflow = 'hidden';
   $('modalBg').scrollTop = 0;
@@ -5328,7 +5339,7 @@ function pasteGuest(input) {
 // Camera inside the modal; it stops as soon as the modal shows something else or closes
 async function scanGuest(read = readGuestCode, done = addGuest, back = openGuests) {
   const box = $('guestIn');
-  box.innerHTML = `<div class="guest-cam"><video playsinline muted></video></div><p class="level-sub" style="text-align:center">${esc(t('guest.aim'))}</p>`;
+  box.innerHTML = `<div class="guest-cam"><video playsinline muted></video></div><p class="hint">${esc(t('guest.aim'))}</p>`;
   const video = box.querySelector('video'), here = () => video.isConnected && $('modalBg').classList.contains('open');
   let stream;
   try {
@@ -5521,7 +5532,7 @@ function figArt(code) {
   ctx.putImageData(img, 0, 0);
   return figUrls[code] = cv.toDataURL();
 }
-const figFace = code => `<span class="look-dot arena-dot" data-type="Colorless"><i style="background-image:url(${figArt(code)})"></i></span>`;
+const figFace = code => `<span class="arena-dot" data-type="Colorless"><i style="background-image:url(${figArt(code)})"></i></span>`;
 const guestFace = g => g.own ? figFace(g.own) : arenaFace(g.fig);
 const guestArt = g => g.own ? figArt(g.own) : trainerArt(g.fig);
 // Colours of the middle square of a photo, head in the oval (see .fig-cam): skin, hair, clothes. The nearest colour of ours wins.
@@ -5547,14 +5558,13 @@ const FIG_COLORS = { skin: FIG_SKIN, tint: FIG_HAIR, eyes: FIG_EYES, color: FIG_
 // Every tap is saved at once, so nothing is lost if a friend connects for a live duel in the meantime
 function openFigure() {
   guestMe.own ||= localStorage.getItem('pokevault_figure') || FIG_START;
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('fig.title'))}</div>
-    <p class="level-sub" style="margin-bottom:12px">${esc(t('fig.sub'))}</p>
+  setQuizHtml(`${sheetHead(t('fig.title'))}
     <div class="fig-stage"><img id="figArt" alt="${esc(t('fig.mine'))}"><div class="fig-cam" id="figCam" hidden></div></div>
-    <button class="btn-close-modal fig-shoot" id="figShoot" onclick="figCamera()"><i class="ti ti-camera" aria-hidden="true"></i> <span>${esc(t('fig.cam'))}</span></button>
-    <div class="fig-tabs">${FIG_TABS.map((_, i) => `<button aria-pressed="${i === figTab}" onclick="figTab = ${i}; pressOnly(this); showFigure()">${esc(t('fig.tab' + i))}</button>`).join('')}</div>
+    <button class="btn quiet" id="figShoot" onclick="figCamera()"><i class="ti ti-camera" aria-hidden="true"></i> <span>${esc(t('fig.cam'))}</span></button>
+    <p class="hint fig-note">${esc(t('fig.note'))}</p>
+    <div class="seg">${FIG_TABS.map((_, i) => `<button aria-pressed="${i === figTab}" onclick="figTab = ${i}; pressOnly(this); showFigure()">${esc(t('fig.tab' + i))}</button>`).join('')}</div>
     <div id="figOpts"></div>
-    <button class="btn-confirm quiz-go" onclick="live ? showLiveCode() : showGuestCode()">${esc(t('fig.done'))}</button>
-    <p class="level-sub" style="margin-top:10px">${esc(t('fig.note'))}</p>`);
+    <div class="duel-foot"><button class="btn" onclick="live ? showLiveCode() : showGuestCode()">${esc(t('fig.done'))}</button></div>`);
   $('modalBg').scrollTop = 0;
   showFigure();
 }
@@ -5564,7 +5574,7 @@ function showFigure(tapped) {
   $('figArt').src = figArt(own);
   $('figOpts').innerHTML = FIG_TABS[figTab].map(key => {
     const k = FIG_KEYS.indexOf(key), name = t('fig.' + key);
-    return `<div class="pick-title">${esc(name)}</div><div class="fav-strip">${Array.from({ length: FIG_SIZE[k] }, (_, i) => {
+    return `<h3 class="sec-title">${esc(name)}</h3><div class="fav-strip">${Array.from({ length: FIG_SIZE[k] }, (_, i) => {
       const code = own.slice(0, k) + i.toString(36) + own.slice(k + 1), color = FIG_COLORS[key]?.[i];
       return `<button class="fav-opt ${color ? 'fig-color' : 'guest-fig ' + key}" aria-label="${esc(name)} ${i + 1}" aria-pressed="${code === own}" onclick="guestMe.own = '${code}'; showFigure(true)" ${color ? `style="background:${color}"` : ''}>${color ? '' : figFace(code)}</button>`;
     }).join('')}</div>`;
@@ -5609,7 +5619,7 @@ function newGuestMe(team) {
 }
 function guestFigs() {
   const mine = localStorage.getItem('pokevault_figure');
-  return `<div class="pick-title">${esc(t('guest.fig'))}</div>
+  return `<h3 class="sec-title">${esc(t('guest.fig'))}</h3>
     <div class="fav-strip"><button class="fav-opt guest-fig fig-new" aria-label="${esc(t('fig.make'))}" onclick="openFigure()"><i class="ti ti-${mine ? 'pencil' : 'plus'}" aria-hidden="true"></i></button>${mine ? `<button class="fav-opt guest-fig" aria-label="${esc(t('fig.mine'))}" aria-pressed="${!!guestMe.own}" onclick="guestMe.own = localStorage.getItem('pokevault_figure'); pressOnly(this); drawGuestCode()">${figFace(mine)}</button>` : ''}${ARENA.map((a, i) => a.secret && arenaWins() <= i ? '' : `<button class="fav-opt guest-fig" aria-label="${esc(a.name)}" aria-pressed="${!guestMe.own && i === guestMe.fig}" onclick="guestMe.fig = ${i}; guestMe.own = ''; pressOnly(this); drawGuestCode()">${arenaFace(i)}</button>`).join('')}</div>`;
 }
 function showGuestFig() {
@@ -5618,12 +5628,11 @@ function showGuestFig() {
 }
 function openGuestCode(team) { newGuestMe(team); showGuestCode(); }
 function showGuestCode() {
-  const field = (key, max, ph) => `<label class="pick-title" style="display:block" for="guest-${key}">${esc(t('guest.' + key))}</label>
-    <input class="settings-input guest-input" id="guest-${key}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}" value="${esc(guestMe[key])}" oninput="guestMe.${key} = this.value; drawGuestCode()">`;
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('guest.ready'))}</div>
-    <p class="level-sub" style="margin-bottom:12px">${esc(t('guest.show'))}</p>
+  const field = (key, max, ph) => `<label class="sec-title" for="guest-${key}">${esc(t('guest.' + key))}</label>
+    <input class="field" id="guest-${key}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}" value="${esc(guestMe[key])}" oninput="guestMe.${key} = this.value; drawGuestCode()">`;
+  setQuizHtml(`${sheetHead(t('guest.ready'), t('guest.show'))}
     <div class="guest-qr" id="guestQr"></div>
-    <button class="btn-confirm quiz-go" onclick="sendGuestCode()"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.send'))}</button>
+    <button class="btn" onclick="sendGuestCode()"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.send'))}</button>
     ${field('name', 24, t('guest.anon'))}${field('say', 60, t('guest.sayPh'))}
     ${guestFigs()}`);
   showGuestFig();
@@ -5718,16 +5727,15 @@ function openLive(team) {
   keepAwake();
 }
 function showLiveCode() {
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('live.title'))}</div>
-    <p class="level-sub" style="margin-bottom:12px">${esc(t('live.how'))}</p>
+  setQuizHtml(`${sheetHead(t('live.title'), t('live.how'))}
     <div class="guest-qr" id="guestQr"></div>
     <p class="live-state" role="status"></p>
     <div id="guestIn"></div>
     ${guestFigs()}
-    <p class="level-sub" style="margin-top:18px">${esc(t('live.far'))}</p>
-    <button class="btn-close-modal" style="margin-top:8px;color:var(--c-text);font-weight:800" onclick="sendLiveCode()"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.send'))}</button>
-    <input class="settings-input guest-input" placeholder="${esc(t('guest.paste'))}" aria-label="${esc(t('guest.paste'))}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="pasteLive(this)">
-    <p class="level-sub" style="margin-top:14px">${esc(t('live.safe'))}</p>`);
+    <h3 class="sec-title">${esc(t('live.far'))}</h3>
+    <div class="btns"><button class="btn quiet" onclick="sendLiveCode()"><i class="ti ti-send" aria-hidden="true"></i> ${esc(t('guest.send'))}</button>
+      <input class="field" placeholder="${esc(t('guest.paste'))}" aria-label="${esc(t('guest.paste'))}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="pasteLive(this)">
+      <p class="hint">${esc(t('live.safe'))}</p></div>`);
   liveScanButton();
   showGuestFig();
   $('modalBg').scrollTop = 0;
@@ -5735,7 +5743,7 @@ function showLiveCode() {
   liveStatus();
 }
 function liveScanButton() {
-  $('guestIn').innerHTML = `<button class="btn-confirm quiz-go" onclick="scanGuest(readFriendCode, dialLive, liveScanButton)"><i class="ti ti-qrcode" aria-hidden="true"></i> ${esc(t('guest.scan'))}</button>`;
+  $('guestIn').innerHTML = `<button class="btn" onclick="scanGuest(readFriendCode, dialLive, liveScanButton)"><i class="ti ti-qrcode" aria-hidden="true"></i> ${esc(t('guest.scan'))}</button>`;
 }
 function readFriendCode(text) { const code = readLiveCode(text); return code && code.id !== live?.id ? code : null; }
 async function offerLine(l) {
@@ -5795,7 +5803,7 @@ function goOnline(l) {
   startLivePeer(l);
 }
 function showLiveWait() {
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(t('live.title'))}</div>
+  setQuizHtml(`${sheetHead(t('live.title'))}
     <p class="guest-wait"><i class="spin ti ti-loader-2" aria-hidden="true"></i></p><p class="live-state" role="status"></p>`);
   liveStatus();
 }
@@ -5941,7 +5949,7 @@ function endLive(msg) {
   if (!duel) { openDuelHome(); showToast(msg); return; }
   if (duel.over) { if ($('duelMenu')) { $('duelMenu').remove(); openDuelMenu(duel.over[0]); } return; }
   $('duelMenu')?.remove();
-  $('duel').insertAdjacentHTML('beforeend', `<div class="duel-menu" id="duelMenu"><div><h2>${esc(msg)}</h2><button class="btn-confirm quiz-go" onclick="closeDuel(); openDuelHome()">${esc(t('duel.more'))}</button></div></div>`);
+  $('duel').insertAdjacentHTML('beforeend', `<div class="duel-menu" id="duelMenu"><div><h2>${esc(msg)}</h2><div class="btns"><button class="btn" onclick="closeDuel(); openDuelHome()">${esc(t('duel.more'))}</button></div></div></div>`);
 }
 // The screen must not lock while the friend is thinking
 let awake = null;
@@ -5965,15 +5973,17 @@ function openDuelPick(foe, cup, tower, guest) {
 }
 function renderDuelPick() {
   const { teams, foe, cup, tower, guest } = duelPick, used = tower === 'fresh' ? towerRun().used : [];
-  setQuizHtml(`<div class="modal-name" id="modalCardName" style="font-size:22px;padding-right:40px">${esc(tower ? t({ fresh: 'tower.freshPick', share: 'guest.pickTeam', live: 'live.title' }[tower] || 'tower.pick') : cup ? t('duel.cupPick') : foe != null ? t('duel.challenge', { name: guest?.name || ARENA[foe].name }) : t('duel.pick', { name: duelName(teams.length - 1) }))}</div>
-    <p class="level-sub" style="margin-bottom:14px">${esc(t({ fresh: 'tower.freshSub', share: 'guest.pickSub', live: 'live.pickSub', team: 'tower.pickSub' }[tower] || 'duel.pickSub'))}</p>
-    ${guest ? `<div class="pick-title" style="margin-top:0">${esc(t('guest.team', { name: guest.name }))}</div><div class="tower-row" style="margin-bottom:16px">${guestFace(guest)}${guest.cards.map(c => `<div><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}"></div>`).join('')}</div>` : ''}
-    ${foe != null && !cup && !tower && !guest ? `<div class="star-tasks"><strong>${esc(t('star.sub'))}</strong>${STARS.map((id, k) => `<div>${starIcon(starsOf(foe)[k])} ${esc(t('star.' + id, { n: STAR_SMALL }))}</div>`).join('')}</div>` : ''}
+  const stars = foe != null && !cup && !tower && !guest;
+  setQuizHtml(`${sheetHead(tower ? t({ fresh: 'tower.freshPick', share: 'guest.pickTeam', live: 'live.title' }[tower] || 'tower.title') : cup ? t('duel.cup') : foe != null ? t('duel.challenge', { name: guest?.name || ARENA[foe].name }) : t('duel.pick', { name: duelName(teams.length - 1) }),
+      t(stars ? 'star.sub' : cup ? 'duel.cupPick' : { fresh: 'tower.freshSub', share: 'guest.pickSub', live: 'live.pickSub', team: 'tower.pickSub' }[tower] || 'duel.pickSub'))}
+    ${guest ? `<div class="tower-row guest-team">${guestFace(guest)}${guest.cards.map(c => `<div><img src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}"></div>`).join('')}</div>` : ''}
+    ${stars ? `<div class="star-tasks">${STARS.map((id, k) => `<span>${starIcon(starsOf(foe)[k])} ${esc(t('star.' + id, { n: STAR_SMALL }))}</span>`).join('')}</div>` : ''}
     <div class="duel-grid">${duelPool().filter(c => (teams.length === 1 || !teams[0].includes(c)) && !used.includes(c.uid)).map(c =>
       `<button class="duel-pick" data-uid="${esc(c.uid)}" onclick="pickDuelCard('${esc(c.uid)}')" aria-label="${esc(quizName(c))}"><img src="${esc(thumbUrl(c.image))}" alt="" loading="lazy"><b></b>${friendHearts(c) ? heartsHtml(c, 1) : ''}</button>`).join('')}</div>
-    <div class="duel-foot"><button class="btn-close-modal" id="duelRandom" onclick="randomDuelTeam(this)"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> ${esc(t('duel.random'))}</button>
-      <button class="btn-confirm quiz-go" id="duelDone" onclick="finishDuelTeam()">${esc(t(tower === 'fresh' ? 'tower.freshDone' : tower === 'share' ? 'guest.make' : tower === 'live' ? 'duel.more' : teams.length === 1 && foe == null && !tower ? 'duel.next' : 'duel.start'))}</button></div>
-    ${guest ? `<button class="btn-close-modal" style="margin-top:16px" onclick="removeGuest()">${esc(t('guest.remove'))}</button>` : ''}`);
+    ${guest ? `<button class="btn plain" onclick="removeGuest()">${esc(t('guest.remove'))}</button>` : ''}
+    <div class="duel-foot"><div class="duel-slots" id="duelSlots"></div>
+      <button class="btn quiet" id="duelRandom" onclick="randomDuelTeam(this)" aria-label="${esc(t('duel.random'))}"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i></button>
+      <button class="btn" id="duelDone" onclick="finishDuelTeam()">${esc(t(tower === 'fresh' ? 'tower.freshDone' : tower === 'share' ? 'guest.make' : tower === 'live' ? 'duel.more' : teams.length === 1 && foe == null && !tower ? 'duel.next' : 'duel.start'))}</button></div>`);
   $('modalBg').scrollTop = 0;
   markDuelTeam();
 }
@@ -5984,6 +5994,7 @@ function markDuelTeam() {
     b.setAttribute('aria-pressed', n > 0);
     b.querySelector('b').textContent = n || '';
   });
+  $('duelSlots').innerHTML = Array.from({ length: duelPick.need }, (_, n) => `<span>${team[n] ? `<img src="${esc(thumbUrl(team[n].image))}" alt="${esc(quizName(team[n]))}">` : n + 1}</span>`).join('');
   $('duelDone').disabled = team.length < duelPick.need;
 }
 async function pickDuelCard(uid) {
@@ -6080,28 +6091,34 @@ function closeDuel() {
 function openDuelMenu(winner, medal, stars = [], record, hearts = []) {
   if ($('duelMenu')) return;
   const { foe, cup, run, guest } = duel, solo = foe != null, won = solo && !winner, last = cup?.round === 2;
-  const btn = (fn, label, main) => `<button class="${main ? 'btn-confirm quiz-go' : 'btn-close-modal'}" onclick="${fn}">${esc(t(label))}</button>`;
-  const quit = btn('closeDuel()', run ? 'tower.pause' : cup ? 'duel.cupQuit' : 'duel.quit');
-  let html;
-  if (winner == null) html = `<h2>${esc(t(run ? 'tower.pauseQ' : cup ? 'duel.cupStopQ' : 'duel.stopQ'))}</h2>${run ? `<p>${esc(t('tower.pauseSub', { n: run.floor }))}</p>` : ''}` + btn("$('duelMenu').remove()", 'duel.resume', 1) + quit;
-  else {
-    html = (solo ? `<img class="duel-menu-art" src="${guest ? guestArt(guest) : trainerArt(foe)}" alt="">` : '')
+  const btn = (fn, label, look = 'quiet') => `<button class="btn ${look}" onclick="${fn}">${esc(t(label))}</button>`;
+  const news = (icon, title, sub = '') => `<div class="duel-row">${icon}<span>${esc(title)}<small>${sub}</small></span></div>`;
+  const quit = btn('closeDuel()', run ? 'tower.pause' : cup ? 'duel.cupQuit' : 'duel.quit', 'plain');
+  let html, btns;
+  if (winner == null) {
+    html = `<h2>${esc(t(run ? 'tower.pauseQ' : cup ? 'duel.cupStopQ' : 'duel.stopQ'))}</h2>${run ? `<p>${esc(t('tower.pauseSub', { n: run.floor }))}</p>` : ''}`;
+    btns = btn("$('duelMenu').remove()", 'duel.resume', '') + quit;
+  } else {
+    html = (cup && last && won ? `<div class="duel-cup">${duelTrophy}</div>` : solo ? `<img class="duel-menu-art" src="${guest ? guestArt(guest) : trainerArt(foe)}" alt="">` : '')
       + `<h2>${esc(run ? t(won ? 'tower.won' : 'tower.lost', { n: run.floor }) : won ? t(cup && last ? 'duel.cupWon' : 'duel.won') : t('duel.win', { name: duelName(winner) }))}</h2>`
-      + (cup && last && won ? `<p class="duel-cup">${duelTrophy}</p>` : '')
-      + (medal ? `<p><i class="ti ti-medal" aria-hidden="true"></i> <strong>${esc(t('duel.medal', { n: XP.arena }))}</strong></p>` : '')
-      + stars.map(id => `<p>${starIcon(true)} <strong>${esc(t('star.new', { n: XP.star }))}</strong><br>${esc(t('star.' + id, { n: STAR_SMALL }))}</p>`).join('')
-      + hearts.map(c => `<p>${heartsHtml(c)}<strong>${esc(t(friendHearts(c) === 5 ? 'fr.best' : 'fr.up', { card: quizName(c) }))}</strong></p>`).join('')
-      + (run ? `<p><strong>${esc(record ? t('tower.record', { n: XP.tower }) : t('tower.best', { n: towerBest() }))}</strong></p>` : '')
+      + (run ? `<p>${esc(record ? t('tower.record', { n: XP.tower }) : t('tower.best', { n: towerBest() }))}</p>` : guest ? `<p>${esc(guestScore(guest))}</p>` : '')
+      + (medal ? news('<i class="ti ti-medal star-on" aria-hidden="true"></i>', t('duel.medal', { n: XP.arena })) : '')
+      + stars.map(id => news(starIcon(true), t('star.new', { n: XP.star }), esc(t('star.' + id, { n: STAR_SMALL })))).join('')
+      + hearts.map(c => news('', t(friendHearts(c) === 5 ? 'fr.best' : 'fr.up', { card: quizName(c) }), heartsHtml(c))).join('')
       + (run && won && towerBoss(run.floor) ? `<p>${esc(t('tower.rest'))}</p>` : '');
-    if (duel.live) html += `<p><strong>${esc(guestScore(guest))}</strong></p>` + (live ? '<p class="live-state" role="status"></p>' + btn('liveRematch(this)', 'duel.rematch', 1) + btn('liveNewCards()', 'duel.newCards') : `<p>${esc(t('live.bye', { name: guest.name }))}</p>`) + quit;
-    else if (guest) html += `<p><strong>${esc(guestScore(guest))}</strong></p>` + btn(`startDuel(duel.teams, ${1 - winner}, duel.foe, null, null, duel.guest)`, 'duel.rematch', 1) + btn('closeDuel(); openGuests()', 'duel.more');
-    else if (run) html += won ? btn('closeDuel(); openTower()', 'duel.more', 1) : btn("closeDuel(); openDuelPick(null, null, 'team')", 'tower.again', 1) + btn('closeDuel(); openDuelHome()', 'duel.more');
-    else if (cup && won && !last) html += `<p>${esc(t('duel.cupNext', { round: t('duel.round' + (cup.round + 1)), name: ARENA[cup.foes[cup.round + 1]].name }))}</p>` + btn('nextCupRound()', 'duel.more', 1) + quit;
-    else if (cup) html += btn('closeDuel(); openDuelCup()', 'duel.cupNew', 1) + btn('closeDuel(); openDuelHome()', 'duel.more');
-    else if (won) html += btn('closeDuel(); openDuelHome()', 'duel.more', 1) + quit;
-    else html += btn(`startDuel(duel.teams, ${1 - winner}, duel.foe)`, 'duel.rematch', 1) + btn(`closeDuel(); openDuelPick(${foe})`, 'duel.newCards') + quit;
+    if (duel.live) {
+      html += live ? '<p class="live-state" role="status"></p>' : `<p>${esc(t('live.bye', { name: guest.name }))}</p>`;
+      btns = (live ? btn('liveRematch(this)', 'duel.rematch', '') + btn('liveNewCards()', 'duel.newCards') : '') + quit;
+    } else if (guest) btns = btn(`startDuel(duel.teams, ${1 - winner}, duel.foe, null, null, duel.guest)`, 'duel.rematch', '') + btn('closeDuel(); openGuests()', 'duel.more', 'plain');
+    else if (run) btns = won ? btn('closeDuel(); openTower()', 'duel.more', '') : btn("closeDuel(); openDuelPick(null, null, 'team')", 'tower.again', '') + btn('closeDuel(); openDuelHome()', 'duel.more', 'plain');
+    else if (cup && won && !last) {
+      html += `<p>${esc(t('duel.cupNext', { round: t('duel.round' + (cup.round + 1)), name: ARENA[cup.foes[cup.round + 1]].name }))}</p>`;
+      btns = btn('nextCupRound()', 'duel.more', '') + quit;
+    } else if (cup) btns = btn('closeDuel(); openDuelCup()', 'duel.cupNew', '') + btn('closeDuel(); openDuelHome()', 'duel.more', 'plain');
+    else if (won) btns = btn('closeDuel(); openDuelHome()', 'duel.more', '') + quit;
+    else btns = btn(`startDuel(duel.teams, ${1 - winner}, duel.foe)`, 'duel.rematch', '') + btn(`closeDuel(); openDuelPick(${foe})`, 'duel.newCards') + quit;
   }
-  $('duel').insertAdjacentHTML('beforeend', `<div class="duel-menu" id="duelMenu"><div>${html}</div></div>`);
+  $('duel').insertAdjacentHTML('beforeend', `<div class="duel-menu" id="duelMenu"><div>${html}<div class="btns">${btns}</div></div></div>`);
   liveStatus();
 }
 
