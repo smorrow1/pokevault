@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v48 — Freundschaft mit Karten und eigene Trainer-Figur -->
+<!-- PokéVault v49 — Neues Design: Tab-Leiste, Bottom-Sheets, ein Standard für alle Seiten -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -83,8 +83,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .scan-trigger:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-yellow-d)}
 
 /* ── Game-style buttons: solid lower edge that sinks when pressed ── */
-.btn-add,.btn-confirm,.onboarding-cta{box-shadow:0 4px 0 var(--c-press)}
-.btn-add:active,.btn-confirm:active,.onboarding-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-press)}
+
 /* ── Element colours — data-type comes from card.types[0]; --ty falls back to brand ── */
 [data-type]{--ty:#2457FF}
 [data-type="Fire"]{--ty:#E8451C} [data-type="Water"]{--ty:#1487E0} [data-type="Grass"]{--ty:#2E9E3E}
@@ -106,16 +105,12 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .tcard-stats strong{display:block;font-size:22px;font-weight:900;line-height:1.1;color:var(--c-on-brand)}
 .tcard-medals{display:flex;flex-wrap:wrap;gap:5px}
 .tcard-medals i{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;color:#5A3A00;background:linear-gradient(150deg,#FFF0A8,#F0A800)}
-.pick-title{font-size:16px;font-weight:800;margin:18px 0 8px;text-align:left}
+
 .fav-strip{display:flex;gap:8px;overflow-x:auto;padding:4px;-webkit-overflow-scrolling:touch}
 .fav-opt{flex:0 0 56px;padding:0;border:none;border-radius:6px;background:var(--c-ph);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fav-opt img{display:block;width:56px;height:78px;object-fit:cover;border-radius:6px}
-.fav-opt[aria-pressed=true],.look-opt[aria-pressed=true]{outline:3px solid var(--c-brand-d);outline-offset:1px}
-.look-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.look-opt{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:1px solid var(--c-bd2);border-radius:14px;background:var(--c-surface-2);color:var(--c-text);font-family:inherit;font-size:14px;font-weight:800;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.look-opt small{display:block;font-size:12px;font-weight:600;color:var(--c-n-888)}
-.look-opt:disabled{cursor:default}
-.look-opt:disabled .look-dot{opacity:0.45}
+.fav-opt[aria-pressed=true]{outline:3px solid var(--c-brand-d);outline-offset:1px}
+
 .look-dot{width:36px;height:36px;border-radius:10px;flex-shrink:0;border:1px solid var(--c-bd2)}
 .look-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap)}
 .look-tiles .tile{grid-column:span 2;padding-inline:2px}
@@ -125,11 +120,11 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .look-tiles .tile:disabled .look-dot{opacity:0.45}
 
 /* ── Topbar ── */
-.topbar{background:var(--c-brand);color:var(--c-on-brand);padding:16px 16px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.topbar{background:var(--c-brand);color:var(--c-on-brand);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
 .topbar-left{display:flex;align-items:center;gap:10px}
 .topbar-right{display:flex;align-items:center;gap:12px}
-.topbar-gear{width:38px;height:38px;border-radius:50%;border:1px solid var(--c-on-brand-2);background:transparent;color:var(--c-on-brand);display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent}
-.topbar-gear:active{background:rgba(255,255,255,0.15)}
+.topbar-gear{width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,0.15);color:var(--c-on-brand);display:flex;align-items:center;justify-content:center;font-size:23px;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.topbar-gear:active{opacity:0.6}
 /* ── Settings modal ── */
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0}
 .settings-row,.settings-label{font-size:15px;font-weight:800}
@@ -141,25 +136,22 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .switch.on{background:var(--c-brand)}
 .switch::after{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
 .switch.on::after{transform:translateX(19px)}
-.settings-input{width:100%;padding:10px 12px;font-size:13px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface-2);color:var(--c-text);outline:none;font-family:monospace;-webkit-appearance:none}
-.settings-input:focus{border-color:var(--c-brand)}
-.logo{width:46px;height:46px;flex-shrink:0;margin:-5px -2px -5px -6px}
-.topbar-title{font-size:23px;font-weight:900;letter-spacing:-0.01em;line-height:1.1}
-.topbar-sub{font-size:11px;color:var(--c-on-brand-2);margin-top:1px}
-.app-version{opacity:0.7;font-weight:600;letter-spacing:0.02em}
-.topbar-val .amount{font-size:22px;font-weight:600;text-align:right}
-.topbar-val .label{font-size:11px;color:var(--c-on-brand-2);text-align:right}
 
-/* ── Stats ── */
-.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 14px 20px;border-radius:0 0 26px 26px;background:repeating-conic-gradient(from 0deg at 50% 130%,rgba(255,255,255,0.09) 0 7deg,transparent 7deg 14deg) var(--c-brand)}
-.stat-card{background:var(--c-surface);border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 var(--c-press)}
-.stat-label{font-size:13px;font-weight:700;color:var(--c-n-888);display:flex;align-items:center;gap:5px;margin-bottom:4px}
-.stat-val{font-size:28px;font-weight:900;line-height:1.1;color:var(--c-text)}
-.stat-val.green{color:var(--c-brand-d)}
+.logo{width:46px;height:46px;flex-shrink:0;margin:-5px -2px -5px -6px}
+.topbar-title{font-size:22px;font-weight:900;letter-spacing:-0.01em;line-height:1.1}
+.topbar-sub{font-size:13px;font-weight:600;color:var(--c-on-brand-2);margin-top:1px}
+.app-version{opacity:0.7;font-weight:600;letter-spacing:0.02em}
+
+/* ── Start page: partner, search, trainer (level + stats), weekly challenge ── */
+#tab-home>*{margin:14px 14px 0}
+.level-card{display:flex;align-items:center;gap:12px;width:100%;padding:0 0 12px;border:none;background:none;color:var(--c-text);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.level-card:active{opacity:0.6}
+.level-card>.ti{font-size:24px;color:var(--c-n-888)}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;padding-top:12px;border-top:1px solid var(--c-border);text-align:center}
+.stat-card+.stat-card{border-left:1px solid var(--c-border)}
+.stat-val{font-size:22px;font-weight:900;line-height:1.2;color:var(--c-text)}
 
 /* ── Trainer level ── */
-.level-card{display:flex;align-items:center;gap:12px;width:calc(100% - 28px);margin:12px 14px 0;padding:12px 14px;background:var(--c-surface);border:none;border-radius:18px;box-shadow:0 4px 0 var(--c-edge);color:var(--c-text);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.level-card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-edge)}
 .level-num{flex-shrink:0;width:52px;height:56px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#5A3A00;background:linear-gradient(150deg,#FFF0A8 0 34%,#FFD43B 34% 66%,#F0A800 66%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .level-info{flex:1;min-width:0}
 .level-title{font-size:17px;font-weight:900}
@@ -169,31 +161,29 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .level-rules strong{color:var(--c-brand-d);white-space:nowrap}
 
 /* ── Partner: the favourite card on a meadow, the sky (--sky, --orb) follows the clock ── */
-.partner{--sky:#5DB8F5,#C4E9FF;--orb:#FFE66B;--hill:#6FB453;display:flex;align-items:center;gap:12px;width:calc(100% - 28px);min-height:124px;margin:12px 14px 0;padding:10px 12px;border:none;border-radius:18px;box-shadow:0 4px 0 var(--c-edge);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse 75% 46px at 22% 100%,var(--hill) 98%,transparent),radial-gradient(circle at calc(100% - 22px) 18px,var(--orb) 12px,transparent 13px),linear-gradient(var(--sky))}
+.partner{--sky:#5DB8F5,#C4E9FF;--orb:#FFE66B;--hill:#6FB453;display:flex;align-items:center;gap:14px;width:calc(100% - 28px);padding:14px;border:none;border-radius:var(--r-l);box-shadow:0 4px 0 var(--c-edge);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse 80% 40% at 22% 100%,var(--hill) 98%,transparent),radial-gradient(circle at calc(100% - 30px) 28px,var(--orb) 17px,transparent 18px),linear-gradient(var(--sky))}
 .partner[data-time=morning]{--sky:#8CCBFF,#FFE3B0;--orb:#FFC23C}
 .partner[data-time=evening]{--sky:#6A4BB8,#FF9A6B;--orb:#FF6A3C;--hill:#4B8A4A}
 .partner[data-time=night]{--sky:#0B1440,#2A3A86;--orb:#FFF3C4;--hill:#24523F}
 .partner-cards{display:flex;align-items:flex-end;flex-shrink:0}
-.partner-card{width:74px;aspect-ratio:5/7;border-radius:7px;border:3px solid var(--ty);background:var(--c-ph);overflow:hidden;box-shadow:0 4px 8px rgba(5,10,40,0.35)}
+.partner-card{width:min(32vw,15vh);aspect-ratio:5/7;border-radius:8px;border:3px solid var(--ty);background:var(--c-ph);overflow:hidden;box-shadow:0 4px 8px rgba(5,10,40,0.35)}
 .partner-card.holo{border-color:transparent;background:var(--frame) border-box}
-.partner-card.guest{width:44px;border-width:2px;border-radius:5px;margin-left:-10px;transform:rotate(7deg)}
+.partner-card.guest{width:min(16vw,7.5vh);border-width:2px;border-radius:5px;margin-left:-16px;transform:rotate(7deg)}
 .partner-card img{display:block;width:100%;height:100%;object-fit:cover}
 .partner[data-time=night] .partner-card:not(.guest){rotate:-7deg}
-.partner-say{position:relative;flex:1;min-width:0;margin:14px 0 4px;padding:9px 11px;border-radius:13px;background:#FDFDF8;color:#23262E;font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.partner-say{position:relative;flex:1;min-width:0;margin:32px 0 0;padding:12px;border-radius:var(--r-m);background:#FDFDF8;color:#23262E;font-size:17px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 .partner-say::before{content:'';position:absolute;left:-8px;top:50%;margin-top:-7px;border:solid transparent;border-width:7px 9px 7px 0;border-right-color:#FDFDF8}
 
 /* ── Onboarding (first run) ── */
-.onboarding{position:relative;margin:14px 14px 0;background:linear-gradient(180deg,var(--c-mint),var(--c-surface));border:0.5px solid var(--c-mint-bd);border-radius:14px;padding:16px 16px 14px}
-.onboarding-close{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--c-surface);border:0.5px solid var(--c-mint-bd);display:flex;align-items:center;justify-content:center;color:var(--c-brand-d);cursor:pointer;font-size:14px;-webkit-tap-highlight-color:transparent}
-.onboarding-title{font-size:17px;font-weight:700;color:var(--c-brand-dd);display:flex;align-items:center;gap:7px;margin-bottom:6px}
-.onboarding-lead{font-size:13px;color:var(--c-brand-d);margin-bottom:10px;font-weight:600}
-.onboarding-steps{list-style:none;display:flex;flex-direction:column;gap:9px;margin:0 0 13px}
-.onboarding-steps li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:var(--c-text)}
-.ob-num{flex-shrink:0;width:28px;height:28px;border-radius:8px;background:var(--c-brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
-.onboarding-cta{width:100%;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.onboarding{position:relative;padding:16px;border-radius:var(--r-l);box-shadow:0 4px 0 var(--c-edge);background:repeating-conic-gradient(from 0deg at 50% 130%,rgba(255,255,255,0.09) 0 7deg,transparent 7deg 14deg) var(--c-brand);color:var(--c-on-brand)}
+.onboarding-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,0.15);color:var(--c-on-brand);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.onboarding ol{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.onboarding li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;line-height:1.3}
+.ob-num{flex-shrink:0;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:24px}
+/* same look as the camera button in the tab bar */
+.ob-num.cam{background:var(--c-yellow);color:var(--c-ink)}
 
 /* ── Scan ── */
-.scan-section{padding:14px;scroll-margin-top:76px}
 /* Full-screen camera overlay — capture button is always reachable, no scrolling.
    Shown via JS by setting display:flex. */
 #videoWrap{display:none;position:fixed;inset:0;z-index:300;background:#000;flex-direction:column;overflow:hidden}
@@ -212,12 +202,12 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 /* Dark dimming around the frame via a single overlay with a transparent "hole"
    created by a huge box-shadow on the frame. z-index:0 keeps it BEHIND the card-back. */
 .cam-frame::after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:0 0 0 100vmax rgba(17,26,54,0.62);z-index:0}
-.cam-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:15px;font-weight:700;padding:0 16px;pointer-events:none;z-index:6}
+.cam-hint{text-wrap:balance;position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:15px;font-weight:700;padding:0 16px;pointer-events:none;z-index:6}
 /* Iconic Pokémon card-back placeholder inside the frame (above the dimming) */
 .cam-cardback{position:absolute;inset:8px;opacity:0.7;transition:opacity 0.4s ease;pointer-events:none;z-index:3}
 .cam-cardback.hidden{opacity:0}
 /* Sharpness / stability status pill */
-.cam-status{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;background:var(--c-ink);color:#fff;font-size:16px;font-weight:800;padding:10px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;pointer-events:none;white-space:nowrap}
+.cam-status{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;background:var(--c-ink);color:#fff;font-size:17px;font-weight:800;padding:10px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;pointer-events:none;white-space:nowrap}
 .cam-status.good{background:#3DDC84;color:var(--c-ink)}
 .cam-status.blurry{background:var(--c-yellow);color:var(--c-ink)}
 .cam-status i{font-size:18px}
@@ -236,7 +226,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 #videoWrap.busy .cam-frame::before{content:'';position:absolute;left:4%;right:4%;top:82%;height:15%;border-radius:50%;background:#CDEBA2;border:5px solid #6FB453}
 .ball-ring{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,#fff 20%,rgba(255,240,168,0.8) 45%,transparent 70%);opacity:0}
 /* Text window: types itself out, a tap finishes the text, the next tap moves on */
-#sayBox{display:none;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100vw - 24px),440px);z-index:400;background:#FDFDF8;color:#23262E;border:4px solid #3E4A66;border-radius:12px;box-shadow:inset 0 0 0 3px #A9BCDD,0 5px 0 rgba(5,10,40,0.35);padding:15px 34px 15px 18px;font-family:inherit;font-size:18px;font-weight:800;line-height:1.45;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sayBox{display:none;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100vw - 24px),440px);z-index:400;background:#FDFDF8;color:#23262E;border:3px solid #3E4A66;border-radius:var(--r-l);box-shadow:0 4px 0 rgba(5,10,40,0.35);padding:14px 34px 14px 18px;font-family:inherit;font-size:17px;font-weight:800;line-height:1.45;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #sayLive{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #sayBox.show{display:block}
 #sayBox.cam{bottom:calc(120px + env(safe-area-inset-bottom))}
@@ -245,7 +235,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 #sayBox .say-next{display:none;position:absolute;right:14px;bottom:9px;width:14px;height:10px;background:#D91E2E;clip-path:polygon(0 0,100% 0,50% 100%);animation:sayNext 0.6s steps(2) infinite}
 #sayBox.typed .say-next{display:block}
 @keyframes sayNext{to{transform:translateY(8px)}}
-.xp-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;font-weight:900}
+.xp-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px;font-weight:900}
 .xp-track{flex:1;height:12px;border:2px solid #3E4A66;border-radius:999px;background:#3E4A66;overflow:hidden}
 .xp-fill{height:100%;background:linear-gradient(#7BE0FF 50%,#28A9F0 50%);transform-origin:0 50%}
 /* Wipe into the quiz: two flashes, then bars close from both sides and open again */
@@ -282,7 +272,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .cam-focus-ring.show{animation:focusPulse 0.6s ease-out}
 @keyframes focusPulse{0%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(0.9)}}
 /* Control bar: cancel · shutter · auto. Equal side columns keep the shutter centred. */
-.video-overlay{background:repeating-conic-gradient(from 0deg at 50% 130%,rgba(255,255,255,0.09) 0 7deg,transparent 7deg 14deg) var(--c-brand);padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex-shrink:0;z-index:1}
+.video-overlay{background:#0B0D18;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex-shrink:0;z-index:1}
 .btn-shutter{position:relative;width:78px;height:78px;border-radius:50%;border:none;background:var(--c-yellow);color:var(--c-ink);font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 var(--c-yellow-d);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn-shutter:active{transform:translateY(4px);box-shadow:0 1px 0 var(--c-yellow-d)}
 .btn-shutter:disabled{opacity:0.5;cursor:not-allowed}
@@ -291,101 +281,50 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 /* duration must match AUTO_CAPTURE_DWELL_MS */
 .btn-shutter.counting circle{opacity:1;animation:camRing 1.5s linear forwards}
 @keyframes camRing{to{stroke-dashoffset:0}}
-.btn-cancel,.cam-auto-toggle{height:48px;border:none;border-radius:14px;background:var(--c-press);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.btn-cancel,.cam-auto-toggle{height:48px;border:none;border-radius:var(--r-m);background:rgba(255,255,255,0.16);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
 .btn-cancel{justify-self:start;width:52px;font-size:22px}
 .cam-auto-toggle{justify-self:end;padding:0 14px}
-.cam-auto-toggle.on{background:#fff;color:var(--c-brand-dd)}
-@media (prefers-color-scheme:dark){.cam-auto-toggle.on{color:#122F96}}
+.cam-auto-toggle.on{background:#fff;color:#111A36}
 
 /* ── Processing ── */
-#processingMsg{display:none;text-align:center;padding:28px 16px}
+#processingMsg{display:none;text-align:center;padding:25vh 16px 0}
 .spin{font-size:36px;color:var(--c-brand-d);display:block;margin-bottom:10px;animation:spin 1s linear infinite}
-#processingMsg p{font-size:14px;color:var(--c-n-666);margin:0}
-#processingMsg .sub{font-size:12px;color:var(--c-n-aaa);margin-top:4px}
+#processingMsg p{font-size:17px;font-weight:800}
 
-/* ── Confirm ── */
-#confirmStep{display:none}
-.confirm-wrap{background:var(--c-surface);border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:16px;margin-bottom:10px}
-.confirm-wrap h3{font-size:20px;font-weight:900;margin-bottom:6px;color:var(--c-brand-dd);display:flex;align-items:center;gap:6px}
-.confirm-hint{font-size:13px;color:var(--c-n-666);margin-bottom:12px;line-height:1.5}
-.confirm-detected{background:var(--c-mint);border-radius:8px;padding:10px 12px;margin-bottom:10px}
-.confirm-detected strong{display:block;font-size:15px;margin-bottom:2px;color:var(--c-brand-dd)}
-.confirm-detected .sub{font-size:12px;color:var(--c-brand-d)}
-.confirm-img-row{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
-.confirm-img-row img{width:100px;height:140px;border-radius:8px;object-fit:cover;flex-shrink:0}
-.confirm-fields{flex:1;display:flex;flex-direction:column;gap:8px}
-.field-label{font-size:11px;color:var(--c-n-888);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.03em}
-.confirm-wrap input{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--c-bd2);border-radius:12px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
-.confirm-wrap input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
-.confirm-btns{display:flex;gap:8px;margin-top:12px}
-.btn-confirm{flex:1;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.btn-confirm:disabled{opacity:0.6;cursor:not-allowed}
-.btn-secondary{padding:12px 14px;background:var(--c-surface);color:var(--c-n-666);border:1px solid var(--c-bd2);border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+/* ── Confirm, picker, result, error: one .panel each, .sheet-title on top, .btns at the end ── */
+#confirmStep,#cardPicker,#scanResult{display:none}
+.note{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:12px;border-radius:var(--r-m);background:var(--c-gold-tint);font-size:15px;font-weight:600;line-height:1.4}
+.note i{flex-shrink:0;font-size:20px;color:var(--c-gold)}
+.note.err{background:rgba(226,75,74,0.14)}
+.note.err i{color:#E24B4A}
+.scan-section .sheet-title+.hint{margin-top:4px}
+.confirm-img-row{display:flex;gap:14px;margin-top:14px;align-items:flex-start}
+.confirm-img-row img{width:100px;aspect-ratio:5/7;border-radius:8px;object-fit:cover;flex-shrink:0}
+.confirm-fields{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.field-label{display:block;margin-bottom:4px;font-size:13px;font-weight:700;color:var(--c-n-888)}
 
-/* ── Card Picker ── */
-#cardPicker{display:none}
-.picker-wrap{background:var(--c-surface);border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:16px;margin-bottom:10px}
-.picker-wrap h3{font-size:20px;font-weight:900;color:var(--c-brand-dd);margin-bottom:4px;display:flex;align-items:center;gap:6px}
-.picker-sub{font-size:13px;color:var(--c-n-666);margin-bottom:12px;line-height:1.5}
-.picker-filter{width:100%;padding:11px 12px;font-size:16px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface-2);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit;margin-bottom:10px}
-.picker-filter:focus{border-color:var(--c-brand);background:var(--c-surface);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
-.picker-empty-filter{font-size:13px;color:var(--c-n-aaa);text-align:center;padding:16px 0;margin:0}
-.picker-loadmore{width:100%;padding:11px;font-size:13px;font-weight:600;color:var(--c-brand-dd);background:var(--c-mint);border:0.5px solid var(--c-mint-bd);border-radius:8px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
-.picker-loadmore:disabled{opacity:0.6;cursor:not-allowed}
-/* No max-height here — let it be part of the natural page scroll */
-.picker-grid{display:flex;flex-direction:column;gap:8px}
-.picker-item{display:flex;gap:12px;align-items:center;width:100%;padding:10px;border-radius:14px;border:2px solid var(--c-border);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--c-surface);transition:background 0.1s}
-.picker-item:active,.picker-item.selected{border-color:var(--c-brand);background:var(--c-mint)}
-.picker-thumb{width:56px;height:78px;border-radius:5px;object-fit:cover;border:0.5px solid var(--c-border);flex-shrink:0;background:var(--c-ph)}
-.picker-thumb-ph{width:56px;height:78px;border-radius:5px;background:var(--c-ph);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--c-n-ccc);flex-shrink:0}
+.picker-filter{margin-top:12px}
+.picker-item{display:flex;gap:12px;align-items:center;width:100%;padding:10px 0;border:none;border-bottom:1px solid var(--c-border);background:none;color:var(--c-text);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.picker-item:active,.picker-item.selected{background:var(--c-mint)}
+.picker-thumb,.picker-thumb-ph{width:64px;height:90px;border-radius:6px;object-fit:cover;flex-shrink:0;background:var(--c-ph)}
+.picker-thumb-ph{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--c-n-ccc)}
 .picker-info{flex:1;min-width:0}
-.picker-name{font-size:16px;font-weight:800;color:var(--c-text);margin-bottom:2px}
-.picker-set{font-size:12px;color:var(--c-n-888);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.picker-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.picker-num{font-size:11px;color:var(--c-n-aaa);background:var(--c-bg);padding:2px 6px;border-radius:4px}
-.picker-rarity{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#FAEEDA;color:#633806}
-.picker-price{font-size:13px;font-weight:700;color:var(--c-brand-d);margin-left:auto;flex-shrink:0;padding-left:8px}
-.picker-no-price{font-size:11px;color:var(--c-n-bbb);margin-left:auto;flex-shrink:0}
+.picker-name{font-size:17px;font-weight:800;line-height:1.2;margin-bottom:4px;overflow-wrap:anywhere}
+.picker-price{font-size:17px;font-weight:800;flex-shrink:0}
 
-/* ── Duplicate warning ── */
-.dup-warn{background:#FFF4E0;border:0.5px solid var(--c-gold);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:#7A4800;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
-.dup-warn i{flex-shrink:0;margin-top:1px;color:#D97706}
-
-/* ── Result card ── */
-#scanResult{display:none}
-.result-card{background:var(--c-surface);border-radius:18px;box-shadow:0 4px 0 var(--c-edge);padding:16px}
-.result-header{display:flex;gap:12px;margin-bottom:12px}
-.card-img{width:110px;height:154px;border-radius:6px;object-fit:cover;border:0.5px solid var(--c-border);flex-shrink:0}
-.card-img-ph{width:110px;height:154px;border-radius:6px;background:var(--c-ph);border:0.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--c-n-aaa);flex-shrink:0}
-.result-info{flex:1;min-width:0}
-.result-name{font-size:20px;font-weight:900;color:var(--c-text);margin-bottom:2px}
-.result-num{font-size:12px;color:var(--c-n-aaa);font-weight:400}
-.result-set{font-size:12px;color:var(--c-n-888);margin-bottom:2px;display:flex;align-items:center;gap:4px}
-.result-release{font-size:11px;color:var(--c-n-aaa);margin-bottom:8px;display:flex;align-items:center;gap:4px}
-.rarity-pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:#FAEEDA;color:#633806}
-.price-block{background:var(--c-bg);border-radius:8px;padding:10px 12px;margin:10px 0}
-.price-block-title{font-size:11px;color:var(--c-n-888);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;display:flex;align-items:center;gap:4px}
-.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.price-item{background:var(--c-surface);border-radius:6px;padding:8px 10px;border:0.5px solid var(--c-border)}
-.price-item-label{font-size:11px;color:var(--c-n-aaa);margin-bottom:2px}
-.price-item-val{font-size:15px;font-weight:700;color:var(--c-brand-d)}
-.price-item-val.muted{color:var(--c-n-bbb);font-size:13px;font-weight:400}
-.price-updated{font-size:10px;color:var(--c-n-bbb);margin-top:6px;text-align:right}
-.price-summary{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:0.5px solid var(--c-track);margin-top:4px}
-.price-summary-val{font-size:20px;font-weight:700;color:var(--c-brand-d)}
-.price-summary-na{font-size:14px;color:var(--c-n-aaa)}
-.result-btns{display:flex;gap:8px;margin-top:12px}
-.btn-add{flex:1;padding:12px;background:var(--c-brand);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.btn-wrong{padding:12px 14px;background:var(--c-surface);color:var(--c-n-555);border:1px solid var(--c-bd2);border-radius:14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.btn-result-secondary{width:100%;margin-top:8px;padding:11px;background:transparent;color:var(--c-n-888);border:none;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:5px}
-.btn-result-secondary:active{background:var(--c-bg)}
+.result{text-align:center}
+.result .sheet-title{padding:0}
+.result .note{text-align:left}
+.card-img,.card-img-ph{height:min(252px,28vh);aspect-ratio:5/7;margin:4px auto 14px;border-radius:10px}
+.card-img{display:block;object-fit:cover;box-shadow:0 6px 16px rgba(5,10,40,0.3)}
+.card-img-ph{display:flex;align-items:center;justify-content:center;background:var(--c-ph);font-size:40px;color:var(--c-n-ccc)}
+.result-price{margin-top:12px;font-size:26px;font-weight:900;line-height:1.2;color:var(--c-brand-d)}
+.result-price.none{font-size:17px;color:var(--c-n-888)}
 
 /* ── Manual search ── */
-.manual-section{padding:0 14px 14px;display:flex;gap:8px}
-.manual-input{flex:1;min-width:0;padding:12px 14px;font-size:16px;border:0.5px solid var(--c-bd2);border-radius:8px;background:var(--c-surface);color:var(--c-text);outline:none;-webkit-appearance:none;font-family:inherit}
-.manual-input:focus{border-color:var(--c-brand);box-shadow:0 0 0 2px rgba(36,87,255,0.2)}
-.btn-search{padding:12px 14px;background:var(--c-mint);color:var(--c-brand-dd);border:0.5px solid var(--c-mint-bd);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;min-width:48px;display:flex;align-items:center;justify-content:center}
-.btn-search:disabled{opacity:0.5;cursor:not-allowed}
+.manual-section{position:relative}
+.manual-input{padding-right:56px}
+.btn-search{position:absolute;top:0;right:0;width:52px;height:100%;border:none;background:none;color:var(--c-brand-d);display:flex;align-items:center;justify-content:center;font-size:23px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 /* ── Collection ── */
 #tab-cards,#tab-albums{padding:14px 14px 0}
@@ -484,17 +423,16 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .card-box details{margin-bottom:-8px;line-height:1.7}
 .card-box summary{line-height:44px;font-weight:700;color:var(--c-n-666);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .card-box details>:last-child{padding-bottom:8px}
-.btn-close-modal{padding:11px;background:var(--c-surface);color:var(--c-n-888);border:0.5px solid var(--c-bd2);border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%;text-align:center}
 
 /* ── Undo toast ── */
-#undoBar{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111A36;color:#fff;width:max-content;padding:8px 16px;border-radius:var(--r-m);font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;pointer-events:none;opacity:0;transition:opacity 0.2s;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
+#undoBar{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111A36;color:#fff;padding:11px 16px;border-radius:var(--r-m);font-size:15px;font-weight:700;line-height:1.3;pointer-events:none;opacity:0;transition:opacity 0.2s;width:max-content;z-index:9999;display:flex;align-items:center;gap:12px;max-width:90vw}
 #undoBar.show{opacity:1}
 /* Only the button is tappable: the (invisible) bar sits right over the shutter */
 #undoBar.show button{pointer-events:auto}
-#undoBar button{flex-shrink:0;min-height:44px;margin-right:-8px;background:rgba(255,255,255,0.18);border:none;color:#fff;font-size:15px;font-weight:800;padding:8px 14px;border-radius:11px;cursor:pointer;font-family:inherit}
-
-.error-msg{background:#FCEBEB;border-radius:8px;padding:10px 12px;font-size:13px;color:#7A1515;margin-bottom:10px;display:flex;align-items:flex-start;gap:6px;line-height:1.5}
-.error-msg i{flex-shrink:0;margin-top:1px}
+#undoBar button{min-height:44px;margin:-4px -8px -4px 0;padding:0 14px;border:none;border-radius:10px;background:rgba(255,255,255,0.16);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+#installHint{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100vw - 28px),452px);z-index:90;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border:1px solid var(--c-bd2);font-size:15px;font-weight:600;line-height:1.35}
+#installHint span{flex:1}
+#installHint button{width:44px;height:44px;flex-shrink:0;border:none;background:none;color:var(--c-n-888);font-size:20px;cursor:pointer}
 
 /* Set progress */
 .set-progress-grid{display:grid;gap:14px;margin-top:14px}
@@ -538,21 +476,16 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .wish-info strong{display:block;font-size:17px;font-weight:800;color:var(--c-text)}
 .wish-row button{width:44px;height:44px;border:none;background:none;color:var(--c-n-888);font-size:20px;cursor:pointer;flex-shrink:0}
 /* Weekly challenge */
-.challenge-section{padding:14px 14px 0}
-.challenge-card{background:linear-gradient(135deg,#D9361E,#C21F63);border-radius:20px;padding:16px;color:#fff;box-shadow:0 5px 0 #8A1546}
-.challenge-card.done{background:linear-gradient(135deg,#12804F,#0B6B5B);box-shadow:0 5px 0 #084A3F}
-.challenge-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.challenge-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:flex;align-items:center;gap:5px;opacity:0.95}
-.challenge-counter{font-size:11px;font-weight:700;background:rgba(255,255,255,0.2);padding:3px 9px;border-radius:999px}
-.challenge-body{display:flex;align-items:center;gap:13px}
+.challenge-card{display:flex;align-items:center;gap:12px}
 .challenge-icon{font-size:36px;width:64px;height:64px;border-radius:var(--r-m);transform:rotate(-5deg);background:var(--c-yellow);color:var(--c-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .challenge-info{flex:1;min-width:0}
 .challenge-title{font-size:22px;font-weight:900;line-height:1.15;margin-bottom:2px}
 .challenge-desc{font-size:13px;line-height:1.4;opacity:0.92;margin-bottom:7px}
-.ch-status{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px}
-.ch-status.open{background:rgba(255,255,255,0.18)}
-.ch-status.done{background:var(--c-surface);color:var(--c-brand-d)}
-.challenge-foot{font-size:11px;opacity:0.85;margin-top:11px;text-align:center;border-top:1px solid rgba(255,255,255,0.2);padding-top:9px}
+.challenge-card .challenge-icon{width:52px;height:52px;font-size:30px;border-radius:var(--r-m);transform:none}
+.challenge-card .challenge-title{font-size:17px}
+.challenge-card .challenge-desc{margin:0;font-size:15px;opacity:1}
+.challenge-card .hint{display:flex;align-items:center;gap:4px;margin-top:4px}
+.challenge-card.done .challenge-icon{background:#2F9E5B;color:#fff}
 /* The one coloured banner: the duel on the play page, the arena in its menu */
 .quiz-banner{display:flex;align-items:center;gap:13px;width:calc(100% - 28px);margin:16px 14px 0;padding:16px;background:linear-gradient(135deg,#D91E4A,#F2701C);border:none;border-radius:var(--r-l);box-shadow:0 5px 0 #8E1230;color:#fff;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .quiz-banner:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,0.5)}
@@ -581,7 +514,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .quiz-end .ti{font-size:72px}
 .quiz-end strong{font-size:26px;font-weight:900;color:var(--c-text)}
 #quizFoot{min-height:54px;margin-top:16px;text-align:center}
-.quiz-go{width:100%;min-height:50px}
+
 /* Card duel: phone lies between two players, so the top half is turned around */
 .duel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:14px}
 .duel-pick{position:relative;padding:0;border:none;border-radius:8px;background:var(--c-ph);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -793,8 +726,7 @@ label.sec-title{display:block}
    and gold look the same in both modes, only rot has a dark variant. ── */
 :root:not([data-look=blau]) .coll-card:not(.holo){border-color:transparent;background:linear-gradient(var(--c-surface),var(--c-surface)) padding-box,var(--frame) border-box}
 :root[data-look=rot]{--c-brand:#D91E2E;--c-brand-d:#B5121F;--c-brand-dd:#7E0A14;--c-on-brand-2:#FFE3E3;--c-bg:#F3F3F5;--c-surface-2:#FAFAFB;--c-ph:#E8E8EC;--c-track:#E1E1E6;--c-border:#DCDCE2;--c-bd2:#CFCFD6;--c-edge:#C4C4CC;--c-mint:#FFE6E6;--c-mint-bd:#F5B5B8;--c-brand-tint:#FFF1F1;--c-press:#17171B;--c-text:#17171B;--c-ink:#17171B;--c-yellow:#fff;--c-yellow-d:#B9B9C2;--c-n-888:#62626E;--c-n-aaa:#6E6E7A;--c-n-666:#4D4D58;--frame:linear-gradient(135deg,#17171B 50%,#D91E2E 50%)}
-[data-look=rot] .stats-row{background:linear-gradient(var(--c-brand) 0 58%,#17171B 58% calc(58% + 10px),transparent 0);border-radius:0;padding-bottom:10px}
-[data-look=rot] .stat-card{border:4px solid #17171B;box-shadow:none}
+[data-look=rot] .challenge-card:not(.done) .challenge-icon{background:#D91E2E;color:#fff}
 [data-look=rot] .coll-badge-new{background:#D91E2E;color:#fff}
 [data-look=rot] .quiz-banner{background:linear-gradient(135deg,#45454F,#17171B);box-shadow:0 5px 0 #8E0F1B}
 [data-look=rot] :is(.ach-bar-fill,.set-bar-fill){background:#D91E2E}
@@ -804,26 +736,19 @@ label.sec-title{display:block}
 [data-look=neon] .app{background:linear-gradient(rgba(45,240,255,0.05) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,rgba(45,240,255,0.05) 1px,transparent 1px) 0 0/28px 100%,var(--c-bg)}
 [data-look=neon] .topbar{border-bottom:2px solid #2DF0FF;box-shadow:0 0 18px rgba(45,240,255,0.45)}
 [data-look=neon] .topbar-title{color:#2DF0FF;text-shadow:0 0 14px rgba(45,240,255,0.7)}
-[data-look=neon] .stats-row{background:none;padding-top:16px;padding-bottom:4px}
-[data-look=neon] .stat-card{border:1.5px solid #2DF0FF;box-shadow:inset 0 0 18px rgba(45,240,255,0.14)}
-[data-look=neon] :is(.set-card,.next-ach,.level-card,.partner){border:1.5px solid #3A3A58}
-[data-look=neon] :is(.challenge-card,.challenge-card.done){background:#0C1F1A;border:2px solid #3DFF9A;box-shadow:0 0 18px rgba(61,255,154,0.35)}
-[data-look=neon] .challenge-card .challenge-icon{background:none;border:2px solid #3DFF9A;color:#3DFF9A}
+[data-look=neon] :is(.set-card,.next-ach,.panel,.partner,.onboarding){border:1.5px solid #3A3A58}
 [data-look=neon] .quiz-banner{background:#150C2A;border:2px solid #9B5CFF;box-shadow:0 0 18px rgba(155,92,255,0.45)}
 [data-look=neon] .quiz-banner .challenge-icon{background:none;border:2px solid #B98CFF;color:#B98CFF}
 [data-look=neon] :is(.ach-bar-fill,.set-bar-fill){background:linear-gradient(90deg,#FF2E93,#2DF0FF)}
 
 :root[data-look=pixel]{color-scheme:light;--c-brand:#2F3E6E;--c-brand-d:#2B5F3A;--c-brand-dd:#1F3F2A;--c-on-brand-2:#C8D3F2;--c-bg:#CFE3B4;--c-surface:#F7F8E8;--c-surface-2:#EEF2D8;--c-ph:#DCE6BE;--c-track:#C3D3A0;--c-border:#23291C;--c-bd2:#23291C;--c-edge:rgba(35,41,28,0.35);--c-mint:#DDEBBE;--c-mint-bd:#23291C;--c-brand-tint:#EEF2D8;--c-press:#23291C;--c-text:#23291C;--c-ink:#23291C;--c-yellow:#FFC93C;--c-yellow-d:#8A6410;--c-gold-tint:#FFF6D2;--c-n-444:#23291C;--c-n-555:#333A2A;--c-n-666:#3E4733;--c-n-888:#4C5640;--c-n-999:#4C5640;--c-n-aaa:#566048;--c-n-bbb:#66724F;--c-n-ccc:#8A9870;--frame:linear-gradient(#23291C,#23291C)}
 [data-look=pixel] *{border-radius:0!important}
-[data-look=pixel] :is(.topbar-title,.section-title,.stat-val,.challenge-title,.level-title,.modal-name,.tcard-name,.ach-pop-title,.coll-price,.coll-badge-new){font-family:ui-monospace,Menlo,monospace;letter-spacing:-0.04em}
+[data-look=pixel] :is(.topbar-title,.stat-val,.challenge-title,.level-title,.modal-name,.tcard-name,.ach-pop-title,.coll-price,.coll-badge-new){font-family:ui-monospace,Menlo,monospace;letter-spacing:-0.04em}
 [data-look=pixel] .ball-ring{border-radius:50%!important}
 [data-look=pixel] .topbar{border-bottom:4px solid #23291C}
 [data-look=pixel] .tabbar{border-top-width:4px}
-[data-look=pixel] .stats-row{background:repeating-linear-gradient(90deg,#8DBB5A 0 16px,#7FAE4E 16px 32px);border-bottom:4px solid #23291C;padding:16px 14px}
-[data-look=pixel] :is(.stat-card,.set-card,.next-ach,.level-card,.partner,.challenge-card,.quiz-banner,.modal,.ach-pop-inner){border:4px solid #23291C;box-shadow:4px 4px 0 rgba(35,41,28,0.35)}
+[data-look=pixel] :is(.panel,.set-card,.next-ach,.partner,.onboarding,.quiz-banner,.modal,.ach-pop-inner){border:4px solid #23291C;box-shadow:4px 4px 0 rgba(35,41,28,0.35)}
 [data-look=pixel] :is(.challenge-icon,.coll-badge-new){transform:none}
-[data-look=pixel] .challenge-card{background:#C8402F}
-[data-look=pixel] .challenge-card.done{background:#2F7D4A}
 [data-look=pixel] .quiz-banner{background:#4A3F8F}
 [data-look=pixel] .challenge-icon{border:3px solid #23291C}
 [data-look=pixel] .coll-card{box-shadow:4px 4px 0 rgba(35,41,28,0.35)}
@@ -835,16 +760,13 @@ label.sec-title{display:block}
 [data-look=gold] .topbar-title{color:#FFCB45}
 [data-look=rot] .scan-trigger{background:#D91E2E;color:#fff;box-shadow:0 4px 0 #8E0F1B}
 [data-look=neon] .scan-trigger{background:#1A0A18;border-color:#FF2E93;color:#fff;box-shadow:0 0 18px rgba(255,46,147,0.6)}
-[data-look=gold] .stat-card{border:2px solid #FFCB45}
-[data-look=gold] :is(.set-card,.next-ach,.level-card,.partner){border:1.5px solid #A87400}
+[data-look=gold] :is(.set-card,.next-ach,.panel,.partner,.onboarding){border:1.5px solid #A87400}
 [data-look=gold] .quiz-banner{background:linear-gradient(135deg,#7A2FA6,#4B1C78);box-shadow:0 5px 0 #170520}
 [data-look=gold] :is(.ach-bar-fill,.set-bar-fill){background:linear-gradient(90deg,#F0A800,#FFE27A)}
 /* Their --c-brand is almost black, so filled controls use the bright accent instead */
-:is([data-look=neon],[data-look=gold]) :is(.btn:not(.quiet,.plain),.btn-add,.btn-confirm,.onboarding-cta,.switch.on,.filter-count-badge,.ob-num){background:var(--c-brand-d);color:var(--c-ink)}
-:is([data-look=neon],[data-look=gold]) .cam-auto-toggle.on{color:var(--c-ink)}
+:is([data-look=neon],[data-look=gold]) :is(.btn:not(.quiet,.plain),.switch.on,.filter-count-badge){background:var(--c-brand-d);color:var(--c-ink)}
 @media (prefers-color-scheme:dark){
 :root[data-look=rot]{--c-brand:#B81624;--c-brand-d:#FF8E95;--c-brand-dd:#FFC2C5;--c-bg:#0E0E11;--c-surface:#1E1E24;--c-surface-2:#26262E;--c-ph:#2D2D36;--c-track:#34343F;--c-border:#33333D;--c-bd2:#494956;--c-edge:#000;--c-mint:#3A1A1E;--c-mint-bd:#8A3038;--c-brand-tint:#2C1619;--c-text:#F5F5F8;--c-gold-tint:#3A3218;--c-n-444:#E2E2E8;--c-n-555:#D4D4DC;--c-n-666:#C4C4CE;--c-n-888:#ABABB8;--c-n-999:#A2A2B0;--c-n-aaa:#9898A6;--c-n-bbb:#8A8A98;--c-n-ccc:#666673;--frame:linear-gradient(135deg,#6B6B78 50%,#D91E2E 50%)}
-[data-look=rot] .cam-auto-toggle.on{color:#7E0A14}
 }
 
 </style>
@@ -868,32 +790,16 @@ label.sec-title{display:block}
   </header>
 
   <main class="tab" id="tab-home">
-  <section class="stats-row" aria-label="Sammlungsstatistiken">
-    <div class="stat-card">
-      <div class="stat-label"><i class="ti ti-cards" aria-hidden="true"></i> <span data-i18n="stats.cards">Karten</span></div>
-      <div class="stat-val" id="cardCount" aria-live="polite">0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label"><i class="ti ti-coins" aria-hidden="true"></i> <span data-i18n="stats.total">Gesamtwert</span></div>
-      <div class="stat-val green" id="totalVal" aria-live="polite">€0.00</div>
-    </div>
-  </section>
-
   <button class="partner" id="partner" onclick="tapPartner()" style="display:none"></button>
-
-  <button class="level-card" id="levelCard" onclick="openLevelInfo()" style="display:none"></button>
 
   <!-- First-run onboarding — shown once while the collection is empty -->
   <section class="onboarding" id="onboardingCard" aria-label="Erste Schritte" style="display:none">
-    <button class="onboarding-close" onclick="dismissOnboarding()" aria-label="Hinweis schließen"><i class="ti ti-x" aria-hidden="true"></i></button>
-    <div class="onboarding-title"><i class="ti ti-confetti" aria-hidden="true"></i> <span data-i18n="ob.title">Willkommen bei PokéVault!</span></div>
-    <p class="onboarding-lead" data-i18n="ob.lead">So fügst du deine erste Karte hinzu:</p>
-    <ol class="onboarding-steps">
-      <li><span class="ob-num"><i class="ti ti-camera" aria-hidden="true"></i></span> <span data-i18n-html="ob.step1"><strong>Karte scannen</strong> — Kamera öffnen, Karte in den Rahmen halten, sie löst von selbst aus.</span></li>
-      <li><span class="ob-num"><i class="ti ti-search" aria-hidden="true"></i></span> <span data-i18n-html="ob.step2"><strong>Oder Namen eintippen</strong> — die Suche funktioniert sofort, ganz <strong>ohne API-Key</strong>.</span></li>
-      <li><span class="ob-num"><i class="ti ti-trophy" aria-hidden="true"></i></span> <span data-i18n-html="ob.step3">Weitersammeln — <strong>Erfolge & Wochen-Challenges</strong> schalten sich frei.</span></li>
+    <button class="onboarding-close" onclick="dismissOnboarding()" data-i18n-aria="set.close" aria-label="Schließen"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <h2 class="sheet-title" data-i18n="ob.title">Hol dir deine erste Karte!</h2>
+    <ol>
+      <li><span class="ob-num cam"><i class="ti ti-camera" aria-hidden="true"></i></span> <span data-i18n="ob.step1">Tippe unten auf die Kamera</span></li>
+      <li><span class="ob-num"><i class="ti ti-search" aria-hidden="true"></i></span> <span data-i18n="ob.step2">Oder such sie mit ihrem Namen</span></li>
     </ol>
-    <button class="onboarding-cta" onclick="dismissOnboarding()"><i class="ti ti-arrow-down" aria-hidden="true"></i> <span data-i18n="ob.cta">Los geht's!</span></button>
   </section>
 
   <!-- Scan -->
@@ -961,7 +867,6 @@ label.sec-title{display:block}
     <div id="processingMsg" role="status" aria-live="polite">
       <i class="spin ti ti-loader-2" aria-hidden="true"></i>
       <p id="processingText" data-i18n="proc.wait">Bitte warten…</p>
-      <p class="sub" id="processingStep"></p>
     </div>
 
     <div id="confirmStep" aria-live="polite"></div>
@@ -971,23 +876,37 @@ label.sec-title{display:block}
 
   <!-- Manual search -->
   <div class="manual-section" role="search">
-    <label for="manualInput" style="display:none">Kartenname suchen</label>
     <input
       type="search"
       id="manualInput"
-      class="manual-input"
-      placeholder="Kartenname suchen, z.B. Mewtu…" data-i18n-ph="search.placeholder"
+      class="field manual-input"
+      placeholder="Neue Karte suchen, z.B. Mewtu" data-i18n-ph="search.placeholder"
       autocomplete="off"
       onkeydown="if(event.key==='Enter')manualSearch()"
       aria-label="Pokémon-Kartenname eingeben"
     />
-    <button class="btn-search" id="manualBtn" onclick="manualSearch()" aria-label="Suchen">
+    <button class="btn-search" id="manualBtn" onclick="manualSearch()" data-i18n-aria="conf.search" aria-label="Suchen">
       <i class="ti ti-search" aria-hidden="true"></i>
     </button>
   </div>
 
+  <!-- Trainer: level + stats, hidden while the collection is empty -->
+  <section class="panel" id="trainerPanel" aria-label="Sammlungsstatistiken" style="display:none">
+    <button class="level-card" id="levelCard" onclick="openLevelInfo()"></button>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="cardCount" aria-live="polite">0</div>
+        <div class="hint" data-i18n="stats.cards">Karten</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="totalVal" aria-live="polite">€0.00</div>
+        <div class="hint" data-i18n="stats.total">Gesamtwert</div>
+      </div>
+    </div>
+  </section>
+
   <!-- Weekly challenge — a fresh little quest each week -->
-  <section class="challenge-section" id="weeklyChallenge" aria-label="Challenge der Woche" style="display:none"></section>
+  <section id="weeklyChallenge" aria-label="Challenge der Woche" style="display:none"></section>
   </main>
 
   <main class="tab" id="tab-albums">
@@ -1117,7 +1036,7 @@ label.sec-title{display:block}
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v48';
+const APP_VERSION = 'v49';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1198,24 +1117,21 @@ const STRINGS = {
     'topbar.subDefault': 'Deine Karten-Sammlung',
     'stats.cards': 'Karten', 'stats.total': 'Gesamtwert',
     'tab.home': 'Start', 'tab.cards': 'Sammlung', 'tab.albums': 'Alben', 'tab.play': 'Spielen', 'section.achievements': 'Erfolge',
-    'scan.title': 'Karte scannen', 'scan.sub': 'Karte in den Rahmen halten, sie löst von selbst aus',
-    'search.placeholder': 'Kartenname suchen, z.B. Mewtu…',
+    'scan.title': 'Karte scannen', 
+    'search.placeholder': 'Neue Karte suchen, z.B. Mewtu',
     'coll.searchPlaceholder': 'Karte oder Set suchen', 'coll.filter': 'Filter', 'coll.sort': 'Sortieren', 'coll.noSet': 'Ohne Set',
     'view.title': 'Ansicht', 'view.grid': 'Kacheln', 'view.list': 'Liste', 'view.sets': 'Nach Sets',
     'filter.rarity': 'Seltenheit', 'filter.value': 'Wert', 'filter.all': 'Alle', 'filter.under1': 'Unter €1', 'filter.1to5': '€1 bis €5', 'filter.over5': 'Über €5', 'filter.over20': 'Über €20', 'filter.reset': 'Filter zurücksetzen',
-    'coll.cardsSuffix': 'Karten', 'coll.new': 'NEU',
+    'coll.cardsSuffix': 'Karten', 'coll.card1': 'Karte', 'tab.album1': 'Album', 'coll.new': 'NEU',
     'sort.newest': 'Neueste zuerst', 'sort.priceDesc': 'Teuerste zuerst', 'sort.priceAsc': 'Billigste zuerst',
     'sort.name': 'Name A bis Z', 'sort.release': 'Neueste Sets',
     'empty.none': 'Noch keine Karten', 'empty.albums': 'Noch keine Alben', 'empty.scanFirst': 'Tippe unten auf die Kamera und scanne deine erste Karte!',
     'empty.noFilter': 'Keine Karten gefunden',
-    'ob.title': 'Willkommen bei PokéVault!', 'ob.lead': 'So fügst du deine erste Karte hinzu:',
-    'ob.step1': '<strong>Karte scannen</strong> — Kamera öffnen, Karte in den Rahmen halten, sie löst von selbst aus.',
-    'ob.step2': '<strong>Oder Namen eintippen</strong> — die Suche funktioniert sofort, ganz <strong>ohne API-Key</strong>.',
-    'ob.step3': 'Weitersammeln — <strong>Erfolge & Wochen-Challenges</strong> schalten sich frei.',
-    'ob.cta': "Los geht's!",
+    'ob.title': 'Hol dir deine erste Karte!', 
+    'ob.step1': 'Tippe unten auf die Kamera',
+    'ob.step2': 'Oder such sie mit ihrem Namen',
     'set.parents': 'Für Eltern', 'play.empty': 'Hier wird gespielt', 'play.emptySub': 'Scanne 3 Karten, dann geht dein erstes Duell los!', 'set.change': 'Ändern', 'set.apiEdit': 'Neuen Key einfügen. Leer speichern löscht den Key.', 'ach.open': 'Noch offen', 'tc.title': 'Trainer-Karte',
     'set.title': 'Einstellungen', 'set.lang': 'Sprache',
-    
     'set.namePh': 'z.B. Lukas',
     'set.apiTitle': 'API-Key für die Kamera',
     'set.apiSub': 'Damit erkennt die Kamera Karten. Den Key gibt es auf console.anthropic.com, er braucht Guthaben und bleibt auf diesem Gerät. Suchen geht auch ohne.',
@@ -1226,9 +1142,8 @@ const STRINGS = {
     'ach.unlockedLabel': 'Erfolg freigeschaltet!', 'ach.next': 'Nächster Erfolg',
     'ach.unlocked': 'Freigeschaltet',
     'ach.secretTitle': 'Versteckter Erfolg', 'ach.secretDesc': 'Finde selbst heraus, wie du ihn schaffst!',
-    'ch.eyebrow': 'Challenge der Woche', 'ch.week': 'Woche {n}', 'ch.done': 'Geschafft!',
-    'ch.open': 'Scanne eine passende Karte!', 'ch.footOne': 'Noch 1 Tag · neue Challenge am Montag',
-    'ch.footMany': 'Noch {n} Tage · neue Challenge am Montag',
+    'ch.eyebrow': 'Wochen-Challenge', 'ch.done': 'Geschafft!',
+    'ch.leftOne': 'Noch 1 Tag', 'ch.left': 'Noch {n} Tage',
     'ch.celebrate': 'Challenge gemeistert!', 'ch.celebrateDesc': 'Super gemacht! 🎉',
     'set.complete': 'Komplett!', 'set.count': '{n} von {total} Karten',
     'set.loading': 'Lade Album…', 'set.loadErr': 'Konnte die Kartenliste nicht laden.',
@@ -1238,23 +1153,23 @@ const STRINGS = {
     'wish.title': 'Wunschliste', 'wish.of': 'Wunschliste von {name}', 'wish.added': '{name} ist auf der Wunschliste!', 'wish.removed': '{name} ist nicht mehr auf der Wunschliste',
     'wish.none': 'Noch keine Wünsche', 'wish.empty': 'Öffne ein Album und tippe auf eine Schattenkarte.',
     'wish.share': 'Liste verschicken', 'wish.copied': 'Liste kopiert!', 'wish.remove': '{name} von der Wunschliste nehmen', 'wish.no': 'Nr. {n}',
-    'pick.title': 'Edition wählen', 'pick.countMore': '<strong>{n}</strong> von {total} Treffern für „{name}"',
-    'pick.count': '<strong>{n}</strong> Treffer für „{name}" — tippe auf die richtige Edition:',
+    'pick.title': 'Tippe auf deine Karte', 'pick.countMore': '{n} von {total} Treffern für „{name}“',
+    'pick.count': '{n} Treffer für „{name}“',
     'pick.filterPh': 'Nach Set filtern, z.B. Base, Jungle…', 'pick.noFilter': 'Kein Set passt zum Filter.',
     'pick.loadMore': '{n} weitere laden', 'pick.loading': 'Lädt…', 'pick.noPrice': 'kein Preis', 'common.cancel': 'Abbrechen',
-    'res.dup': 'Diese Karte ist bereits in deiner Sammlung ({name}, {set}).',
-    'res.trend': 'Cardmarket Trend', 'res.noPrice': 'Kein Preis', 'res.add': 'Zur Sammlung',
-    'res.wrongEd': 'Falsche Edition', 'res.skip': 'Überspringen', 'res.anyway': 'Trotzdem',
-    'res.otherEd': 'Andere Edition wählen', 'res.noCm': 'Kein Preis auf Cardmarket gefunden.',
-    'price.cmTitle': 'Cardmarket (EUR)', 'price.tpTitle': 'TCGplayer (USD)',
+    'res.dup': 'Diese Karte hast du schon!',
+    'res.noPrice': 'Kein Preis', 'res.add': 'Zur Sammlung',
+    'res.skip': 'Überspringen', 'res.anyway': 'Trotzdem hinzufügen',
+    'res.otherEd': 'Andere Edition', 
+    
     'price.trend': 'Trend', 'price.avg7': 'Ø 7 Tage', 'price.avg30': 'Ø 30 Tage', 'price.avgNow': 'Aktueller Ø',
     'price.updated': 'Stand: {d}', 'price.market': 'Market', 'price.low': 'Low',
     'modal.value': 'Wert', 'modal.more': 'Mehr zur Karte', 'modal.serie': 'Serie', 'modal.release': 'Erschienen', 'modal.changeEd': 'Andere Edition wählen', 'modal.remove': 'Karte entfernen',
-    'conf.title': 'Welche Karte ist das?', 'conf.hintFix': 'Name oder Nummer korrigieren falls nötig, dann suchen:',
-    'conf.hintNew': 'Gib den Namen ein, der oben auf der Karte steht:',
-    'conf.nameLabel': 'Kartenname *', 'conf.namePh': 'z.B. Mewtu',
-    'conf.numLabel': 'Kartennummer (optional)', 'conf.numPh': 'z.B. 025/165',
-    'conf.search': 'Suchen', 'conf.notInDb': 'Karte erkannt, aber nicht in der Datenbank. Name/Nummer ggf. korrigieren.',
+    'conf.title': 'Welche Karte ist das?', 'conf.hintFix': 'Stimmt das? Sonst verbessere es.',
+    'conf.hintNew': 'Der Name steht oben auf der Karte.',
+    'conf.nameLabel': 'Name', 'conf.namePh': 'z.B. Mewtu',
+    'conf.numLabel': 'Nummer (muss nicht sein)', 'conf.numPh': 'z.B. 025/165',
+    'conf.search': 'Suchen', 'conf.notInDb': 'Diese Karte finde ich nicht. Stimmen Name und Nummer?',
     'conf.noPoke': 'Keine Karte erkannt. Scanne sie nochmal oder gib den Namen ein.', 'conf.retry': 'Nochmal scannen',
     'conf.noKey': 'Damit Karten von selbst erkannt werden, fehlt in den Einstellungen noch der API-Key. Mit dem Namen klappt es auch so.',
     'say.throw': '{who} wirft den Ball!', 'say.throwYou': 'Du wirfst den Ball!', 'say.wait': 'Der Ball wackelt … gleich wissen wir mehr!',
@@ -1263,14 +1178,15 @@ const STRINGS = {
     'evo.done': 'Aus {a} ist {b} geworden!', 'evo.all': 'Wow! Aus {a} ist {b} geworden! Die Entwicklung ist komplett!',
     'say.xp': '+{n} XP', 'say.added': 'Gefangen! {name} ist jetzt in deiner Sammlung!',
     'proc.wait': 'Bitte warten…',
-    'proc.searchAll': 'Suche alle Editionen…', 'proc.searchDb': 'Durchsuche TCGdex-Datenbank',
+    'proc.searchAll': 'Suche alle Editionen…', 
     'cam.start': 'Kamera startet…', 'cam.ready': 'Scharf, jetzt auslösen!', 'cam.hold': 'Ruhig halten…',
     'cam.align': 'Karte ausrichten…', 'cam.blurry': 'Suche Karte…',
     'cam.autoIn': 'Auto-Scan in {n}…', 'cam.autoNow': 'Auto-Scan…', 'cam.hint': 'Karte in den Rahmen halten. Unscharf? Etwas weiter weg!', 'cam.autoOn': 'Auto', 'cam.autoOff': 'Auto aus',
     'scan.btn': 'Scannen', 'cap.removed': '„{name}" entfernt', 'cap.restored': 'Wiederhergestellt!',
+    'install.hint': 'Als App: Tippe auf {icon} und dann „Zum Home-Bildschirm“.',
     'undo.removed': 'Karte entfernt', 'undo.undo': 'Rückgängig',
     'toast.first': '🎉 Deine erste Karte!', 'toast.ten': '🏅 Schon 10 Karten!',
-    'toast.25': '🌟 25 Karten — stark!', 'toast.50': '🏆 50 Karten gesammelt!', 'toast.milestone': '🎊 {n} Karten!',
+    'toast.25': '🌟 25 Karten, stark!', 'toast.50': '🏆 50 Karten gesammelt!', 'toast.milestone': '🎊 {n} Karten!',
     'toast.backupSaved': 'Backup gespeichert!', 'toast.collEmpty': 'Sammlung ist leer',
     'toast.imported': '{n} Karten importiert!', 'toast.allPresent': 'Alle Karten bereits vorhanden',
     'toast.backupReadErr': 'Backup konnte nicht gelesen werden', 'toast.edUpdated': 'Edition aktualisiert!',
@@ -1280,14 +1196,14 @@ const STRINGS = {
     'err.noEditions': 'Keine Editionen für „{name}" gefunden. Anderen Namen versuchen?',
     'err.noHits': 'Keine Treffer für „{name}". Anderen Namen oder Schreibweise versuchen.',
     'err.searchFail': 'Suche fehlgeschlagen. Bitte versuche es erneut.',
-    'err.saveFull': 'Speichern fehlgeschlagen — Speicher voll?', 'err.badFormat': 'Ungültiges Format',
-    'err.offline': 'Keine Verbindung. Prüfe das Internet und versuche es nochmal.',
+    'err.saveFull': 'Speichern fehlgeschlagen. Ist der Speicher voll?', 'err.badFormat': 'Ungültiges Format',
+    'err.title': 'Das hat nicht geklappt', 'err.offline': 'Keine Verbindung. Prüfe das Internet und versuche es nochmal.',
     'err.badJson': 'Ungültige JSON-Antwort', 'err.apiInvalid': 'API-Key ungültig. Bitte unter console.anthropic.com prüfen.',
-    'err.credits': 'Kein Guthaben auf dem Anthropic-Konto. Lade unter console.anthropic.com → Billing Guthaben auf, oder nutze einfach die manuelle Suche unten — die funktioniert kostenlos.',
+    'err.credits': 'Kein Guthaben auf dem Anthropic-Konto. Aufladen: console.anthropic.com, Billing. Mit dem Namen klappt es auch so.',
     'err.recognFail': 'Erkennung fehlgeschlagen. Bitte Name manuell eingeben.',
     'err.camDenied': 'Kamerazugriff verweigert. Bitte in den Browser-Einstellungen erlauben.',
-    'err.camUnavail': 'Kamera nicht verfügbar — bitte manuell suchen.', 'common.back': 'Zurück',
-    'err.emptyImage': 'Leeres Bild — bitte erneut scannen', 'err.tooMany': 'Zu viele Anfragen. Bitte kurz warten und erneut versuchen.',
+    'err.camUnavail': 'Die Kamera geht gerade nicht. Such die Karte mit ihrem Namen.', 'common.back': 'Zurück',
+    'err.emptyImage': 'Leeres Bild. Bitte nochmal scannen.', 'err.tooMany': 'Zu viele Anfragen. Bitte kurz warten und erneut versuchen.',
     'err.reqRejected': 'Anfrage abgelehnt: {detail}', 'err.httpErr': 'Fehler {status}: {detail}'
 
   },
@@ -1340,24 +1256,21 @@ const STRINGS = {
     'topbar.subDefault': 'Your card collection',
     'stats.cards': 'Cards', 'stats.total': 'Total value',
     'tab.home': 'Home', 'tab.cards': 'Cards', 'tab.albums': 'Albums', 'tab.play': 'Play', 'section.achievements': 'Achievements',
-    'scan.title': 'Scan card', 'scan.sub': 'Hold the card in the frame, it captures by itself',
-    'search.placeholder': 'Search card name, e.g. Mewtwo…',
+    'scan.title': 'Scan card', 
+    'search.placeholder': 'Find a new card, e.g. Mewtwo',
     'coll.searchPlaceholder': 'Search card or set', 'coll.filter': 'Filter', 'coll.sort': 'Sort', 'coll.noSet': 'No set',
     'view.title': 'View', 'view.grid': 'Tiles', 'view.list': 'List', 'view.sets': 'By set',
     'filter.rarity': 'Rarity', 'filter.value': 'Value', 'filter.all': 'All', 'filter.under1': 'Under €1', 'filter.1to5': '€1 to €5', 'filter.over5': 'Over €5', 'filter.over20': 'Over €20', 'filter.reset': 'Reset filters',
-    'coll.cardsSuffix': 'cards', 'coll.new': 'NEW',
+    'coll.cardsSuffix': 'cards', 'coll.card1': 'card', 'tab.album1': 'album', 'coll.new': 'NEW',
     'sort.newest': 'Newest first', 'sort.priceDesc': 'Highest value', 'sort.priceAsc': 'Lowest value',
     'sort.name': 'Name A to Z', 'sort.release': 'Newest sets',
     'empty.none': 'No cards yet', 'empty.albums': 'No albums yet', 'empty.scanFirst': 'Tap the camera below and scan your first card!',
     'empty.noFilter': 'No cards found',
-    'ob.title': 'Welcome to PokéVault!', 'ob.lead': 'How to add your first card:',
-    'ob.step1': '<strong>Scan a card</strong> — open the camera, hold the card in the frame, it captures by itself.',
-    'ob.step2': '<strong>Or type a name</strong> — search works right away, completely <strong>without an API key</strong>.',
-    'ob.step3': 'Keep collecting — <strong>achievements & weekly challenges</strong> unlock as you go.',
-    'ob.cta': "Let's go!",
+    'ob.title': 'Get your first card!', 
+    'ob.step1': 'Tap the camera button below',
+    'ob.step2': 'Or search for it by name',
     'set.parents': 'For parents', 'play.empty': 'Time to play', 'play.emptySub': 'Scan 3 cards to start your first duel!', 'set.change': 'Change', 'set.apiEdit': 'Paste a new key. Saving it empty deletes the key.', 'ach.open': 'Not yet', 'tc.title': 'Trainer card',
     'set.title': 'Settings', 'set.lang': 'Language',
-    
     'set.namePh': 'e.g. Lukas',
     'set.apiTitle': 'API key for the camera',
     'set.apiSub': 'Lets the camera recognise cards. Get the key at console.anthropic.com, it needs credit and stays on this device. Search works without it.',
@@ -1368,9 +1281,8 @@ const STRINGS = {
     'ach.unlockedLabel': 'Achievement unlocked!', 'ach.next': 'Next achievement',
     'ach.unlocked': 'Unlocked',
     'ach.secretTitle': 'Hidden achievement', 'ach.secretDesc': 'Find out for yourself how to get it!',
-    'ch.eyebrow': 'Weekly challenge', 'ch.week': 'Week {n}', 'ch.done': 'Done!',
-    'ch.open': 'Scan a matching card!', 'ch.footOne': '1 day left · new challenge on Monday',
-    'ch.footMany': '{n} days left · new challenge on Monday',
+    'ch.eyebrow': 'Weekly challenge', 'ch.done': 'Done!',
+    'ch.leftOne': '1 day left', 'ch.left': '{n} days left',
     'ch.celebrate': 'Challenge complete!', 'ch.celebrateDesc': 'Well done! 🎉',
     'set.complete': 'Complete!', 'set.count': '{n} of {total} cards',
     'set.loading': 'Loading album…', 'set.loadErr': 'Could not load the card list.',
@@ -1380,23 +1292,23 @@ const STRINGS = {
     'wish.title': 'Wishlist', 'wish.of': '{name}: wishlist', 'wish.added': '{name} is on the wishlist!', 'wish.removed': '{name} is off the wishlist',
     'wish.none': 'No wishes yet', 'wish.empty': 'Open an album and tap a shadow card.',
     'wish.share': 'Send list', 'wish.copied': 'List copied!', 'wish.remove': 'Take {name} off the wishlist', 'wish.no': 'No. {n}',
-    'pick.title': 'Pick edition', 'pick.countMore': '<strong>{n}</strong> of {total} matches for “{name}”',
-    'pick.count': '<strong>{n}</strong> matches for “{name}” — tap the right edition:',
+    'pick.title': 'Tap your card', 'pick.countMore': '{n} of {total} matches for “{name}”',
+    'pick.count': '{n} matches for “{name}”',
     'pick.filterPh': 'Filter by set, e.g. Base, Jungle…', 'pick.noFilter': 'No set matches the filter.',
     'pick.loadMore': 'Load {n} more', 'pick.loading': 'Loading…', 'pick.noPrice': 'no price', 'common.cancel': 'Cancel',
-    'res.dup': 'This card is already in your collection ({name}, {set}).',
-    'res.trend': 'Cardmarket trend', 'res.noPrice': 'No price', 'res.add': 'Add to collection',
-    'res.wrongEd': 'Wrong edition', 'res.skip': 'Skip', 'res.anyway': 'Add anyway',
-    'res.otherEd': 'Pick another edition', 'res.noCm': 'No Cardmarket price found.',
-    'price.cmTitle': 'Cardmarket (EUR)', 'price.tpTitle': 'TCGplayer (USD)',
+    'res.dup': 'You already have this card!',
+    'res.noPrice': 'No price', 'res.add': 'Add to collection',
+    'res.skip': 'Skip', 'res.anyway': 'Add anyway',
+    'res.otherEd': 'Other edition', 
+    
     'price.trend': 'Trend', 'price.avg7': 'Avg 7d', 'price.avg30': 'Avg 30d', 'price.avgNow': 'Current avg',
     'price.updated': 'As of: {d}', 'price.market': 'Market', 'price.low': 'Low',
     'modal.value': 'Value', 'modal.more': 'More about this card', 'modal.serie': 'Series', 'modal.release': 'Released', 'modal.changeEd': 'Pick another edition', 'modal.remove': 'Remove card',
-    'conf.title': 'Which card is this?', 'conf.hintFix': 'Correct the name or number if needed, then search:',
-    'conf.hintNew': 'Type the name printed at the top of the card:',
-    'conf.nameLabel': 'Card name *', 'conf.namePh': 'e.g. Mewtwo',
-    'conf.numLabel': 'Card number (optional)', 'conf.numPh': 'e.g. 025/165',
-    'conf.search': 'Search', 'conf.notInDb': 'Card recognised but not in the database. Adjust name/number if needed.',
+    'conf.title': 'Which card is this?', 'conf.hintFix': 'Is this right? If not, fix it.',
+    'conf.hintNew': 'The name is at the top of the card.',
+    'conf.nameLabel': 'Name', 'conf.namePh': 'e.g. Mewtwo',
+    'conf.numLabel': 'Number (optional)', 'conf.numPh': 'e.g. 025/165',
+    'conf.search': 'Search', 'conf.notInDb': 'I cannot find this card. Are the name and number right?',
     'conf.noPoke': 'No card recognised. Scan it again or type the name.', 'conf.retry': 'Scan again',
     'conf.noKey': 'To recognise cards automatically, add an API key in the settings. Typing the name works without it.',
     'say.throw': '{who} throws the ball!', 'say.throwYou': 'You throw the ball!', 'say.wait': 'The ball is shaking … almost there!',
@@ -1405,14 +1317,15 @@ const STRINGS = {
     'evo.done': '{a} turned into {b}!', 'evo.all': 'Wow! {a} turned into {b}! The evolution is complete!',
     'say.xp': '+{n} XP', 'say.added': 'Caught! {name} is now in your collection!',
     'proc.wait': 'Please wait…',
-    'proc.searchAll': 'Searching all editions…', 'proc.searchDb': 'Searching the TCGdex database',
+    'proc.searchAll': 'Searching all editions…', 
     'cam.start': 'Starting camera…', 'cam.ready': 'Sharp, take the photo!', 'cam.hold': 'Hold steady…',
     'cam.align': 'Align the card…', 'cam.blurry': 'Looking for a card…',
     'cam.autoIn': 'Auto-scan in {n}…', 'cam.autoNow': 'Auto-scan…', 'cam.hint': 'Hold the card in the frame. Blurry? Move back a little!', 'cam.autoOn': 'Auto', 'cam.autoOff': 'Auto off',
     'scan.btn': 'Scan', 'cap.removed': '“{name}” removed', 'cap.restored': 'Restored!',
+    'install.hint': 'As an app: tap {icon}, then “Add to Home Screen”.',
     'undo.removed': 'Card removed', 'undo.undo': 'Undo',
     'toast.first': '🎉 Your first card!', 'toast.ten': '🏅 Already 10 cards!',
-    'toast.25': '🌟 25 cards — nice!', 'toast.50': '🏆 50 cards collected!', 'toast.milestone': '🎊 {n} cards!',
+    'toast.25': '🌟 25 cards, nice!', 'toast.50': '🏆 50 cards collected!', 'toast.milestone': '🎊 {n} cards!',
     'toast.backupSaved': 'Backup saved!', 'toast.collEmpty': 'Collection is empty',
     'toast.imported': '{n} cards imported!', 'toast.allPresent': 'All cards already present',
     'toast.backupReadErr': 'Could not read the backup', 'toast.edUpdated': 'Edition updated!',
@@ -1422,14 +1335,14 @@ const STRINGS = {
     'err.noEditions': 'No editions found for “{name}”. Try another name?',
     'err.noHits': 'No matches for “{name}”. Try another name or spelling.',
     'err.searchFail': 'Search failed. Please try again.',
-    'err.saveFull': 'Saving failed — storage full?', 'err.badFormat': 'Invalid format',
-    'err.offline': 'No connection. Check the internet and try again.',
+    'err.saveFull': 'Saving failed. Is the storage full?', 'err.badFormat': 'Invalid format',
+    'err.title': 'That did not work', 'err.offline': 'No connection. Check the internet and try again.',
     'err.badJson': 'Invalid JSON response', 'err.apiInvalid': 'API key invalid. Please check at console.anthropic.com.',
-    'err.credits': 'No credit on the Anthropic account. Top up at console.anthropic.com → Billing, or just use manual search below — it is free.',
+    'err.credits': 'No credit on the Anthropic account. Top up at console.anthropic.com, Billing. Typing the name works without it.',
     'err.recognFail': 'Recognition failed. Please enter the name manually.',
     'err.camDenied': 'Camera access denied. Please allow it in your browser settings.',
-    'err.camUnavail': 'Camera unavailable — please search manually.', 'common.back': 'Back',
-    'err.emptyImage': 'Empty image — please scan again', 'err.tooMany': 'Too many requests. Please wait a moment and try again.',
+    'err.camUnavail': 'The camera is not available. Search for the card by name.', 'common.back': 'Back',
+    'err.emptyImage': 'Empty image. Please scan again.', 'err.tooMany': 'Too many requests. Please wait a moment and try again.',
     'err.reqRejected': 'Request rejected: {detail}', 'err.httpErr': 'Error {status}: {detail}'
 
   }
@@ -1812,11 +1725,17 @@ function showDeleteToast(msg) {
   }, 4000);
 }
 
+function noteHtml(icon, msg, cls = '') {
+  return `<div class="note ${cls}"><i class="ti ti-${icon}" aria-hidden="true"></i><span>${esc(msg)}</span></div>`;
+}
 function showError(msg) {
   // Inline error in scan section
   const el = document.getElementById('scanResult');
-  el.innerHTML = `<div class="error-msg"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>${esc(msg)}</span></div>
-    <button class="btn-secondary" style="width:100%;margin-top:8px" onclick="resetScanUI()">${esc(t('common.back'))}</button>`;
+  el.innerHTML = `<div class="panel">
+    <h2 class="sheet-title">${esc(t('err.title'))}</h2>
+    ${noteHtml('alert-circle', msg, 'err')}
+    <div class="btns"><button class="btn" onclick="resetScanUI()">${esc(t('common.back'))}</button></div>
+  </div>`;
   el.style.display = 'block';
 }
 
@@ -1844,7 +1763,7 @@ function updateStats() {
   const total = collection.reduce((s, c) => s + (c.price || 0), 0);
   document.getElementById('totalVal').textContent = '€' + total.toFixed(2);
   document.getElementById('cardCount').textContent = collection.length;
-  document.getElementById('collCount').textContent = collection.length + ' ' + t('coll.cardsSuffix');
+  document.getElementById('collCount').textContent = collection.length + ' ' + t(collection.length === 1 ? 'coll.card1' : 'coll.cardsSuffix');
   renderLevel(); renderQuizBanner(); renderDuelBanner(); renderAchievements();
   renderPartner();
   updateBackupNote();
@@ -2036,7 +1955,7 @@ function renderSetProgress() {
 
   const setList = Object.values(sets).sort((a, b) => b.owned.size - a.owned.size);
 
-  $('albumCount').textContent = `${setList.length} ${t('tab.albums')}`;
+  $('albumCount').textContent = `${setList.length} ${t(setList.length === 1 ? 'tab.album1' : 'tab.albums')}`;
   $('wishRow').style.display = setList.length || openWishes().length ? '' : 'none';
   wrap.querySelector('.set-progress-grid').innerHTML = setList.map(s => {
     const owned = s.owned.size;
@@ -2591,7 +2510,7 @@ async function changeEdition(uid) {
   if (!c) return;
   editingCollId = uid;
   showTab('home');
-  showProcessing(t('proc.searchAll'), t('proc.searchDb'));
+  showProcessing(t('proc.searchAll'));
   try {
     const result = await searchAllCards(c.name, '');
     hideProcessing();
@@ -2962,9 +2881,8 @@ function resetScanUI() {
   hideProcessing();
 }
 
-function showProcessing(msg, sub) {
+function showProcessing(msg) {
   document.getElementById('processingText').textContent = msg || t('proc.wait');
-  document.getElementById('processingStep').textContent = sub || '';
   document.getElementById('processingMsg').style.display = 'block';
 }
 function hideProcessing() { document.getElementById('processingMsg').style.display = 'none'; }
@@ -3269,50 +3187,36 @@ function showConfirmStep(info, b64) {
     ? `<img src="${previewSrc}" alt="">`
     : '';
 
-  // Special handling: credit-balance message → friendly amber box, not scary red
+  // Credit-balance message → friendly, not scary red
   const isCredits = info._error && info._error.startsWith('CREDITS:');
-  const creditsText = isCredits ? info._error.slice(8) : '';
-
-  // Red error banner (genuine API/recognition failure)
-  const errorHtml = (info._error && !isCredits)
-    ? `<div class="error-msg"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>${esc(info._error)}</span></div>`
-    : '';
-
-  // Amber info banner: credit message OR "recognised but not in DB" hint
-  const creditsHtml = isCredits
-    ? `<div class="dup-warn"><i class="ti ti-wallet" aria-hidden="true"></i><span>${esc(creditsText)}</span></div>`
-    : '';
-  const hintHtml = info._hint && !info._error
-    ? `<div class="dup-warn"><i class="ti ti-info-circle" aria-hidden="true"></i><span>${esc(info._hint)}</span></div>`
-    : '';
+  const note = isCredits ? noteHtml('wallet', info._error.slice(8))
+    : info._error ? noteHtml('alert-circle', info._error, 'err')
+    : info._hint ? noteHtml('info-circle', info._hint) : '';
 
   // This step is always a fallback — either no API key, recognition failed, or uncertain result
   const hintText = info.name ? t('conf.hintFix') : t('conf.hintNew');
 
-  document.getElementById('confirmStep').innerHTML = `<div class="confirm-wrap">
-    <h3><i class="ti ti-pencil" aria-hidden="true" style="font-size:15px"></i> ${esc(t('conf.title'))}</h3>
-    ${errorHtml}${creditsHtml}${hintHtml}
-    <p class="confirm-hint">${hintText}</p>
+  document.getElementById('confirmStep').innerHTML = `<div class="panel">
+    <h2 class="sheet-title">${esc(t('conf.title'))}</h2>
+    ${note || `<p class="hint">${esc(hintText)}</p>`}
     <div class="confirm-img-row">
       ${imgTag}
       <div class="confirm-fields">
         <div>
           <label class="field-label" for="confName">${esc(t('conf.nameLabel'))}</label>
-          <input type="text" id="confName" value="${esc(info.name || '')}" placeholder="${esc(t('conf.namePh'))}" autocomplete="off" autocorrect="off" spellcheck="false"/>
+          <input type="text" class="field" id="confName" value="${esc(info.name || '')}" placeholder="${esc(t('conf.namePh'))}" autocomplete="off" autocorrect="off" spellcheck="false"/>
         </div>
         <div>
           <label class="field-label" for="confNumber">${esc(t('conf.numLabel'))}</label>
-          <input type="text" id="confNumber" value="${esc(info.number || '')}" placeholder="${esc(t('conf.numPh'))}" autocomplete="off" autocapitalize="characters"/>
+          <input type="text" class="field" id="confNumber" value="${esc(info.number || '')}" placeholder="${esc(t('conf.numPh'))}" autocomplete="off" autocapitalize="characters"/>
         </div>
       </div>
     </div>
-    <div class="confirm-btns">
-      <button class="btn-confirm" id="confirmSearchBtn" onclick="searchFromConfirm()">
-        <i class="ti ti-search" aria-hidden="true"></i> ${esc(t('conf.search'))}
-      </button>
-      <button class="btn-secondary" onclick="startScan()"><i class="ti ti-camera" aria-hidden="true"></i> ${esc(t('conf.retry'))}</button>
+    <div class="btns">
+      <button class="btn" id="confirmSearchBtn" onclick="searchFromConfirm()"><i class="ti ti-search" aria-hidden="true"></i> ${esc(t('conf.search'))}</button>
+      <button class="btn quiet" onclick="startScan()">${esc(t('conf.retry'))}</button>
+      <button class="btn plain" onclick="cancelScan()">${esc(t('common.cancel'))}</button>
     </div>
-    <button class="btn-result-secondary" onclick="cancelScan()">${esc(t('common.cancel'))}</button>
   </div>`;
   document.getElementById('confirmStep').style.display = 'block';
 
@@ -3338,7 +3242,7 @@ async function searchFromConfirm() {
   if (btn) { btn.disabled = true; }
   document.getElementById('confirmStep').style.display = 'none';
   document.getElementById('confirmStep').innerHTML = '';
-  showProcessing(t('proc.searchAll'), t('proc.searchDb'));
+  showProcessing(t('proc.searchAll'));
   try {
     const result = await searchAllCards(name, number);
     hideProcessing();
@@ -3513,26 +3417,29 @@ function showCardPicker(result, nameArg) {
 
   const totalKnown = cards.length + remaining.length;
   const filterBox = totalKnown > 8
-    ? `<input type="search" id="pickerFilter" class="picker-filter" placeholder="${esc(t('pick.filterPh'))}" oninput="filterPicker(this.value)" aria-label="Editionen nach Set filtern"/>`
+    ? `<input type="search" id="pickerFilter" class="field picker-filter" placeholder="${esc(t('pick.filterPh'))}" oninput="filterPicker(this.value)" aria-label="Editionen nach Set filtern"/>`
     : '';
 
   const countText = remaining.length
     ? t('pick.countMore', { n: cards.length, total: totalKnown, name: esc(name) })
     : t('pick.count', { n: cards.length, name: esc(name) });
 
-  document.getElementById('cardPicker').innerHTML = `<div class="picker-wrap">
-    <h3><i class="ti ti-list-search" aria-hidden="true" style="font-size:15px"></i> ${esc(t('pick.title'))}</h3>
-    <p class="picker-sub">${countText}</p>
+  document.getElementById('cardPicker').innerHTML = `<div class="panel">
+    <h2 class="sheet-title">${esc(t('pick.title'))}</h2>
+    <p class="hint" id="pickerSub">${countText}</p>
     ${filterBox}
-    <div class="picker-grid" id="pickerGrid" role="list">${pickerItemsHtml(cards)}</div>
-    <p class="picker-empty-filter" id="pickerEmptyFilter" style="display:none">${esc(t('pick.noFilter'))}</p>
-    <div id="loadMoreWrap" style="margin-top:10px">${loadMoreButtonHtml()}</div>
-    <div style="margin-top:8px">
-      <button class="btn-secondary" style="width:100%;padding:11px;text-align:center" onclick="cancelScan()">${esc(t('common.cancel'))}</button>
+    <div id="pickerGrid" role="list">${pickerItemsHtml(cards)}</div>
+    <p class="hint" id="pickerEmptyFilter" style="display:none;margin-top:16px;text-align:center">${esc(t('pick.noFilter'))}</p>
+    <div class="btns">
+      <div id="loadMoreWrap">${loadMoreButtonHtml()}</div>
+      <button class="btn plain" onclick="cancelScan()">${esc(t('common.cancel'))}</button>
     </div>
   </div>`;
   document.getElementById('cardPicker').style.display = 'block';
 }
+
+// TCGdex sends the text "None" for cards without a rarity
+function rarityText(c) { return c.rarity === 'None' ? '' : c.rarity; }
 
 // Render the picker item buttons for a set of cards, indexed by position
 function pickerItemsHtml(cards, offset = 0) {
@@ -3542,21 +3449,16 @@ function pickerItemsHtml(cards, offset = 0) {
       ? `<img class="picker-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
       : '';
     const ph = `<div class="picker-thumb-ph" style="${c.image ? 'display:none' : ''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
-    const serieSet = c.serie ? `${esc(c.serie)} › ${esc(c.set)}` : esc(c.set || '—');
-    const rarity = c.rarity ? `<span class="picker-rarity">${esc(c.rarity)}</span>` : '';
-    const num = c.cardNumber ? `<span class="picker-num">#${esc(c.cardNumber)}</span>` : '';
-    const rel = c.releaseDate ? `<span class="picker-num"><i class="ti ti-calendar" aria-hidden="true" style="font-size:10px;vertical-align:-1px"></i> ${esc(c.releaseDate)}</span>` : '';
-    const priceEl = c.price != null
-      ? `<span class="picker-price">${fmtPrice(c.price)}</span>`
-      : `<span class="picker-no-price">${esc(t('pick.noPrice'))}</span>`;
-    return `<button class="picker-item" id="pi-${i}" onclick="selectPickerCard(${i})" aria-label="${esc(c.name)}, ${esc(c.set)}, ${c.price != null ? fmtPrice(c.price) : esc(t('pick.noPrice'))}">
+    const details = [c.cardNumber && t('wish.no', { n: c.cardNumber }), rarityText(c), c.releaseDate].filter(Boolean);
+    const price = c.price != null ? fmtPrice(c.price) : t('pick.noPrice');
+    return `<button class="picker-item" id="pi-${i}" onclick="selectPickerCard(${i})" aria-label="${esc(c.name)}, ${esc(c.set)}, ${esc(price)}">
       ${img}${ph}
       <div class="picker-info">
         <div class="picker-name">${esc(c.name)}</div>
-        <div class="picker-set">${serieSet}</div>
-        <div class="picker-meta">${num}${rarity}${rel}</div>
+        <div class="hint">${esc(c.set || '')}</div>
+        <div class="hint">${esc(details.join(' · '))}</div>
       </div>
-      ${priceEl}
+      <span class="${c.price != null ? 'picker-price' : 'hint'}">${esc(price)}</span>
     </button>`;
   }).join('');
 }
@@ -3564,8 +3466,8 @@ function pickerItemsHtml(cards, offset = 0) {
 function loadMoreButtonHtml() {
   if (!currentPickerRemaining.length) return '';
   const n = Math.min(12, currentPickerRemaining.length);
-  return `<button class="picker-loadmore" id="loadMoreBtn" onclick="loadMoreResults()">
-    <i class="ti ti-chevron-down" aria-hidden="true"></i> ${esc(t('pick.loadMore', { n }))}
+  return `<button class="btn quiet" id="loadMoreBtn" onclick="loadMoreResults()">
+    ${esc(t('pick.loadMore', { n }))}
   </button>`;
 }
 
@@ -3591,7 +3493,7 @@ async function loadMoreResults() {
     grid.insertAdjacentHTML('beforeend', pickerItemsHtml(more, startIdx));
   }
   // Update count + load-more button
-  const sub = document.querySelector('.picker-sub');
+  const sub = document.getElementById('pickerSub');
   if (sub) {
     const total = currentPickerCards.length + currentPickerRemaining.length;
     sub.innerHTML = currentPickerRemaining.length
@@ -3660,25 +3562,6 @@ async function selectPickerCard(i) {
 // ═══════════════════════════════════════════════════════
 // RESULT CARD
 // ═══════════════════════════════════════════════════════
-function buildPriceBlock(pricing) {
-  if (!pricing?.cardmarket) {
-    return `<p style="font-size:13px;color:var(--c-n-aaa);margin:6px 0">${esc(t('res.noCm'))}</p>`;
-  }
-  const cm = pricing.cardmarket;
-  const row = (l, v) => `<div class="price-item">
-    <div class="price-item-label">${l}</div>
-    <div class="price-item-val ${v == null ? 'muted' : ''}">${v != null ? '€' + parseFloat(v).toFixed(2) : '—'}</div>
-  </div>`;
-  const upd = cm.updated ? `<div class="price-updated">${esc(t('price.updated', { d: fmtDate(cm.updated) }))}</div>` : '';
-  return `<div class="price-block">
-    <div class="price-block-title"><i class="ti ti-chart-line" aria-hidden="true" style="font-size:12px"></i> ${esc(t('price.cmTitle'))}</div>
-    <div class="price-grid">
-      ${row(esc(t('price.trend')), cm.trend)}${row(esc(t('price.avg7')), cm.avg7)}
-      ${row(esc(t('price.avg30')), cm.avg30)}${row(esc(t('price.avgNow')), cm.avg)}
-    </div>${upd}
-  </div>`;
-}
-
 // caught = the ball already played its fanfare
 function showResult(card, caught) {
   pendingCard = card;
@@ -3687,55 +3570,30 @@ function showResult(card, caught) {
   // Duplicate check
   const owned = findOwned(card);
   const isDup = !!owned;
-  const dupWarn = isDup
-    ? `<div class="dup-warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>${esc(t('res.dup', { name: owned.name, set: owned.set }))}</span></div>`
-    : '';
-
   const img = card.image
     ? `<img class="card-img reveal" src="${esc(card.image)}" alt="Kartenbild von ${esc(card.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
     : '';
   const ph = `<div class="card-img-ph" style="${card.image ? 'display:none' : ''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
-  const priceDisplay = card.price != null
-    ? `<span class="price-summary-val">${fmtPrice(card.price)}</span>`
-    : `<span class="price-summary-na">${esc(t('res.noPrice'))}</span>`;
-  const serieSet = card.serie ? `${esc(card.serie)} › ${esc(card.set)}` : esc(card.set || '—');
-  const rel = card.releaseDate
-    ? `<div class="result-release"><i class="ti ti-calendar" aria-hidden="true" style="font-size:11px"></i> ${esc(card.releaseDate)}</div>`
-    : '';
-  const num = card.cardNumber ? `<span class="result-num"> · #${esc(card.cardNumber)}</span>` : '';
+  const facts = [card.set, card.cardNumber && t('wish.no', { n: card.cardNumber }), rarityText(card)].filter(Boolean);
+  const cm = card.pricing?.cardmarket;
+  const trends = [['price.avg7', cm?.avg7], ['price.avg30', cm?.avg30]].filter(x => x[1] != null)
+    .map(([k, v]) => `${t(k)}: ${fmtPrice(v)}`);
 
-  // Button layout depends on whether it's a duplicate.
-  // Duplicate → primary action is "skip/cancel", adding is secondary.
-  // New card → primary action is "add to collection".
+  // Duplicate → primary action is "skip", adding is secondary. New card → primary action is "add".
+  const btn = (cls, fn, key, icon) => `<button class="btn ${cls}" onclick="${fn}()">${icon ? `<i class="ti ti-${icon}" aria-hidden="true"></i> ` : ''}${esc(t(key))}</button>`;
   const buttons = isDup
-    ? `<div class="result-btns">
-        <button class="btn-add" onclick="discardResult()"><i class="ti ti-check" aria-hidden="true"></i> ${esc(t('res.skip'))}</button>
-        <button class="btn-wrong" onclick="addCard()" title="${esc(t('res.anyway'))}"><i class="ti ti-plus" aria-hidden="true"></i> ${esc(t('res.anyway'))}</button>
-      </div>
-      <button class="btn-result-secondary" onclick="backToPicker()"><i class="ti ti-refresh" aria-hidden="true"></i> ${esc(t('res.otherEd'))}</button>`
-    : `<div class="result-btns">
-        <button class="btn-add" onclick="addCard()"><i class="ti ti-plus" aria-hidden="true"></i> ${esc(t('res.add'))}</button>
-        <button class="btn-wrong" onclick="backToPicker()"><i class="ti ti-refresh" aria-hidden="true"></i> ${esc(t('res.wrongEd'))}</button>
-      </div>
-      <button class="btn-result-secondary" onclick="discardResult()"><i class="ti ti-x" aria-hidden="true"></i> ${esc(t('common.cancel'))}</button>`;
+    ? btn('', 'discardResult', 'res.skip') + btn('quiet', 'addCard', 'res.anyway') + btn('plain', 'backToPicker', 'res.otherEd')
+    : btn('', 'addCard', 'res.add', 'plus') + btn('quiet', 'backToPicker', 'res.otherEd') + btn('plain', 'discardResult', 'common.cancel');
 
-  document.getElementById('scanResult').innerHTML = `<div class="result-card">
-    ${dupWarn}
-    <div class="result-header">
-      ${img}${ph}
-      <div class="result-info">
-        <div class="result-name">${esc(quizName(card))}${num}</div>
-        <div class="result-set"><i class="ti ti-cards" aria-hidden="true" style="font-size:11px"></i> ${serieSet}</div>
-        ${rel}
-        ${card.rarity ? `<span class="rarity-pill">${esc(card.rarity)}</span>` : ''}
-      </div>
-    </div>
-    ${buildPriceBlock(card.pricing)}
-    <div class="price-summary">
-      <span style="font-size:12px;color:var(--c-n-888)">${esc(t('res.trend'))}</span>
-      ${priceDisplay}
-    </div>
-    ${buttons}
+  document.getElementById('scanResult').innerHTML = `<div class="panel result">
+    ${img}${ph}
+    <h2 class="sheet-title">${esc(quizName(card))}</h2>
+    <p class="hint">${esc(facts.join(' · '))}</p>
+    ${card.price != null
+      ? `<div class="result-price">${fmtPrice(card.price)}</div>${trends.length ? `<p class="hint">${esc(trends.join(' · '))}</p>` : ''}`
+      : `<div class="result-price none">${esc(t('res.noPrice'))}</div>`}
+    ${isDup ? noteHtml('copy-check', t('res.dup')) : ''}
+    <div class="btns">${buttons}</div>
   </div>`;
   document.getElementById('scanResult').style.display = 'block';
   // A long picker may have been scrolled down
@@ -3814,15 +3672,6 @@ function currentChallengeInfo() {
   return { weekAbs, index, challenge: CHALLENGES[index], windowStart, windowEnd: windowStart + WEEK_MS };
 }
 
-// Completed challenges within the current 12-week cycle (for the "X/12" counter)
-function challengesDoneThisCycle(weekAbs) {
-  const cycle = Math.floor(weekAbs / CHALLENGES.length);
-  const done = getChallengesDone();
-  let n = 0;
-  for (const k in done) { if (Math.floor(parseInt(k, 10) / CHALLENGES.length) === cycle) n++; }
-  return n;
-}
-
 function challengeMatch(ch, c) {
   try { return !!ch.match(c); } catch (e) { return false; }
 }
@@ -3856,29 +3705,17 @@ function renderWeeklyChallenge() {
 
   const ch = info.challenge;
   const done = !!getChallengesDone()[info.weekAbs];
-  const doneCount = challengesDoneThisCycle(info.weekAbs);
-  const total = CHALLENGES.length;
   const daysLeft = Math.max(0, Math.ceil((info.windowEnd - Date.now()) / 86400000));
 
-  const status = done
-    ? `<div class="ch-status done"><i class="ti ti-circle-check" aria-hidden="true"></i> ${esc(t('ch.done'))}</div>`
-    : `<div class="ch-status open"><i class="ti ti-target-arrow" aria-hidden="true"></i> ${esc(t('ch.open'))}</div>`;
-  const foot = daysLeft === 1 ? t('ch.footOne') : t('ch.footMany', { n: daysLeft });
+  const state = done ? t('ch.done') : daysLeft === 1 ? t('ch.leftOne') : t('ch.left', { n: daysLeft });
 
-  wrap.innerHTML = `<div class="challenge-card ${done ? 'done' : ''}">
-    <div class="challenge-head">
-      <div class="challenge-eyebrow"><i class="ti ti-flag-2" aria-hidden="true"></i> ${esc(t('ch.eyebrow'))}</div>
-      <span class="challenge-counter">${doneCount}/${total} · ${esc(t('ch.week', { n: info.index + 1 }))}</span>
+  wrap.innerHTML = `<div class="panel challenge-card ${done ? 'done' : ''}">
+    <div class="challenge-icon"><i class="ti ${done ? 'ti-check' : esc(ch.icon)}" aria-hidden="true"></i></div>
+    <div class="challenge-info">
+      <div class="challenge-title">${esc(chT(ch))}</div>
+      <div class="challenge-desc">${esc(chD(ch))}</div>
+      <div class="hint">${esc(t('ch.eyebrow'))} · ${esc(state)}</div>
     </div>
-    <div class="challenge-body">
-      <div class="challenge-icon"><i class="ti ${esc(ch.icon)}" aria-hidden="true"></i></div>
-      <div class="challenge-info">
-        <div class="challenge-title">${esc(chT(ch))}</div>
-        <div class="challenge-desc">${esc(chD(ch))}</div>
-        ${status}
-      </div>
-    </div>
-    ${done ? '' : `<div class="challenge-foot">${esc(foot)}</div>`}
   </div>`;
 }
 
@@ -4323,7 +4160,7 @@ let xpFilling = false;   // the level card must not give away a level-up before 
 function renderLevel() {
   if (xpFilling) return;
   const el = document.getElementById('levelCard');
-  el.style.display = collection.length ? 'flex' : 'none';
+  $('trainerPanel').style.display = collection.length ? '' : 'none';
   const l = getLevel();
   $('playSub').textContent = `${t('lvl.level', { n: l.level })} · ${levelTitle(l.level)}`;
   el.innerHTML = `<div class="level-num" aria-hidden="true">${l.level}</div>
@@ -4331,7 +4168,7 @@ function renderLevel() {
       <div class="level-title">${esc(t('lvl.level', { n: l.level }))} · ${esc(levelTitle(l.level))}</div>
       ${levelBarHtml(l)}
     </div>
-    <i class="ti ti-palette" style="font-size:24px;color:var(--c-brand-d)" aria-hidden="true"></i>`;
+    <i class="ti ti-palette" aria-hidden="true"></i>`;
 }
 // Remember the highest level seen, so deleting + re-adding a card can't re-celebrate
 function syncLevel(celebrate) {
@@ -6271,15 +6108,9 @@ function maybeShowInstallHint() {
 
   const bar = document.createElement('div');
   bar.id = 'installHint';
-  bar.innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px">
-      <i class="ti ti-device-mobile-share" style="font-size:22px;color:#2457FF;flex-shrink:0"></i>
-      <div style="flex:1;font-size:13px;line-height:1.4;color:#1a1a18">
-        <strong>Als App installieren:</strong> Tippe auf <i class="ti ti-share" style="vertical-align:-2px"></i> und dann „Zum Home-Bildschirm".
-      </div>
-      <button onclick="dismissInstallHint()" style="background:none;border:none;color:#aaa;font-size:18px;cursor:pointer;padding:4px" aria-label="Schließen"><i class="ti ti-x"></i></button>
-    </div>`;
-  bar.style.cssText = 'position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:14px 16px;z-index:9998;box-shadow:0 -2px 12px rgba(0,0,0,0.08);max-width:480px;margin:0 auto';
+  bar.className = 'panel';
+  bar.innerHTML = `<span>${t('install.hint', { icon: '<i class="ti ti-share" aria-hidden="true"></i>' })}</span>
+    <button onclick="dismissInstallHint()" aria-label="${esc(t('set.close'))}"><i class="ti ti-x" aria-hidden="true"></i></button>`;
   document.body.appendChild(bar);
 }
 function dismissInstallHint() {
