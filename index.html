@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v49 — Neues Design: Tab-Leiste, Bottom-Sheets, ein Standard für alle Seiten -->
+<!-- PokéVault v50 — Karten-Scan mit Claude Sonnet 5.6 -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -1036,7 +1036,7 @@ label.sec-title{display:block}
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v49';
+const APP_VERSION = 'v50';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -3119,8 +3119,9 @@ async function recognizeWithClaude(b64) {
       'anthropic-dangerous-direct-browser-access': 'true'
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 300,
+      model: 'claude-sonnet-5-6',
+      max_tokens: 2000, // this model always thinks first, and thinking counts towards the limit
+      output_config: { effort: 'low' },
       messages: [{
         role: 'user',
         content: [
