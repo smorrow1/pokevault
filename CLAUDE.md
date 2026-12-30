@@ -135,7 +135,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   hp,           // Zahl oder null (für KP-Challenges; nur bei neueren Scans gesetzt)
   types,        // Array, z.B. ["Fire"] (TCGdex EN; für Typ-Challenges)
   addedAt,      // Timestamp
-  nameDe        // optional: deutscher Name, vom Karten-Quiz nachgeladen (`name` ist englisch),
+  nameDe,       // deutscher Name (`name` ist englisch), fehlende lädt `fillGermanNames()` nach. Anzeigen immer über `quizName(c)`!
   friend,       // optional: { n: Duelle, w: Siege, log: letzte fünf } für die Freundschaft
   duel          // optional: { v, hp, types, weak, atks } fürs Karten-Duell; hp 0 = kann nicht kämpfen
 }
@@ -148,10 +148,10 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **`fetchWithTimeout`**: `signal` muss VOR `...opts` stehen
   (`{ signal: ctrl.signal, ...opts }`), sonst gab es 400er.
 - **Bild-Downscaling auf max. 1024px** vor dem Vision-Call (sonst zu große Payload → 400).
-- **Such-Scoring**: Häufige Namen (z.B. Pikachu, 100+ Treffer) werden nach Relevanz
-  gescored (exakter Name +100, Nummer-Match +200) und gefiltert, dann lazy in 12er-Seiten
-  geladen ("Mehr laden"). Vorher wurden blind nur die ersten 20 geladen → richtige Karte
-  oft nicht dabei.
+- **Such-Scoring** (`rankCards()`): exakter Name +100, Nummer +200, Set-Größe +200 (aus `/v2/en/sets`, einmal je App-Start), ähnliche
+  Ziffern bis +30. So steht bei einem Lesefehler („17/165" statt „67/165") die richtige Karte vorn. Mit Nummer werden nur die
+  besten 3 geladen, ohne 12, der Rest über „Mehr laden". Nach Änderungen `node tests/scan.js`. Sets aus Pokémon Pocket (IDs mit
+  Großbuchstaben, z.B. `A1`) sind keine echten Karten und fallen raus.
 - **Kamera-Rahmen** hat festes 5:7-Seitenverhältnis (echte Kartenproportion), NICHT
   prozentual zur Display-Höhe — sonst sah er auf iPhone 17 Pro vs. 12 unterschiedlich aus.
 - **`frameRect(factor)` ist die einzige Quelle für den Bildausschnitt**: rechnet den sichtbaren Rahmen in
@@ -160,8 +160,12 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
   Kamera nach „Abbrechen" während der Berechtigungsfrage weiter.
 - **Bestes Foto im Countdown**: `bestFocus` vergleicht echte Pixel (192×192), das schärfste Bild liegt in `#snap`.
   Relativer Vergleich, also keine Schwelle zum Kalibrieren.
-- **`searchAllCards` liefert `best`** nur, wenn genau eine Karte Nummer UND Set-Größe trifft. Bei `ex`/`GX` werden
-  beide Schreibweisen gesucht (TCGdex: „Glurak-ex" neu, „Glurak EX" alt). Immer `showSearchResult()` nutzen.
+- **`searchAllCards` liefert `best`** nur, wenn genau eine Karte Nummer UND Set-Größe trifft, sonst wählt das Kind. Ist das Modell
+  unsicher (`confident: false`), wird immer gewählt. Auf `confident: true` nie allein verlassen: Lesefehler kamen auch damit. Bei
+  `ex`/`GX` werden beide Schreibweisen gesucht (TCGdex: „Glurak-ex" neu, „Glurak EX" alt), bei Icognito/Unown ohne den Buchstaben
+  („Icognito A", „Unown [A]"). Immer `showSearchResult()` nutzen.
+- **Karten hintereinander scannen** (`scanSeries`, `continueScan()`): Nach dem Speichern einer gescannten Karte öffnet sich die Kamera wieder,
+  aber erst nach XP-Balken und Feier-Popups und nur, wenn niemand inzwischen etwas anderes macht. Schluss ist mit dem X der Kamera.
 - **Eingabefelder mindestens 16px Schrift**, sonst zoomt iOS beim Antippen.
 - **Schärfe-Indikator**: misst Kanten-Varianz im Bildzentrum (~6 fps, reines JS, kein
   Paket). Loop-Start hat einen Fallback-Timeout, falls iOS `onloadedmetadata` nicht feuert.
@@ -194,7 +198,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v50)
+## Features (Stand v51)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER

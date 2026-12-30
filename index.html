@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PokéVault v50 — Karten-Scan mit Claude Sonnet 5.6 -->
+<!-- PokéVault v51 — Scan: Vorschläge bei Zweifeln, Karten hintereinander, deutsche Kartennamen -->
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -307,6 +307,7 @@ html,body{min-height:100vh;background:var(--c-bg);font-family:ui-rounded,-apple-
 .picker-item{display:flex;gap:12px;align-items:center;width:100%;padding:10px 0;border:none;border-bottom:1px solid var(--c-border);background:none;color:var(--c-text);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .picker-item:active,.picker-item.selected{background:var(--c-mint)}
 .picker-thumb,.picker-thumb-ph{width:64px;height:90px;border-radius:6px;object-fit:cover;flex-shrink:0;background:var(--c-ph)}
+#pickerGrid.few :is(.picker-thumb,.picker-thumb-ph){width:96px;height:134px}
 .picker-thumb-ph{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--c-n-ccc)}
 .picker-info{flex:1;min-width:0}
 .picker-name{font-size:17px;font-weight:800;line-height:1.2;margin-bottom:4px;overflow-wrap:anywhere}
@@ -1036,7 +1037,7 @@ label.sec-title{display:block}
 // ═══════════════════════════════════════════════════════
 // Visible build marker — bump together with the HTML comment at the top of the
 // file on every deploy, so it's obvious on-device whether the new version loaded.
-const APP_VERSION = 'v50';
+const APP_VERSION = 'v51';
 let mediaStream = null;
 let cameraTrack = null;           // active video track (for focus control)
 let sharpnessRAF = null;          // requestAnimationFrame handle for sharpness loop
@@ -1371,7 +1372,7 @@ function setLang(l) {
   localStorage.setItem('pokevault_lang', l);
   applyI18n();
   // Re-render dynamic views that build strings in JS
-  updateStats(); renderCollection(); updateTopbarGreeting(); updateBackupNote(); updateTabTitle();
+  updateStats(); renderCollection(); updateTopbarGreeting(); updateBackupNote(); updateTabTitle(); fillGermanNames();
   if ($('settingsSheet')) openSettings();
 }
 
@@ -1508,6 +1509,7 @@ function importCollection(event) {
       checkAchievements(); renderAchievements();
       renderWeeklyChallenge(); checkChallengeProgress(false);
       syncLevel(false);
+      fillGermanNames();
       showToast(added ? t('toast.imported', { n: added }) : t('toast.allPresent'));
     } catch (err) {
       showToast(t('toast.backupReadErr'));
@@ -1810,6 +1812,7 @@ function filteredCards() {
     const q = collQuery.toLowerCase();
     cards = cards.filter(c =>
       (c.name || '').toLowerCase().includes(q) ||
+      (c.nameDe || '').toLowerCase().includes(q) ||
       (c.set || '').toLowerCase().includes(q)
     );
   }
@@ -1818,7 +1821,7 @@ function filteredCards() {
   switch (activeSort) {
     case 'price-desc': cards.sort((a, b) => (b.price||0) - (a.price||0)); break;
     case 'price-asc':  cards.sort((a, b) => (a.price||0) - (b.price||0)); break;
-    case 'name':       cards.sort((a, b) => (a.name||'').localeCompare(b.name||'', 'de')); break;
+    case 'name':       cards.sort((a, b) => (quizName(a)||'').localeCompare(quizName(b)||'', 'de')); break;
     case 'release':    cards.sort((a, b) => (b.releaseDate||'').localeCompare(a.releaseDate||'')); break;
     case 'newest':
     default:           cards.sort((a, b) => (b.addedAt||0) - (a.addedAt||0));
@@ -2296,17 +2299,17 @@ function renderCollection() {
 // Card as a grid tile
 function cardGridHtml(c, isNewest) {
   const img = c.image
-    ? `<img class="coll-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    ? `<img class="coll-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
     : '';
   const ph = `<div class="coll-thumb-ph" style="${c.image?'display:none':''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
   const priceHtml = c.price
     ? `<div class="coll-price">${fmtPrice(c.price)}</div>`
     : `<div class="coll-price no-price">${esc(t('res.noPrice'))}</div>`;
   const newBadge = isNewest ? `<span class="coll-badge-new">${esc(t('coll.new'))}</span>` : '';
-  return `<article class="coll-card ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
+  return `<article class="coll-card ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(quizName(c))}, ${esc(c.set||'')}">
     ${newBadge}
     ${img}${ph}
-    <div class="coll-name">${esc(c.name)}</div>
+    <div class="coll-name">${esc(quizName(c))}</div>
     <div class="coll-set">${esc(c.set || '—')}</div>
     <div class="coll-foot">${priceHtml}${friendHearts(c) ? heartsHtml(c, true) : ''}</div>
   </article>`;
@@ -2315,17 +2318,17 @@ function cardGridHtml(c, isNewest) {
 // Card as a compact list row
 function cardListHtml(c, isNewest) {
   const img = c.image
-    ? `<img class="coll-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    ? `<img class="coll-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
     : '';
   const ph = `<div class="coll-thumb-ph" style="${c.image?'display:none':''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
   const priceHtml = c.price
     ? `<div class="coll-price">${fmtPrice(c.price)}</div>`
     : `<div class="coll-price no-price">—</div>`;
   const newBadge = isNewest ? `<span class="coll-badge-new">${esc(t('coll.new'))}</span>` : '';
-  return `<article class="coll-card ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(c.name)}, ${esc(c.set||'')}">
+  return `<article class="coll-card ${cardLook(c).holo}" ${cardLook(c).type} onclick="openModal('${esc(c.uid)}')" role="listitem" aria-label="${esc(quizName(c))}, ${esc(c.set||'')}">
     ${img}${ph}
     <div class="list-info">
-      <div class="coll-name">${newBadge}${esc(c.name)}</div>
+      <div class="coll-name">${newBadge}${esc(quizName(c))}</div>
       <div class="coll-set">${esc(c.set || '—')}${c.cardNumber ? ' · #' + esc(c.cardNumber) : ''}</div>
     </div>
     <div class="coll-foot">${priceHtml}${friendHearts(c) ? heartsHtml(c, true) : ''}</div>
@@ -2379,7 +2382,7 @@ function renderAlphaBar(cards) {
     return;
   }
   // Only letters that lead somewhere, so each one is big enough to hit
-  const present = [...new Set(cards.map(c => (c.name || '').charAt(0).toUpperCase()))].filter(l => /[A-Z]/.test(l)).sort();
+  const present = [...new Set(cards.map(c => (quizName(c) || '').charAt(0).toUpperCase()))].filter(l => /[A-Z]/.test(l)).sort();
   bar.innerHTML = present.map(l => `<button onclick="jumpToLetter('${l}')">${l}</button>`).join('');
   body.classList.add('has-alpha');
 }
@@ -2387,7 +2390,7 @@ function renderAlphaBar(cards) {
 function jumpToLetter(letter) {
   // Find the first card whose name starts with this letter and scroll to it
   const cards = filteredCards();
-  const idx = cards.findIndex(c => (c.name || '').charAt(0).toUpperCase() === letter);
+  const idx = cards.findIndex(c => (quizName(c) || '').charAt(0).toUpperCase() === letter);
   if (idx === -1) return;
   const grid = document.getElementById('collGrid');
   const el = grid.children[idx];
@@ -2440,7 +2443,7 @@ function openModal(uid) {
   if (!c) return;
 
   const img = c.image
-    ? `<img class="modal-img" src="${esc(c.image)}" alt="${esc(c.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    ? `<img class="modal-img" src="${esc(c.image)}" alt="${esc(quizName(c))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
     : '';
   const ph = `<div class="modal-img-ph" style="${c.image?'display:none':''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
   // Everything that is nice to know but not needed at first sight
@@ -2457,7 +2460,7 @@ function openModal(uid) {
     <div class="modal-img-wrap" ${cardLook(c).type}>
       <div class="card3d ${cardLook(c).holo}">${img}${ph}</div>
       <div class="modal-card-info">
-        <div class="modal-name" id="modalCardName">${esc(c.name)}</div>
+        <div class="modal-name" id="modalCardName">${esc(quizName(c))}</div>
         <div class="modal-meta">${[c.set, c.cardNumber && '#' + c.cardNumber, c.rarity].filter(Boolean).map(esc).join(' · ')}</div>
       </div>
     </div>
@@ -2509,6 +2512,7 @@ async function changeEdition(uid) {
   const c = collection.find(x => x.uid === uid);
   if (!c) return;
   editingCollId = uid;
+  scanSeries = false;
   showTab('home');
   showProcessing(t('proc.searchAll'));
   try {
@@ -2847,7 +2851,20 @@ async function tapToFocus(event) {
   if (navigator.vibrate) navigator.vibrate(15);
 }
 
-function cancelScan() { sfx.pause(); stopCam(); resetScanUI(); }
+function cancelScan() { scanSeries = false; sfx.pause(); stopCam(); resetScanUI(); }
+
+// Scanning a stack: after each scanned card the camera opens again until the kid closes it.
+let scanSeries = false;
+let nextScan = null;   // the scanToken for which the camera should reopen
+// Called when a card is saved and after every popup. Does nothing if the kid went on to something else.
+function continueScan() {
+  if (nextScan === null || celebrationActive) return;
+  const go = nextScan === scanToken && document.body.dataset.tab === 'home' && !document.hidden
+    && !$('modalBg').classList.contains('open') && document.activeElement !== $('manualInput')
+    && !document.querySelector(':is(#processingMsg,#confirmStep,#cardPicker,#scanResult)[style*="block"]');
+  nextScan = null;
+  if (go) startScan();
+}
 function stopCam() {
   stopSharpnessLoop();
   sharpnessHistory = [];
@@ -3046,6 +3063,7 @@ async function captureFrame(auto) {
     return;
   }
 
+  scanSeries = true;
   // Keep the overlay open and catch the card while Claude reads it
   document.getElementById('camShot').src = shot;
   document.getElementById('videoWrap').classList.add('busy');
@@ -3084,8 +3102,9 @@ async function recognizeShot(b64) {
   let info = {};
   try {
     info = await recognizeWithClaude(b64);
-    if (info.confident && info.name && info.number) {
+    if (info.name && info.number) {
       const result = await searchAllCards(info.name, info.number);
+      if (!info.confident) result.best = null;   // hard to read: let the kid pick
       return { result, show: () => showSearchResult(result, true) };
     }
     // Name only → pre-filled confirm; nothing readable → ask to scan again
@@ -3270,21 +3289,52 @@ function showSearchResult(result, caught) {
 // "TG05" / "tg5" / "005" compare equal however they are printed
 function normNum(n) { return String(n || '').trim().toLowerCase().replace(/(^|\D)0+(?=\d)/g, '$1'); }
 // TCGdex writes "Glurak-ex" and "Glurak EX"; on the card both look the same
-function normName(n) { return String(n || '').trim().toLowerCase().replace(/[\s-]+/g, ' '); }
+function normName(n) { return String(n || '').trim().toLowerCase().replace(/[[\]]/g, '').replace(/[\s-]+/g, ' '); }
+
+// Printed size per set, e.g. {neo2: 75}: tells the prints of a Pokémon apart without loading each card
+let setTotals = null;
+async function loadSetTotals() {
+  if (!setTotals) try {
+    const r = await fetchWithTimeout('https://api.tcgdex.net/v2/en/sets', {}, 6000);
+    if (r.ok) setTotals = Object.fromEntries((await r.json()).map(x => [x.id, x.cardCount?.official || x.cardCount?.total]));
+  } catch (e) { /* without it the kid picks the card */ }
+  return setTotals || {};
+}
+
+// Best guess first. `certain` = the cards whose number and set size are exactly what the photo says.
+function rankCards(cards, name, numberHint, totals) {
+  const [numPart, totalPart] = (numberHint || '').split('/');
+  const wantNum = normNum(numPart), wantTotal = parseInt(totalPart, 10) || 0, want = normName(name);
+  const ranked = cards.map(card => {
+    const cName = normName(card.name), num = normNum(card.localId);
+    const sameNum = !!wantNum && num === wantNum;
+    const sameTotal = !!wantTotal && totals[card.id.slice(0, card.id.lastIndexOf('-'))] === wantTotal;
+    // Exact name beats partial ("Pikachu" vs "Pikachu ex", "Surfing Pikachu")
+    let score = cName === want ? 100 : cName.startsWith(want) ? 40 : cName.includes(want) ? 20 : 0;
+    if (sameNum) score += 200;
+    if (sameTotal) score += 200;
+    // One digit misread ("17" for "67") or lost ("6" for "36"): compare digit by digit from the right
+    if (wantNum && !sameNum) {
+      const x = [...wantNum].reverse(), y = [...num].reverse();
+      score += 30 * x.filter((d, i) => d === y[i]).length / Math.max(x.length, y.length);
+    }
+    return { card, score, certain: sameNum && (sameTotal || !wantTotal) };
+  }).sort((x, y) => y.score - x.score);
+  return { ranked: ranked.map(x => x.card), certain: ranked.filter(x => x.certain).map(x => x.card) };
+}
 
 async function searchAllCards(name, numberHint) {
-  const [numPart, totalPart] = (numberHint || '').split('/');
-  const wantNum = normNum(numPart);
-  const wantTotal = parseInt(totalPart, 10) || 0;
   const other = name.replace(/([\s-])(ex|gx)$/i, (m, sep, suffix) => (sep === '-' ? ' ' : '-') + suffix);
-  const spellings = other === name ? [name] : [name, other];
+  // Unown's letter is written differently everywhere ("Icognito A", "Unown [A]"), so search without it
+  const spellings = [...new Set([name, other].map(n => n.replace(/^(icognito|unown)\b.*/i, '$1')))];
+  const totals = numberHint?.includes('/') ? loadSetTotals() : {};
 
-  let cards = [];
-  let reached = false;
+  const found = new Map();
+  let reached = false, ranked = [], certain = [];
   // Try German first, then English — sequential to avoid rate-limit spikes.
-  // With a number, go on to English when no German card has it (some sets are English only).
+  // With a number, go on to English until a card really matches (some sets are English only).
+  // Set ids with a capital letter (A1, P-A) are the phone game Pokémon Pocket: no real cards, left out.
   for (const lang of ['de', 'en']) {
-    const found = new Map();
     for (const spelling of spellings) {
       try {
         const r = await fetchWithTimeout(
@@ -3292,53 +3342,26 @@ async function searchAllCards(name, numberHint) {
           {}, 8000
         );
         reached = true;
-        if (r.ok) (await r.json()).forEach(c => found.set(c.id, c));
+        if (r.ok) (await r.json()).forEach(c => { if (!/^[A-Z]/.test(c.id) && !found.has(c.id)) found.set(c.id, lang === 'de' ? { ...c, nameDe: c.name } : c); });
       } catch (e) { /* timeout or network error, try next */ }
     }
-    const numHit = wantNum && [...found.values()].some(c => normNum(c.localId) === wantNum);
-    if (found.size && (!cards.length || numHit)) cards = [...found.values()];
-    if (cards.length && (!wantNum || numHit)) break;
+    ({ ranked, certain } = rankCards([...found.values()], name, numberHint, await totals));
+    if (numberHint ? certain.length : found.size) break;
   }
 
-  if (!cards.length) throw reached ? new Error('not found') : offlineError();
+  if (!ranked.length) throw reached ? new Error('not found') : offlineError();
 
   const nameLower = normName(name);
 
-  // Score every candidate so the most relevant cards survive the limit.
-  // This is what fixes common names like "Pikachu" with 100+ results.
-  const scored = cards.map(c => {
-    let score = 0;
-    const cName = normName(c.name);
-    // Exact name match beats partial ("Pikachu" vs "Pikachu ex", "Surfing Pikachu")
-    if (cName === nameLower) score += 100;
-    else if (cName.startsWith(nameLower)) score += 40;
-    else if (cName.includes(nameLower)) score += 20;
-    // Card-number match is the strongest signal when we have it
-    if (wantNum && normNum(c.localId) === wantNum) score += 200;
-    return { card: c, score };
-  });
+  // Only the first cards are loaded in full, the rest on demand via "load more".
+  // With a number three are enough: the match, or the most likely ones to pick from.
+  const remaining = ranked.slice(0, 60);
+  let results = await enrichCards(remaining.splice(0, numberHint ? 3 : 12), name);
+  if (!results.length) results = await enrichCards(remaining.splice(0, 12), name);
+  if (!numberHint) sortEnriched(results, nameLower);
 
-  // Best first, and a larger slice so we don't miss the right edition
-  scored.sort((a, b) => b.score - a.score);
-  const allCandidates = scored.slice(0, 60).map(s => s.card);
-
-  // Lazy-load: only fetch details for the first page. The rest are kept as raw candidates
-  // and enriched on demand via "load more". When cards match the number, the first page is
-  // just those: that is what disambiguates common names like Pikachu.
-  const numMatches = scored.filter(s => s.score >= 200).length;
-  const firstCount = Math.min(12, numMatches || 12);
-  const firstPage = allCandidates.slice(0, firstCount);
-  const remaining = allCandidates.slice(firstCount);
-
-  const results = await enrichCards(firstPage, name);
-  sortEnriched(results, nameLower);
-
-  // Certain only if exactly one card has this number (and set size, when it was readable)
-  const certain = numMatches && numMatches <= 12 && results.length === firstCount
-    ? results.filter(c => !wantTotal || c.setTotal === wantTotal) : [];
-  const best = certain.length === 1 ? certain[0] : null;
-  if (certain.length) results.sort((a, b) => certain.includes(b) - certain.includes(a));
-
+  // Certain only if exactly one card has this number and set size
+  const best = certain.length === 1 && results.find(c => c.id === certain[0].id) || null;
   if (best) await Promise.race([loadGermanName(best), sleep(1500)]);
   return { cards: results, remaining, name, nameLower, best };
 }
@@ -3370,7 +3393,7 @@ async function fetchCardDetail(c, fallbackName) {
     const r = await fetchWithTimeout(`https://api.tcgdex.net/v2/en/cards/${c.id}`, {}, 6000);
     if (!r.ok) return null;
     const d = await r.json();
-    return cardFromDetail(d, fallbackName);
+    return { ...cardFromDetail(d, fallbackName), ...(c.nameDe && { nameDe: c.nameDe }) };
   } catch (e) { return null; }
 }
 
@@ -3417,7 +3440,7 @@ function showCardPicker(result, nameArg) {
   }
 
   const totalKnown = cards.length + remaining.length;
-  const filterBox = totalKnown > 8
+  const filterBox = cards.length > 8
     ? `<input type="search" id="pickerFilter" class="field picker-filter" placeholder="${esc(t('pick.filterPh'))}" oninput="filterPicker(this.value)" aria-label="Editionen nach Set filtern"/>`
     : '';
 
@@ -3429,10 +3452,11 @@ function showCardPicker(result, nameArg) {
     <h2 class="sheet-title">${esc(t('pick.title'))}</h2>
     <p class="hint" id="pickerSub">${countText}</p>
     ${filterBox}
-    <div id="pickerGrid" role="list">${pickerItemsHtml(cards)}</div>
+    <div id="pickerGrid" class="${cards.length <= 3 ? 'few' : ''}" role="list">${pickerItemsHtml(cards)}</div>
     <p class="hint" id="pickerEmptyFilter" style="display:none;margin-top:16px;text-align:center">${esc(t('pick.noFilter'))}</p>
     <div class="btns">
       <div id="loadMoreWrap">${loadMoreButtonHtml()}</div>
+      ${scanSeries ? `<button class="btn quiet" onclick="startScan()">${esc(t('conf.retry'))}</button>` : ''}
       <button class="btn plain" onclick="cancelScan()">${esc(t('common.cancel'))}</button>
     </div>
   </div>`;
@@ -3447,15 +3471,15 @@ function pickerItemsHtml(cards, offset = 0) {
   return cards.map((c, j) => {
     const i = offset + j;
     const img = c.image
-      ? `<img class="picker-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+      ? `<img class="picker-thumb" src="${esc(thumbUrl(c.image))}" alt="${esc(quizName(c))}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
       : '';
     const ph = `<div class="picker-thumb-ph" style="${c.image ? 'display:none' : ''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
     const details = [c.cardNumber && t('wish.no', { n: c.cardNumber }), rarityText(c), c.releaseDate].filter(Boolean);
     const price = c.price != null ? fmtPrice(c.price) : t('pick.noPrice');
-    return `<button class="picker-item" id="pi-${i}" onclick="selectPickerCard(${i})" aria-label="${esc(c.name)}, ${esc(c.set)}, ${esc(price)}">
+    return `<button class="picker-item" id="pi-${i}" onclick="selectPickerCard(${i})" aria-label="${esc(quizName(c))}, ${esc(c.set)}, ${esc(price)}">
       ${img}${ph}
       <div class="picker-info">
-        <div class="picker-name">${esc(c.name)}</div>
+        <div class="picker-name">${esc(quizName(c))}</div>
         <div class="hint">${esc(c.set || '')}</div>
         <div class="hint">${esc(details.join(' · '))}</div>
       </div>
@@ -3487,6 +3511,10 @@ async function loadMoreResults() {
   // Append to existing, keep ordering stable (newly loaded go to the end)
   const startIdx = currentPickerCards.length;
   currentPickerCards = currentPickerCards.concat(more);
+  if (!$('pickerFilter')) {   // the short list grows into the full one
+    showCardPicker({ cards: currentPickerCards, remaining: currentPickerRemaining, name: currentPickerName });
+    return;
+  }
 
   // Append new item buttons to the grid
   const grid = document.getElementById('pickerGrid');
@@ -3544,7 +3572,7 @@ async function selectPickerCard(i) {
         addedAt: collection[idx].addedAt,
         friend: collection[idx].friend
       };
-      save(); updateStats(); renderCollection();
+      save(); updateStats(); renderCollection(); fillGermanNames();
     }
     resetScanUI();
     editingCollId = null;
@@ -3572,7 +3600,7 @@ function showResult(card, caught) {
   const owned = findOwned(card);
   const isDup = !!owned;
   const img = card.image
-    ? `<img class="card-img reveal" src="${esc(card.image)}" alt="Kartenbild von ${esc(card.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    ? `<img class="card-img reveal" src="${esc(card.image)}" alt="Kartenbild von ${esc(quizName(card))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
     : '';
   const ph = `<div class="card-img-ph" style="${card.image ? 'display:none' : ''}" aria-hidden="true"><i class="ti ti-pokeball"></i></div>`;
   const facts = [card.set, card.cardNumber && t('wish.no', { n: card.cardNumber }), rarityText(card)].filter(Boolean);
@@ -3583,7 +3611,7 @@ function showResult(card, caught) {
   // Duplicate → primary action is "skip", adding is secondary. New card → primary action is "add".
   const btn = (cls, fn, key, icon) => `<button class="btn ${cls}" onclick="${fn}()">${icon ? `<i class="ti ti-${icon}" aria-hidden="true"></i> ` : ''}${esc(t(key))}</button>`;
   const buttons = isDup
-    ? btn('', 'discardResult', 'res.skip') + btn('quiet', 'addCard', 'res.anyway') + btn('plain', 'backToPicker', 'res.otherEd')
+    ? btn('', 'skipResult', 'res.skip') + btn('quiet', 'addCard', 'res.anyway') + btn('plain', 'backToPicker', 'res.otherEd')
     : btn('', 'addCard', 'res.add', 'plus') + btn('quiet', 'backToPicker', 'res.otherEd') + btn('plain', 'discardResult', 'common.cancel');
 
   document.getElementById('scanResult').innerHTML = `<div class="panel result">
@@ -3603,10 +3631,18 @@ function showResult(card, caught) {
 
 // Dismiss the result without adding — returns straight to the scan start
 function discardResult() {
+  scanSeries = false;
   pendingCard = null;
   currentPickerCards = [];
   currentPickerRemaining = [];
   resetScanUI();
+}
+
+// Card is already in the collection: on to the next one
+function skipResult() {
+  const again = scanSeries;
+  discardResult();
+  if (again) startScan();
 }
 
 function backToPicker() {
@@ -3625,13 +3661,13 @@ function backToPicker() {
 // Each challenge's match(card) runs against a SINGLE card. A challenge counts as
 // done when a matching card is ADDED during that week's window (scan-to-complete).
 const CHALLENGES = [
-  { id: 'letterB',   icon: 'ti-letter-b', title: 'Buchstabe B',        desc: 'Finde eine Karte, deren Name mit „B" beginnt.',       match: c => /^\s*b/i.test(c.name || '') },
+  { id: 'letterB',   icon: 'ti-letter-b', title: 'Buchstabe B',        desc: 'Finde eine Karte, deren Name mit „B" beginnt.',       match: c => /^\s*b/i.test(quizName(c) || '') },
   { id: 'over5',     icon: 'ti-coin',     title: 'Über €5',            desc: 'Eine Karte, die mehr als €5 wert ist.',               match: c => (c.price || 0) > 5 },
   { id: 'fire',      icon: 'ti-flame',    title: 'Feuer-Pokémon',      desc: 'Scanne ein Pokémon vom Typ Feuer.',                   match: c => (c.types || []).includes('Fire') },
   { id: 'holo',      icon: 'ti-sparkles', title: 'Glänzend',           desc: 'Eine glänzende Holo-Karte.',                          match: c => /holo/i.test(c.rarity || '') },
   { id: 'hp130',     icon: 'ti-heartbeat',title: 'Mehr als 130 KP',    desc: 'Eine Karte mit mehr als 130 KP.',                     match: c => (c.hp || 0) > 130 },
   { id: 'water',     icon: 'ti-droplet',  title: 'Wasser-Pokémon',     desc: 'Scanne ein Pokémon vom Typ Wasser.',                  match: c => (c.types || []).includes('Water') },
-  { id: 'letterP',   icon: 'ti-letter-p', title: 'Buchstabe P',        desc: 'Finde eine Karte, deren Name mit „P" beginnt.',       match: c => /^\s*p/i.test(c.name || '') },
+  { id: 'letterP',   icon: 'ti-letter-p', title: 'Buchstabe P',        desc: 'Finde eine Karte, deren Name mit „P" beginnt.',       match: c => /^\s*p/i.test(quizName(c) || '') },
   { id: 'num100',    icon: 'ti-hash',     title: 'Nummer über 100',    desc: 'Eine Karte mit Kartennummer größer als 100.',         match: c => parseInt(c.cardNumber, 10) > 100 },
   { id: 'rare',      icon: 'ti-diamond',  title: 'Seltene Karte',      desc: 'Eine Karte mit einer „Rare"-Seltenheit.',             match: c => /rare/i.test(c.rarity || '') },
   { id: 'vintage',   icon: 'ti-history',  title: 'Oldie',              desc: 'Eine Karte aus einem Set von vor 2015.',              match: c => { const y = parseInt(String(c.releaseDate || '').slice(0, 4), 10); return y > 0 && y < 2015; } },
@@ -3874,7 +3910,7 @@ function showCelebration(icon, label, title, desc) {
   if (!celebrationActive) runNextCelebration();
 }
 function runNextCelebration() {
-  if (!celebrationQueue.length) { celebrationActive = false; return; }
+  if (!celebrationQueue.length) { celebrationActive = false; continueScan(); return; }
   if ($('videoWrap').style.display === 'flex') { setTimeout(runNextCelebration, 1000); return; }   // not over the camera
   celebrationActive = true;
   const c = celebrationQueue.shift();
@@ -4367,8 +4403,10 @@ function quizName(c) { return (LANG === 'de' && c.nameDe) || c.name; }
 // Look up the German name once and keep it on the card; on failure the English name stays.
 async function loadGermanName(c) {
   if (LANG !== 'de' || c.nameDe) return;
+  let failed = false;
   const get = path => fetchWithTimeout('https://api.tcgdex.net/v2/' + path, {}, 4000)
-    .then(r => r.ok ? r.json() : null).catch(() => null);
+    .then(r => { if (r.ok) return r.json(); if (r.status !== 404) failed = true; return null; })
+    .catch(() => { failed = true; return null; });
   const id = c.cardId || c.id;   // cards with a changed edition only have `id`
   let de = id && await get('de/cards/' + encodeURIComponent(id));
   if (!de?.name) {
@@ -4378,6 +4416,24 @@ async function loadGermanName(c) {
     de = (await Promise.all(prints.map(p => get('de/cards/' + encodeURIComponent(p.id))))).find(d => d?.name);
   }
   if (de?.name) c.nameDe = de.name;
+  else if (!failed) c.nameDe = c.name;   // there is no German name, so don't ask again
+}
+// Cards from before v51 have no German name yet: look them up in the background, a few at a time
+let fillingNames = false;
+async function fillGermanNames() {
+  if (LANG !== 'de' || fillingNames) return;
+  fillingNames = true;
+  const todo = collection.filter(c => c.name && !c.nameDe);
+  let changed = false;
+  while (todo.length) {
+    const some = todo.splice(0, 4);
+    await Promise.all(some.map(loadGermanName));
+    if (!some.some(c => c.nameDe)) break;   // offline: next app start tries again
+    changed = true;
+    save();
+  }
+  fillingNames = false;
+  if (changed) renderCollection();
 }
 function quizStars(ms) { return ms < 4000 ? 3 : ms < 8000 ? 2 : 1; }
 
@@ -6039,6 +6095,7 @@ function addCard() {
 
   pendingCard = null;
   resetScanUI();
+  const again = scanSeries ? scanToken : null;
 
   // Celebrate the strongest event; queued celebrations stack safely.
   if (newAchievements.length) celebrateAchievement(newAchievements[0]);
@@ -6048,7 +6105,9 @@ function addCard() {
     if (fav) partnerLine = partnerLines(fav).length;   // back to the catch line, without another "hello"
     renderPartner();
     hopPartner();
+    nextScan = again;
     if (holdPopups) runNextCelebration();
+    else continueScan();
   });
 }
 
@@ -6087,6 +6146,7 @@ async function manualSearch() {
   btn.disabled = true;
   btn.innerHTML = '<i class="ti ti-loader-2" aria-hidden="true" style="animation:spin 1s linear infinite"></i>';
   editingCollId = null;
+  scanSeries = false;
   try {
     const result = await searchAllCards(name, '');
     input.value = '';
@@ -6161,6 +6221,7 @@ renderWeeklyChallenge();
 checkChallengeProgress(false);
 syncLevel(false);
 greetPartner();
+fillGermanNames();
 showTab('home');
 maybeShowOnboarding();
 setTimeout(maybeShowInstallHint, 1500);
