@@ -45,7 +45,9 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Anthropic API** (`api.anthropic.com/v1/messages`) — für die Kamera-Erkennung
   (Claude Vision liest Name + Kartennummer vom Foto). Nutzt den **eigenen API-Key des
   Nutzers** (Header `x-api-key` + `anthropic-dangerous-direct-browser-access: true`).
-  Modell: `claude-sonnet-4-6`. **WICHTIG:** Der Nutzer braucht Guthaben auf seinem
+  Modell: `claude-sonnet-5-6` mit `effort: 'low'`. Es denkt immer nach, und das zählt zu `max_tokens`: nicht wieder auf 300
+  senken, sonst wird die Antwort abgeschnitten. Im Test mit 12 echten Kartenfotos las es mehr Nummern richtig als `claude-sonnet-4-6`,
+  gleich schnell. **WICHTIG:** Der Nutzer braucht Guthaben auf seinem
   Anthropic-Konto, sonst kommt "credit balance too low" (wird freundlich abgefangen).
   Die manuelle Suche funktioniert komplett ohne API-Key.
 
@@ -192,7 +194,7 @@ Repository: https://github.com/smorrow1/pokevault — die Datei heißt dort `ind
 - **Feier-Popups sind gequeut** (`showCelebration`), damit Erfolg + Challenge im selben
   Scan nacheinander statt übereinander erscheinen.
 
-## Features (Stand v49)
+## Features (Stand v50)
 
 - **Scan** als Vollbild-Overlay (5:7-Rahmen, Schärfe-Indikator, Tap-to-Focus,
   **Auto-Auslöser** bei scharfer+ruhiger Karte mit Countdown, Auto-Schalter) ODER
